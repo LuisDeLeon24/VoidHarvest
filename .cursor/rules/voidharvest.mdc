@@ -1,0 +1,33 @@
+---
+description: VoidHarvest team conventions for structure, Next.js, and secrets
+alwaysApply: true
+---
+
+# VoidHarvest
+
+NASA Space Apps app. Next.js 16 App Router, TypeScript, Tailwind CSS 4. Import shared code with `@/`.
+
+## Where code goes
+
+- `src/app` is routing only: pages, layouts, and route handlers.
+- `src/components` is shared UI.
+- `src/lib` is data fetching and helpers.
+- `src/types` is the contract between UI and data.
+
+```tsx
+import { cn } from "@/lib/utils";
+```
+
+Do not put reusable components inside `src/app`.
+
+## Next.js
+
+This version differs from older examples. Before using a Next.js API, read the matching guide in `node_modules/next/dist/docs/`.
+
+Server Components are the default. Add `"use client"` only for state, events, or browser APIs.
+
+## Collaboration
+
+- NASA API keys and other secrets go in `.env.local`. Never hardcode them. Copy names from `.env.example`.
+- Do not reformat or refactor files outside the change you were asked to make.
+- Commit `package-lock.json` when dependencies change.
