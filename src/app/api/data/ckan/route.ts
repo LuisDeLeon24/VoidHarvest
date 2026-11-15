@@ -33,6 +33,34 @@ export async function GET(request: Request) {
     50,
   );
   const all = searchParams.get("all") === "1";
+  const resourceId = searchParams.get("resource");
+
+  if (resourceId) {
+    const limit = Math.min(
+      Math.max(Number(searchParams.get("limit") ?? 10) || 10, 1),
+      50,
+    );
+
+    try {
+      const result = await CkanConnector.forPortal(portalParam).datastoreSearch(
+        resourceId,
+        { limit },
+      );
+      return Response.json({
+        ok: true,
+        portal: portalParam,
+        resource: resourceId,
+        fields: result.fields,
+        total: result.total,
+        data: result.records,
+      });
+    } catch (error) {
+      return Response.json(
+        { ok: false, error: message(error) },
+        { status: 502 },
+      );
+    }
+  }
 
   try {
     let packages: CkanPackage[];

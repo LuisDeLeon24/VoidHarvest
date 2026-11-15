@@ -76,6 +76,16 @@ export interface WfsLayer {
   name: string;
 }
 
+/** A tabular preview of records read from a CKAN datastore or a CSV file. */
+export interface TabularPreview {
+  resourceId: string;
+  resourceName: string | null;
+  format: string | null;
+  fields: string[];
+  records: Record<string, unknown>[];
+  total: number | null;
+}
+
 export interface IngestResult {
   source: string;
   records: number;

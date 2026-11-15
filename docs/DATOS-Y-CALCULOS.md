@@ -110,7 +110,9 @@ RLS is enabled with a permissive **public read** policy and `SELECT` granted to 
 | Route | Purpose |
 | --- | --- |
 | `GET /api/data/hdx?rows=12` | Live HDX (agronomy-filtered) |
+| `GET /api/data/hdx?datasetId=<id>&resourceId=<id>&limit=10` | Preview of a CSV resource's first rows |
 | `GET /api/data/ckan?portal=senacyt\|ine` | Live CKAN (agronomy-filtered) |
+| `GET /api/data/ckan?portal=<p>&resource=<id>&limit=10` | Datastore records of one CKAN resource |
 | `GET /api/data/wfs?list=1` | Live agronomy WFS layer list |
 | `GET /api/data/wfs?layer=<name>` | Live features of one layer |
 | `GET /api/data/stored` | Everything persisted in Supabase (read-only) |

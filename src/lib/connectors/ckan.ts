@@ -66,7 +66,11 @@ export class CkanConnector {
   async datastoreSearch(
     resourceId: string,
     params: DatastoreSearchParams = {},
-  ): Promise<{ records: Record<string, unknown>[]; total: number }> {
+  ): Promise<{
+    records: Record<string, unknown>[];
+    total: number;
+    fields: string[];
+  }> {
     const url = new URL(`${this.baseUrl}/datastore_search`);
     url.searchParams.set("resource_id", resourceId);
     if (params.limit !== undefined) {
@@ -81,8 +85,16 @@ export class CkanConnector {
       CkanActionResponse<{
         records: Record<string, unknown>[];
         total: number;
+        fields?: { id: string; type?: string }[];
       }>
     >(url.toString(), { timeoutMs: CKAN_TIMEOUT_MS });
-    return data.result;
+
+    return {
+      records: data.result.records,
+      total: data.result.total,
+      fields: (data.result.fields ?? [])
+        .map((field) => field.id)
+        .filter((id) => id !== "_id"),
+    };
   }
 }

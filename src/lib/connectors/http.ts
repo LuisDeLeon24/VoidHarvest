@@ -62,6 +62,68 @@ export async function fetchText(
 }
 
 /**
+ * Downloads text but stops after `maxBytes`, so large public files can be
+ * previewed without buffering the whole payload in memory.
+ */
+export async function fetchTextLimited(
+  url: string,
+  maxBytes = 512 * 1024,
+  options: FetchOptions = {},
+): Promise<string> {
+  const { timeoutMs = 30_000, headers } = options;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const response = await fetch(url, { headers, signal: controller.signal });
+    if (!response.ok) {
+      throw new HttpError(
+        `Request failed with status ${response.status}`,
+        response.status,
+      );
+    }
+    if (!response.body) return await response.text();
+
+    const reader = response.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+
+    while (total < maxBytes) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+
+      const remaining = maxBytes - total;
+      const chunk =
+        value.byteLength > remaining ? value.slice(0, remaining) : value;
+      chunks.push(chunk);
+      total += chunk.byteLength;
+
+      if (chunk.byteLength < value.byteLength) {
+        await reader.cancel().catch(() => undefined);
+        break;
+      }
+    }
+
+    const merged = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) {
+      merged.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return new TextDecoder().decode(merged);
+  } catch (error) {
+    if (error instanceof HttpError) throw error;
+    if (error instanceof Error && error.name === "AbortError") {
+      throw new HttpError(`Request timed out after ${timeoutMs}ms`);
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
  * HTTPS GET that tolerates servers with an incomplete certificate chain.
  * Some Guatemalan government geoservers (e.g. IDEG/SEGEPLAN) do not send the
  * intermediate certificate, which makes Node's fetch fail with

@@ -32,6 +32,15 @@ export class HdxConnector {
     return this.searchDatasets("guatemala", rows);
   }
 
+  async getDataset(id: string): Promise<HdxDataset> {
+    const url = new URL(`${this.baseUrl}/package_show`);
+    url.searchParams.set("id", id);
+    const data = await fetchJson<CkanActionResponse<HdxDataset>>(
+      url.toString(),
+    );
+    return data.result;
+  }
+
   /** Downloads a resource, returning JSON when possible and raw text otherwise. */
   async fetchResource(url: string): Promise<unknown> {
     const response = await fetch(url);
