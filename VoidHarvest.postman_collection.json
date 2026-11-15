@@ -1,0 +1,93 @@
+{
+  "info": {
+    "_postman_id": "8e7b24ab-8471-4b94-85f6-b81d36d27fd9",
+    "name": "VoidHarvest API",
+    "description": "Colección de los endpoints NASA y agrícolas actualmente implementados en VoidHarvest. Configura baseUrl si el servidor usa otro puerto. Las rutas protegidas usan EARTHDATA_TOKEN configurado en el servidor (.env.local); nunca pegues el token en esta colección.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "lat", "value": "14.5861", "type": "string" },
+    { "key": "lon", "value": "-90.8031", "type": "string" },
+    { "key": "start", "value": "2024-01-01", "type": "string" },
+    { "key": "end", "value": "2024-03-01", "type": "string" },
+    { "key": "dataset", "value": "srtm", "type": "string" },
+    { "key": "granuleId", "value": "REEMPLAZAR_CON_GRANULE_ID", "type": "string" },
+    { "key": "filename", "value": "REEMPLAZAR_CON_NOMBRE_DE_ARCHIVO", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "API index",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa", "description": "Índice de endpoints, parámetros, datasets y campo de demo." }
+    },
+    {
+      "name": "Formula indicators 1–10",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/formulas?lat={{lat}}&lon={{lon}}&start={{start}}&end={{end}}", "description": "Calcula los indicadores 1–8; RUSLE informa factores faltantes. Para RSI (10), usa Formula 10 — compare rotation scenarios." }
+    },
+    {
+      "name": "Formula 10 — compare rotation scenarios",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"scenarios\": [\n    { \"id\": \"rotation-a\", \"name\": \"Rotación A\", \"waterBalanceMm\": -80, \"drySpellDays\": 14, \"pawcMmPerM\": 120, \"socTPerHa\": 45, \"ndviTrendPerYear\": 0.01, \"erosionRisk\": 0.6 },\n    { \"id\": \"rotation-b\", \"name\": \"Rotación B\", \"waterBalanceMm\": -35, \"drySpellDays\": 8, \"pawcMmPerM\": 150, \"socTPerHa\": 53, \"ndviTrendPerYear\": 0.025, \"erosionRisk\": 0.35 }\n  ]\n}" }, "url": "{{baseUrl}}/api/formulas?lat={{lat}}&lon={{lon}}", "description": "Ejemplo sintético de RSI para comparar el mecanismo. Reemplaza los valores con métricas reales por rotación; no representa resultados de Jocotenango." }
+    },
+    {
+      "name": "Copernicus Sentinel-2 — scene search",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/copernicus/sentinel-2?lat={{lat}}&lon={{lon}}&start={{start}}&end={{end}}&limit=5&maxCloud=30", "description": "Búsqueda STAC de escenas Sentinel-2 L2A, metadatos y enlaces. Aún no descarga bandas ni calcula índices." }
+    },
+    {
+      "name": "Copernicus ERA5 — process metadata",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/copernicus/era5", "description": "Consulta los metadatos vivos del proceso ERA5 y muestra si CDS_API_KEY está configurada." }
+    },
+    {
+      "name": "Copernicus ERA5 — submit one-day request",
+      "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/api/copernicus/era5?lat={{lat}}&lon={{lon}}&date={{start}}", "description": "Envía al CDS una solicitud horaria de un día; requiere CDS_API_KEY en el servidor y términos aceptados. Devuelve job asíncrono; NetCDF no se decodifica todavía." }
+    },
+    {
+      "name": "Copernicus ERA5 — check job",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/copernicus/era5?jobId=PEGA_EL_ID_DEL_JOB", "description": "Consulta el estado CDS de un job devuelto por el POST; requiere CDS_API_KEY configurada en el servidor." }
+    },
+    {
+      "name": "Field profile",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/field-profile?lat={{lat}}&lon={{lon}}", "description": "Perfil consolidado del campo: clima, suelo, vegetación, disponibilidad de datos e indicadores derivados." }
+    },
+    {
+      "name": "NASA POWER — climatology",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/power?lat={{lat}}&lon={{lon}}&resolution=climatology", "description": "Climatología más ET0, aridez y temporadas seca/de crecimiento." }
+    },
+    {
+      "name": "NASA POWER — monthly",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/power?lat={{lat}}&lon={{lon}}&resolution=monthly&start=2005&end=2024", "description": "Serie mensual histórica y anomalías. Para daily usa fechas YYYY-MM-DD y un rango máximo de 5 años." }
+    },
+    {
+      "name": "MODIS — NDVI",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/ndvi?lat={{lat}}&lon={{lon}}&index=NDVI&product=MOD13Q1&start={{start}}&end={{end}}", "description": "Serie NDVI/EVI MODIS de 16 días. Acepta MOD13Q1 o MYD13Q1." }
+    },
+    {
+      "name": "Soil profile",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/soil?lat={{lat}}&lon={{lon}}", "description": "Propiedades de suelo de ISRIC SoilGrids." }
+    },
+    {
+      "name": "NASA CMR — catalog",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/catalog?lat={{lat}}&lon={{lon}}&start={{start}}&end={{end}}&datasets=smap_l3,imerg_daily,hls_sentinel&limit=3", "description": "Busca metadatos de granules disponibles; el catálogo es público." }
+    },
+    {
+      "name": "NASA CMR — assets",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code >= 200 && pm.response.code < 300) {", "  const body = pm.response.json();", "  const srtm = body?.data?.datasets?.find((item) => item.id === 'srtm' && item.assets?.length);", "  if (srtm) {", "    const asset = srtm.assets[0];", "    pm.collectionVariables.set('dataset', asset.datasetId || 'srtm');", "    pm.collectionVariables.set('granuleId', asset.granuleId);", "    pm.collectionVariables.set('filename', asset.filename);", "    console.info('Download variables set from the first SRTM asset.');", "  }", "}"] } }],
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/assets?lat={{lat}}&lon={{lon}}&start={{start}}&end={{end}}&datasets=smap_l3,hls_sentinel,srtm&limit=2", "description": "Busca archivos científicos y devuelve rutas de descarga. La búsqueda es pública. Al enviarla, guarda automáticamente el primer asset SRTM en las variables de esta colección para usarlo en NASA Earthdata — download asset." }
+    },
+    {
+      "name": "NASA Earthdata — download asset",
+      "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/octet-stream" }], "url": "{{baseUrl}}/api/nasa/assets/download?dataset={{dataset}}&granuleId={{granuleId}}&filename={{filename}}", "description": "Descarga un archivo encontrado con NASA CMR. Primero envía NASA CMR — assets para llenar automáticamente las variables. Requiere EARTHDATA_TOKEN configurado en .env.local del servidor." }
+    },
+    {
+      "name": "NASA HLS — point NDVI",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/hls?lat={{lat}}&lon={{lon}}&start={{start}}&end={{end}}&limit=3", "description": "NDVI de HLS Sentinel-2, con máscara de nubes. Requiere EARTHDATA_TOKEN en el servidor." }
+    },
+    {
+      "name": "NASA SRTM — terrain",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/terrain?lat={{lat}}&lon={{lon}}", "description": "Elevación y estimación de pendiente local. Requiere EARTHDATA_TOKEN en el servidor." }
+    },
+    {
+      "name": "NASA GIBS — imagery PNG",
+      "request": { "method": "GET", "header": [{ "key": "Accept", "value": "image/png" }], "url": "{{baseUrl}}/api/nasa/imagery?lat={{lat}}&lon={{lon}}&layer=ndvi16Day&date={{start}}&sizeKm=20&width=512&height=512", "description": "Imagen PNG NDVI histórica. Usa ndvi16Day para fechas pasadas. ndvi8Day es una capa rolling de near-real-time y puede devolver una imagen transparente para fechas antiguas. Usa Send and Download para guardar el PNG." }
+    }
+  ]
+}
