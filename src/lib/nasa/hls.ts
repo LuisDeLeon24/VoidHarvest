@@ -1,9 +1,8 @@
-import { fromUrl } from "geotiff";
-
 import type { DatasetGranule } from "@/types/nasa";
 
 import { searchDatasetAssets, type DataAsset } from "./cmr";
-import { assertNasaAssetUrl, requireEarthdataToken } from "./earthdata";
+import { requireEarthdataToken } from "./earthdata";
+import { sampleGeoTiffPixel } from "./geotiff";
 import { ApiError } from "./http";
 
 export type HlsNdviSample = {
@@ -18,68 +17,22 @@ const DAY_MS = 86_400_000;
 const HLS_CACHE_TTL_MS = 12 * 60 * 60 * 1000;
 const HLS_RESULT_CACHE = new Map<string, { savedAt: number; value: { product: string; resolution: string; samples: HlsNdviSample[] } }>();
 
-function latLonToUtm(lat: number, lon: number, zone: number): [number, number] {
-  const a = 6_378_137;
-  const eccSq = 0.00669438;
-  const eccPrimeSq = eccSq / (1 - eccSq);
-  const k0 = 0.9996;
-  const phi = (lat * Math.PI) / 180;
-  const lambda = (lon * Math.PI) / 180;
-  const lambda0 = (((zone - 1) * 6 - 180 + 3) * Math.PI) / 180;
-  const sinPhi = Math.sin(phi);
-  const cosPhi = Math.cos(phi);
-  const tanPhi = Math.tan(phi);
-  const n = a / Math.sqrt(1 - eccSq * sinPhi * sinPhi);
-  const t = tanPhi * tanPhi;
-  const c = eccPrimeSq * cosPhi * cosPhi;
-  const aa = cosPhi * (lambda - lambda0);
-  const m =
-    a *
-    ((1 - eccSq / 4 - (3 * eccSq ** 2) / 64 - (5 * eccSq ** 3) / 256) * phi -
-      ((3 * eccSq) / 8 + (3 * eccSq ** 2) / 32 + (45 * eccSq ** 3) / 1024) * Math.sin(2 * phi) +
-      ((15 * eccSq ** 2) / 256 + (45 * eccSq ** 3) / 1024) * Math.sin(4 * phi) -
-      ((35 * eccSq ** 3) / 3072) * Math.sin(6 * phi));
-  const easting =
-    500_000 +
-    k0 *
-      n *
-      (aa + ((1 - t + c) * aa ** 3) / 6 + ((5 - 18 * t + t ** 2 + 72 * c - 58 * eccPrimeSq) * aa ** 5) / 120);
-  let northing =
-    k0 *
-    (m +
-      n *
-        tanPhi *
-        (aa ** 2 / 2 +
-          ((5 - t + 9 * c + 4 * c ** 2) * aa ** 4) / 24 +
-          ((61 - 58 * t + t ** 2 + 600 * c - 330 * eccPrimeSq) * aa ** 6) / 720));
-  if (lat < 0) northing += 10_000_000;
-  return [easting, northing];
-}
-
 async function sampleGeoTiff(asset: DataAsset, lat: number, lon: number, token: string): Promise<number> {
-  const url = assertNasaAssetUrl(asset.url);
-  const signal = AbortSignal.timeout(60_000);
-  const tiff = await fromUrl(url.toString(), {
-    headers: { Authorization: `Bearer ${token}` },
-    allowFullFile: false,
-  }, signal);
-  const image = await tiff.getImage();
-  const geoKeys = image.getGeoKeys();
-  const epsg = Number(geoKeys?.ProjectedCSTypeGeoKey);
-  const zone = epsg >= 32601 && epsg <= 32660 ? epsg - 32600 : epsg >= 32701 && epsg <= 32760 ? epsg - 32700 : 0;
-  if (zone < 1 || zone > 60) {
-    throw new ApiError(502, "HLS_UNSUPPORTED_PROJECTION", "The HLS scene is not in a supported UTM projection.");
-  }
-
-  const [x, y] = latLonToUtm(lat, lon, zone);
-  const [minX, minY, maxX, maxY] = image.getBoundingBox();
-  if (x < minX || x > maxX || y < minY || y > maxY) {
-    throw new ApiError(404, "POINT_OUTSIDE_HLS_TILE", "The requested point is outside the HLS raster.");
-  }
-  const col = Math.min(image.getWidth() - 1, Math.floor(((x - minX) / (maxX - minX)) * image.getWidth()));
-  const row = Math.min(image.getHeight() - 1, Math.floor(((maxY - y) / (maxY - minY)) * image.getHeight()));
-  const raster = await image.readRasters({ window: [col, row, col + 1, row + 1], interleave: true });
-  return Number(raster[0]);
+  const pixel = await sampleGeoTiffPixel({
+    url: asset.url,
+    lat,
+    lon,
+    token,
+    projectionError: {
+      code: "HLS_UNSUPPORTED_PROJECTION",
+      message: "The HLS scene is not in a supported UTM projection.",
+    },
+    outsideError: {
+      code: "POINT_OUTSIDE_HLS_TILE",
+      message: "The requested point is outside the HLS raster.",
+    },
+  });
+  return pixel.value;
 }
 
 function findAsset(assets: DataAsset[], band: "B08" | "B04" | "Fmask"): DataAsset | undefined {

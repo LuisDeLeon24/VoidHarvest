@@ -314,3 +314,55 @@ export type FieldProfile = {
   gaps: string[];
   layerErrors: Array<{ layer: string; message: string }>;
 };
+
+/* ------------------------------------------------------------------ *
+ * ECOSTRESS — land surface temperature (L2T LSTE) and
+ * evapotranspiration (L3T JET), Collection 3 (V003)
+ * ------------------------------------------------------------------ */
+
+export type EcostressProduct = "lst" | "et";
+
+/** How a pixel survived the cloud / QC / fill masks. */
+export type EcostressQuality = "clear" | "masked" | "no_data";
+
+export type EcostressLstSample = {
+  /** YYYY-MM-DD of the overpass. */
+  date: string;
+  /** Land surface temperature in Celsius, only when the pixel is clear. */
+  lstC: number | null;
+  quality: EcostressQuality;
+  granuleId: string;
+};
+
+export type EcostressEtSample = {
+  /** YYYY-MM-DD of the overpass. */
+  date: string;
+  /** Daily evapotranspiration in mm/day, only when the pixel is clear. */
+  etMmDay: number | null;
+  quality: EcostressQuality;
+  granuleId: string;
+  /** Reference ET0 for the same day (NASA POWER + Hargreaves). Only with rwsi=1. */
+  et0MmDay?: number | null;
+  /** Relative Water Stress Index, 0 = no stress .. 1 = maximum stress. Only with rwsi=1. */
+  rwsi?: number | null;
+};
+
+export type EcostressLstResult = {
+  product: "lst";
+  dataset: string;
+  resolution: string;
+  unit: "celsius";
+  samples: EcostressLstSample[];
+};
+
+export type EcostressEtResult = {
+  product: "et";
+  dataset: string;
+  resolution: string;
+  unit: "mm/day";
+  /** True when the caller asked for rwsi=1 and ET0/RWSI columns were computed. */
+  rwsiRequested: boolean;
+  samples: EcostressEtSample[];
+};
+
+export type EcostressResult = EcostressLstResult | EcostressEtResult;

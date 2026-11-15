@@ -88,6 +88,15 @@
     {
       "name": "NASA GIBS — imagery PNG",
       "request": { "method": "GET", "header": [{ "key": "Accept", "value": "image/png" }], "url": "{{baseUrl}}/api/nasa/imagery?lat={{lat}}&lon={{lon}}&layer=ndvi16Day&date={{start}}&sizeKm=20&width=512&height=512", "description": "Imagen PNG NDVI histórica. Usa ndvi16Day para fechas pasadas. ndvi8Day es una capa rolling de near-real-time y puede devolver una imagen transparente para fechas antiguas. Usa Send and Download para guardar el PNG." }
+    },
+    {
+      "name": "FAO GAEZ v5 — suitability, yield and water deficit",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/agronomy/gaez?lat={{lat}}&lon={{lon}}&crops=MAIZ,BEAN,COFF,SUGC&waterManagement=LRLM",
+        "description": "Muestrea el baseline GAEZ v5 HP0120 (2001–2020): índice de aptitud, rendimiento alcanzable y déficit hídrico del ciclo. Elige uno de LRLM/HRLM/LILM/HILM. actualYieldKgHa es opcional y solo con un cultivo para obtener YBI; usa la misma base de producto que GAEZ."
+      }
     }
   ]
 }

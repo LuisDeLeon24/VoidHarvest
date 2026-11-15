@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: 47be5e3f-35cf-439d-8a03-e52423303c8d
+
+localResources:
+  collections:
+    - ../VoidHarvest.postman_collection.json

@@ -41,6 +41,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Informe
           </Link>
+          <Link
+            href="/validacion-global"
+            className="text-zinc-600 transition-colors hover:text-foreground dark:text-zinc-400"
+          >
+            Validación global
+          </Link>
         </nav>
         {children}
       </body>

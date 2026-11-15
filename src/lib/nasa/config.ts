@@ -73,6 +73,8 @@ export type DatasetDefinition = {
   requiresAuth: boolean;
   /** Reference coverage, used in the response when no granules are found. */
   coverage: string;
+  /** CMR collection version to pin. Only set it when the version matters. */
+  version?: string;
   note?: string;
   /** Included in the lightweight field profile by default. */
   core?: boolean;
@@ -135,6 +137,7 @@ export const NASA_DATASETS: DatasetDefinition[] = [
     variables: ["land surface temperature", "emissivity"],
     requiresAuth: true,
     coverage: "2018-present",
+    version: "003",
     core: true,
     note: "Targeted instrument: coverage over a given field is sparse, so an empty window is normal.",
   },
@@ -147,6 +150,7 @@ export const NASA_DATASETS: DatasetDefinition[] = [
     variables: ["evapotranspiration"],
     requiresAuth: true,
     coverage: "2018-present",
+    version: "003",
   },
   {
     id: "hls_landsat",

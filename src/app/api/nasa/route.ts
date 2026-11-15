@@ -97,6 +97,16 @@ const ENDPOINTS = [
     authentication: "Requires EARTHDATA_TOKEN.",
   },
   {
+    path: "/api/nasa/ecostress",
+    method: "GET",
+    summary:
+      "Point samples from ECOSTRESS Collection 3 (V003), cloud and QC masked. `product=lst` returns land surface temperature in Celsius (ECO_L2T_LSTE); `product=et` returns daily evapotranspiration in mm/day (ECO_L3T_JET). Add `rwsi=1` to the ET product for a NASA POWER ET0 baseline and the RWSI.",
+    params: ["product=lst|et", "lat", "lon", "start", "end", "limit", "rwsi"],
+    example: `/api/nasa/ecostress?${DEMO_POINT}&product=lst&start=2024-06-01&end=2024-06-30`,
+    upstream: ["NASA CMR", "NASA ECOSTRESS Earthdata Cloud", "NASA POWER (rwsi=1)"],
+    authentication: "Requires EARTHDATA_TOKEN.",
+  },
+  {
     path: "/api/nasa/terrain",
     method: "GET",
     summary: "Reads the SRTM elevation tile and estimates local slope from neighboring pixels.",
@@ -134,7 +144,7 @@ export async function GET() {
       upstreamCaching: "Responses are cached on the server (days for climate and soil, hours for CMR).",
       noCredentialEndpoints: ["/api/nasa/power", "/api/nasa/ndvi", "/api/nasa/soil", "/api/nasa/catalog", "/api/nasa/assets", "/api/nasa/imagery", "/api/nasa/field-profile"],
       earthdataProtectedDownloadEndpoint: "/api/nasa/assets/download",
-      earthdataAnalyticEndpoints: ["/api/nasa/hls", "/api/nasa/terrain"],
+      earthdataAnalyticEndpoints: ["/api/nasa/hls", "/api/nasa/terrain", "/api/nasa/ecostress"],
     },
     endpoints: ENDPOINTS,
     powerParameters: POWER_PARAMETER_IDS,

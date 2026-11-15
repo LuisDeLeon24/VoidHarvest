@@ -48,12 +48,28 @@ granule id, and filename returned by the asset search. Do not use a
 `NEXT_PUBLIC_` variable for the token.
 
 The download route streams original files; it does not decode every raster,
-NetCDF, or HDF5 product. The project does sample HLS Sentinel-2 NDVI and SRTM
-terrain, and calculates the currently supported agronomic indicators through
-`/api/formulas`. SMAP, IMERG, and ECOSTRESS files are not yet decoded into
-analytical time series. Copernicus Sentinel-2 search and ERA5 job submission
-are connected, but their imagery/NetCDF products are not yet processed by the
-formula endpoint. See the [full project documentation](docs/VOIDHARVEST_DOCUMENTACION.md).
+NetCDF, or HDF5 product. NASA ECOSTRESS V003 is sampled separately through
+`/api/nasa/ecostress` for point time series of land-surface temperature and
+evapotranspiration; the ET response can optionally include RWSI. These satellite
+results do not feed the local operational frontend datasets.
+
+### Global agronomy layer
+
+FAO/IIASA GAEZ v5 is available through `GET /api/agronomy/gaez`. It samples
+official global rasters for crop suitability, attainable yield, and crop-cycle
+water deficit. The current integration uses the historical 2001–2020 baseline
+and supports point queries around Guatemala, including Jocotenango,
+Chimaltenango, and Escuintla. It provides context at roughly 1 km resolution;
+it does not represent a parcel survey or replace local farm records. Optional
+YBI compares a caller-supplied actual yield with GAEZ attainable yield, so both
+values must use a matching crop/product basis. This module is isolated from
+local / regional data routes and the NASA ECOSTRESS adapter.
+
+Copernicus Sentinel-2 search and ERA5 job submission are connected, but their
+imagery/NetCDF products are not yet processed by the formula endpoint. See the
+[full project documentation](docs/VOIDHARVEST_DOCUMENTACION.md),
+[data source register](docs/Data%20sources.md), and
+[endpoint reference](docs/Endpoints.md).
 
 ## Working together
 
@@ -69,6 +85,8 @@ npm run dev
 npm run build
 npm run start
 npm run lint
+npm run typecheck
+npm test
 ```
 
 ## Servicios conectados y fórmulas

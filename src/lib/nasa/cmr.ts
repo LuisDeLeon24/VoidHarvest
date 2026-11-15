@@ -100,6 +100,7 @@ export async function searchDatasetAssets(args: {
   const padding = 0.05;
   const url = new URL(BASE_URL);
   url.searchParams.set("short_name", dataset.shortName);
+  if (dataset.version) url.searchParams.set("version", dataset.version);
   url.searchParams.set(
     "bounding_box",
     [lon - padding, lat - padding, lon + padding, lat + padding]
@@ -158,6 +159,7 @@ export async function resolveDatasetAsset(args: {
   const url = new URL(BASE_URL);
   url.searchParams.set("concept_id", args.granuleId);
   url.searchParams.set("short_name", dataset.shortName);
+  if (dataset.version) url.searchParams.set("version", dataset.version);
   url.searchParams.set("page_size", "1");
   const { data } = await fetchJsonWithMeta<CmrRaw>(url, SOURCE);
   const entry = data.feed?.entry?.[0];
@@ -205,6 +207,7 @@ export async function searchDataset(args: {
 
   const url = new URL(BASE_URL);
   url.searchParams.set("short_name", dataset.shortName);
+  if (dataset.version) url.searchParams.set("version", dataset.version);
   url.searchParams.set(
     "bounding_box",
     [lon - padding, lat - padding, lon + padding, lat + padding]
