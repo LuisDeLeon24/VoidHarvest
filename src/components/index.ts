@@ -1,2 +1,3 @@
 /** Shared UI components. Export them from this file as they are added. */
-export {};
+export { DataExplorer } from "./data-explorer";
+export { StoredDataPanel } from "./stored-data-panel";
