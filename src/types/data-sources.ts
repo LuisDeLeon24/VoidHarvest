@@ -2,7 +2,7 @@
 
 export type CkanPortal = "senacyt" | "ine";
 
-export type DataSourceId = "hdx" | "ckan" | "wfs";
+export type DataSourceId = "hdx" | "ckan" | "wfs" | "prices";
 
 export interface HdxDatasetResource {
   id: string;
@@ -124,4 +124,52 @@ export interface StoredData {
     resources: number;
     features: number;
   };
+}
+
+/** Regional agronomy aggregates read from `region_agri_summary`. */
+export interface RegionAgriSummary {
+  cod_dep: string;
+  departamen: string;
+  codigo_mun: string;
+  municipio: string;
+  basic_grains_ha: number;
+  pasture_ha: number;
+  dry_corridor_ha: number;
+  forest_potential_ha: number;
+}
+
+/** Regional hazard exposure read from `region_hazard_summary`. */
+export interface RegionHazardSummary {
+  cod_dep: string;
+  departamen: string;
+  codigo_mun: string;
+  municipio: string;
+  hazard: string;
+  hazard_ha: number;
+}
+
+/** A basic-grain wholesale price read from `agri_prices`. */
+export interface StoredAgriPrice {
+  product: string;
+  measure: string | null;
+  price: number;
+  currency: string | null;
+  observed_at: string | null;
+  market: string | null;
+}
+
+/** A municipality's climate-risk exposure (from `computeRiskExposure`). */
+export interface RegionRisk {
+  codigo_mun: string;
+  hazard: string;
+  exposure: number;
+}
+
+/** Everything the /informes report needs, in one payload. */
+export interface RegionReport {
+  regions: RegionAgriSummary[];
+  hazards: RegionHazardSummary[];
+  prices: StoredAgriPrice[];
+  risk: RegionRisk[];
+  generatedAt: string;
 }

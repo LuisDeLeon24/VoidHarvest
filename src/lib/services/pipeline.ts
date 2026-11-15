@@ -12,6 +12,7 @@ import {
   fetchSenacytAgronomy,
   listAgronomyLayers,
 } from "@/lib/services/agronomy-feed";
+import { fetchAgriPrices, listPriceResources } from "@/lib/services/prices";
 
 interface SyncOptions {
   hdxRows?: number;
@@ -181,7 +182,7 @@ export class PipelineService {
 
   async ingestWfsLayer(
     typeName: string,
-    maxFeatures = 25,
+    maxFeatures = 0,
   ): Promise<IngestResult> {
     const source = `wfs:${typeName}`;
     return this.recordRun(source, async () => {
@@ -190,21 +191,31 @@ export class PipelineService {
         maxFeatures,
       });
 
+      const featureIds: string[] = [];
+      const properties: string[] = [];
+      const geometries: (string | null)[] = [];
+      collection.features.forEach((feature, index) => {
+        featureIds.push(String(feature.id ?? index));
+        properties.push(JSON.stringify(feature.properties ?? {}));
+        geometries.push(
+          feature.geometry ? JSON.stringify(feature.geometry) : null,
+        );
+      });
+
       const pool = getPool();
       const client = await pool.connect();
       try {
         await client.query("begin");
-        let count = 0;
-        for (const [index, feature] of collection.features.entries()) {
-          const featureId = String(feature.id ?? index);
-          const geometry = feature.geometry
-            ? JSON.stringify(feature.geometry)
-            : null;
+        const chunkSize = 500;
+        for (let start = 0; start < featureIds.length; start += chunkSize) {
+          const end = Math.min(start + chunkSize, featureIds.length);
           await client.query(
             `insert into spatial_features (source, layer, feature_id, properties, geom)
-             values ($1, $2, $3, $4,
-               case when $5::text is null then null
-                    else ST_SetSRID(ST_GeomFromGeoJSON($5), 4326) end)
+             select $1, $2, f.feature_id, f.properties::jsonb,
+               case when f.geometry is null then null
+                    else ST_SetSRID(ST_GeomFromGeoJSON(f.geometry), 4326) end
+             from unnest($3::text[], $4::text[], $5::text[])
+               as f(feature_id, properties, geometry)
              on conflict (source, layer, feature_id) do update set
                properties = excluded.properties,
                geom = excluded.geom,
@@ -212,17 +223,16 @@ export class PipelineService {
             [
               "ideg",
               typeName,
-              featureId,
-              JSON.stringify(feature.properties ?? {}),
-              geometry,
+              featureIds.slice(start, end),
+              properties.slice(start, end),
+              geometries.slice(start, end),
             ],
           );
-          count += 1;
         }
         await client.query("commit");
         return {
           source,
-          records: count,
+          records: featureIds.length,
           durationMs: Date.now() - started,
         };
       } catch (error) {
@@ -231,6 +241,64 @@ export class PipelineService {
       } finally {
         client.release();
       }
+    });
+  }
+
+  /**
+   * Ingests basic-grain wholesale prices from the SENACYT CKAN datastore.
+   * Requires `ckan` to have been synced first so resource ids are known.
+   */
+  async syncPrices(options: { maxResources?: number } = {}): Promise<IngestResult> {
+    return this.recordRun("prices", async () => {
+      const started = Date.now();
+      const resources = await listPriceResources();
+      const selected = options.maxResources
+        ? resources.slice(0, options.maxResources)
+        : resources;
+      const prices = await fetchAgriPrices(selected);
+
+      const pool = getPool();
+      const client = await pool.connect();
+      try {
+        await client.query("begin");
+        for (const price of prices) {
+          await client.query(
+            `insert into agri_prices
+               (portal, resource_id, market, actor, product, measure, price, currency, periodicity, observed_at)
+             values ('senacyt', $1, $2, $3, $4, $5, $6, $7, $8, $9)
+             on conflict (portal, resource_id, product, measure, observed_at) do update set
+               market = excluded.market,
+               actor = excluded.actor,
+               price = excluded.price,
+               currency = excluded.currency,
+               periodicity = excluded.periodicity,
+               ingested_at = now()`,
+            [
+              price.resourceId,
+              price.market,
+              price.actor,
+              price.product,
+              price.measure,
+              price.price,
+              price.currency,
+              price.periodicity,
+              price.observedAt,
+            ],
+          );
+        }
+        await client.query("commit");
+      } catch (error) {
+        await client.query("rollback");
+        throw error;
+      } finally {
+        client.release();
+      }
+
+      return {
+        source: "prices",
+        records: prices.length,
+        durationMs: Date.now() - started,
+      };
     });
   }
 
@@ -259,17 +327,19 @@ export class PipelineService {
           : options.all
             ? (await new WfsConnector().listLayers())
             : await listAgronomyLayers();
-        const maxFeatures = options.wfsMaxFeatures ?? 25;
+        const maxFeatures = options.wfsMaxFeatures ?? 0;
         return mapWithConcurrency(layers, 5, (layer) =>
           this.ingestWfsLayer(layer.name, maxFeatures),
         );
       }
+      case "prices":
+        return [await this.syncPrices()];
     }
   }
 }
 
 /** Runs `fn` over `items` with a bounded number of concurrent workers. */
-async function mapWithConcurrency<T, R>(
+export async function mapWithConcurrency<T, R>(
   items: T[],
   limit: number,
   fn: (item: T) => Promise<R>,

@@ -1,7 +1,7 @@
 import { PipelineService } from "@/lib/services/pipeline";
 import type { DataSourceId } from "@/types";
 
-const SOURCES: DataSourceId[] = ["hdx", "ckan", "wfs"];
+const SOURCES: DataSourceId[] = ["hdx", "ckan", "wfs", "prices"];
 
 function isSource(value: string): value is DataSourceId {
   return SOURCES.includes(value as DataSourceId);

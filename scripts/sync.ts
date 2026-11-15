@@ -2,7 +2,7 @@ import { join } from "node:path";
 import type { DataSourceId } from "../src/types";
 import { PipelineService } from "../src/lib/services/pipeline";
 
-const SOURCES: DataSourceId[] = ["hdx", "ckan", "wfs"];
+const SOURCES: DataSourceId[] = ["hdx", "ckan", "wfs", "prices"];
 
 function loadEnv() {
   try {

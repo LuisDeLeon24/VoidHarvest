@@ -68,26 +68,85 @@ create or replace view spatial_layer_counts as
   from spatial_features
   group by layer;
 
+-- Basic-grain wholesale prices from the SENACYT CKAN datastore.
+create table if not exists agri_prices (
+  id bigserial primary key,
+  portal text not null,
+  resource_id text not null,
+  market text,
+  actor text,
+  product text not null,
+  measure text not null default '',
+  price numeric not null,
+  currency text,
+  periodicity text,
+  observed_at date not null default '1900-01-01',
+  ingested_at timestamptz not null default now(),
+  unique (portal, resource_id, product, measure, observed_at)
+);
+
+-- Regional agronomy aggregates per municipality (basic grains, pasture, etc.).
+create or replace view region_agri_summary as
+  select
+    coalesce(properties->>'cod_dep', '') as cod_dep,
+    coalesce(properties->>'departamen', '') as departamen,
+    coalesce(properties->>'codigo_mun', '') as codigo_mun,
+    coalesce(properties->>'municipio', '') as municipio,
+    sum(case when layer = 'fisico_natural:agri_granos_basicos'
+              and (properties->>'area_ha') ~ '^[0-9.]+$'
+             then (properties->>'area_ha')::numeric else 0 end)::float8 as basic_grains_ha,
+    sum(case when layer = 'fisico_natural:ganaderia_pasto_cultivado'
+              and (properties->>'area_ha') ~ '^[0-9.]+$'
+             then (properties->>'area_ha')::numeric else 0 end)::float8 as pasture_ha,
+    sum(case when layer = 'indicadores_cc:areas_agricolas_corredor_seco'
+              and (properties->>'area_ha') ~ '^[0-9.]+$'
+             then (properties->>'area_ha')::numeric else 0 end)::float8 as dry_corridor_ha,
+    sum(case when layer = 'indicadores_cc:potencial_forestal_con_bosque'
+              and (properties->>'area_ha') ~ '^[0-9.]+$'
+             then (properties->>'area_ha')::numeric else 0 end)::float8 as forest_potential_ha
+  from spatial_features
+  where properties ? 'codigo_mun'
+  group by 1, 2, 3, 4;
+
+-- Regional hazard exposure per municipality (drought/flood/landslide area).
+create or replace view region_hazard_summary as
+  select
+    coalesce(properties->>'cod_dep', '') as cod_dep,
+    coalesce(properties->>'departamen', '') as departamen,
+    coalesce(properties->>'codigo_mun', '') as codigo_mun,
+    coalesce(properties->>'municipio', '') as municipio,
+    layer as hazard,
+    sum(case when (properties->>'area_ha') ~ '^[0-9.]+$'
+             then (properties->>'area_ha')::numeric else 0 end)::float8 as hazard_ha
+  from spatial_features
+  where properties ? 'codigo_mun'
+    and layer like 'indicadores_cc:areas_%'
+  group by 1, 2, 3, 4, 5;
+
 -- Public read access for the Supabase `anon` role (PostgREST / supabase-js).
 alter table hdx_datasets enable row level security;
 alter table ckan_packages enable row level security;
 alter table ckan_resources enable row level security;
 alter table spatial_features enable row level security;
 alter table ingest_runs enable row level security;
+alter table agri_prices enable row level security;
 
 drop policy if exists "public read" on hdx_datasets;
 drop policy if exists "public read" on ckan_packages;
 drop policy if exists "public read" on ckan_resources;
 drop policy if exists "public read" on spatial_features;
 drop policy if exists "public read" on ingest_runs;
+drop policy if exists "public read" on agri_prices;
 
 create policy "public read" on hdx_datasets for select using (true);
 create policy "public read" on ckan_packages for select using (true);
 create policy "public read" on ckan_resources for select using (true);
 create policy "public read" on spatial_features for select using (true);
 create policy "public read" on ingest_runs for select using (true);
+create policy "public read" on agri_prices for select using (true);
 
-grant select on hdx_datasets, ckan_packages, ckan_resources, spatial_features, ingest_runs
+grant select on hdx_datasets, ckan_packages, ckan_resources, spatial_features, ingest_runs, agri_prices
   to anon, authenticated;
 grant select on spatial_layer_counts to anon, authenticated;
+grant select on region_agri_summary, region_hazard_summary to anon, authenticated;
 

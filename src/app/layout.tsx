@@ -35,6 +35,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Datos
           </Link>
+          <Link
+            href="/informes"
+            className="text-zinc-600 transition-colors hover:text-foreground dark:text-zinc-400"
+          >
+            Informe
+          </Link>
         </nav>
         {children}
       </body>
