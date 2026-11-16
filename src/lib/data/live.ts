@@ -5,6 +5,7 @@
  */
 
 import { cacheLife } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
 import { loadSmapObservations } from "@/app/api/nasa/smap/route";
 import { getGaezPoint } from "@/lib/agronomy/gaez";
 import { listAquacropPresets } from "@/lib/aquacrop/client";
@@ -111,7 +112,10 @@ async function tryGet<T>(task: () => Promise<T>): Promise<T | null> {
   try {
     return await withTimeout(task(), 12_000);
   } catch (error) {
-    if (typeof error === "object" && error !== null && "digest" in error) throw error;
+    // Cached upstream failures also carry a digest. Re-throw only Next's own
+    // control-flow errors (redirect, notFound, prerender interrupt) so a MODIS
+    // timeout falls back to the local data instead of failing the build.
+    unstable_rethrow(error);
     return null;
   }
 }
