@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { DemoBanner } from "@/components/decision/DataBadges";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { PlatformGate } from "@/components/session/PlatformGate";
 
@@ -17,12 +16,7 @@ export default function AppLayout({ children }: LayoutProps<"/app">) {
           <Sidebar />
         </Suspense>
         <main id="platform-main" className="min-w-0 flex-1 px-5 py-5 sm:px-8 md:px-10 md:py-7">
-          <div className="mx-auto max-w-[1180px]">
-            <div className="mb-5 flex justify-end">
-              <DemoBanner />
-            </div>
-            {children}
-          </div>
+          <div className="mx-auto max-w-[1180px]">{children}</div>
         </main>
       </div>
     </PlatformGate>
