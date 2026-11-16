@@ -1,0 +1,19 @@
+$kind: http-request
+name: 'MODIS - NDVI'
+method: GET
+url: '{{baseUrl}}/api/nasa/ndvi?lat={{lat}}&lon={{lon}}&index=NDVI&product=MOD13Q1&start={{start}}&end={{end}}'
+order: 11000
+description: 'Serie NDVI/EVI MODIS de 16 días. Acepta MOD13Q1 o MYD13Q1.'
+queryParams:
+  - key: lat
+    value: '{{lat}}'
+  - key: lon
+    value: '{{lon}}'
+  - key: index
+    value: NDVI
+  - key: product
+    value: MOD13Q1
+  - key: start
+    value: '{{start}}'
+  - key: end
+    value: '{{end}}'

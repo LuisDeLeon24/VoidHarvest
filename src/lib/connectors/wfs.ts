@@ -11,6 +11,10 @@ export const IDEG_WFS_ENDPOINT =
 interface FetchLayerOptions {
   /** WFS 1.1.0 uses `maxFeatures`; 0 or undefined means no limit. */
   maxFeatures?: number;
+  /** GeoServer paging offset supported by IDEG's WFS endpoint. */
+  startIndex?: number;
+  /** Optional GeoServer CQL filter to keep regional extracts small. */
+  cqlFilter?: string;
 }
 
 /** Client for OGC WFS services that return GeoJSON. */
@@ -19,7 +23,7 @@ export class WfsConnector {
 
   async fetchGeoJsonLayer(
     typeName: string,
-    { maxFeatures = 0 }: FetchLayerOptions = {},
+    { maxFeatures = 0, startIndex = 0, cqlFilter }: FetchLayerOptions = {},
   ): Promise<GeoJsonFeatureCollection> {
     const url = new URL(this.endpoint);
     url.searchParams.set("service", "WFS");
@@ -32,6 +36,10 @@ export class WfsConnector {
     if (maxFeatures > 0) {
       url.searchParams.set("maxFeatures", String(maxFeatures));
     }
+    if (startIndex > 0) {
+      url.searchParams.set("startIndex", String(startIndex));
+    }
+    if (cqlFilter) url.searchParams.set("CQL_FILTER", cqlFilter);
 
     return fetchJsonInsecure<GeoJsonFeatureCollection>(url.toString(), {
       timeoutMs: 60_000,

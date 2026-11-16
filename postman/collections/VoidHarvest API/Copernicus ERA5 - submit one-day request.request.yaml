@@ -1,0 +1,13 @@
+$kind: http-request
+name: 'Copernicus ERA5 - submit one-day request'
+method: POST
+url: '{{baseUrl}}/api/copernicus/era5?lat={{lat}}&lon={{lon}}&date={{start}}'
+order: 6000
+description: 'Envía al CDS una solicitud horaria de un día; requiere CDS_API_KEY en el servidor y términos aceptados. Devuelve job asíncrono; NetCDF no se decodifica todavía.'
+queryParams:
+  - key: lat
+    value: '{{lat}}'
+  - key: lon
+    value: '{{lon}}'
+  - key: date
+    value: '{{start}}'

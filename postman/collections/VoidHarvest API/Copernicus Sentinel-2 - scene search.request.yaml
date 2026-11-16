@@ -1,0 +1,19 @@
+$kind: http-request
+name: 'Copernicus Sentinel-2 - scene search'
+method: GET
+url: '{{baseUrl}}/api/copernicus/sentinel-2?lat={{lat}}&lon={{lon}}&start={{start}}&end={{end}}&limit=5&maxCloud=30'
+order: 4000
+description: 'Búsqueda STAC de escenas Sentinel-2 L2A, metadatos y enlaces. Aún no descarga bandas ni calcula índices.'
+queryParams:
+  - key: lat
+    value: '{{lat}}'
+  - key: lon
+    value: '{{lon}}'
+  - key: start
+    value: '{{start}}'
+  - key: end
+    value: '{{end}}'
+  - key: limit
+    value: '5'
+  - key: maxCloud
+    value: '30'

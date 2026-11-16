@@ -426,3 +426,4 @@ export type {
   VegetationSample,
   VegetationSeries,
 } from "./nasa";
+export * from "./field-measurements";

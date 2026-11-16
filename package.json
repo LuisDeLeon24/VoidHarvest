@@ -13,6 +13,8 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/ecostress.test.ts",
     "migrate": "tsx scripts/migrate.ts",
+    "migrate:all": "tsx scripts/migrate-to-supabase.ts",
+    "seed:field-baseline": "tsx scripts/seed-field-baseline.ts",
     "sync": "tsx scripts/sync.ts"
   },
   "dependencies": {

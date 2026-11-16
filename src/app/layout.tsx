@@ -70,6 +70,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Informe
           </Link>
           <Link
+            href="/campo"
+            className="text-zinc-600 transition-colors hover:text-foreground dark:text-zinc-400"
+          >
+            Mediciones de campo
+          </Link>
+          <Link
             href="/validacion-global"
             className="text-zinc-600 transition-colors hover:text-foreground dark:text-zinc-400"
           >

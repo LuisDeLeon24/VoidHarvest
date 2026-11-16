@@ -1,0 +1,24 @@
+$kind: http-request
+name: 'NASA GIBS - imagery PNG'
+method: GET
+url: '{{baseUrl}}/api/nasa/imagery?lat={{lat}}&lon={{lon}}&layer=ndvi16Day&date={{start}}&sizeKm=20&width=512&height=512'
+order: 18000
+description: 'Imagen PNG NDVI histórica. Usa ndvi16Day para fechas pasadas. ndvi8Day es una capa rolling de near-real-time y puede devolver una imagen transparente para fechas antiguas. Usa Send and Download para guardar el PNG.'
+queryParams:
+  - key: lat
+    value: '{{lat}}'
+  - key: lon
+    value: '{{lon}}'
+  - key: layer
+    value: ndvi16Day
+  - key: date
+    value: '{{start}}'
+  - key: sizeKm
+    value: '20'
+  - key: width
+    value: '512'
+  - key: height
+    value: '512'
+headers:
+  - key: Accept
+    value: image/png

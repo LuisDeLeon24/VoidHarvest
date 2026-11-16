@@ -1,0 +1,11 @@
+$kind: http-request
+name: Field profile
+method: GET
+url: '{{baseUrl}}/api/nasa/field-profile?lat={{lat}}&lon={{lon}}'
+order: 8000
+description: 'Perfil consolidado del campo: clima, suelo, vegetación, disponibilidad de datos e indicadores derivados.'
+queryParams:
+  - key: lat
+    value: '{{lat}}'
+  - key: lon
+    value: '{{lon}}'

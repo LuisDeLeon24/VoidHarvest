@@ -123,7 +123,8 @@ Append `?all=1` (GET) or `{ "all": true }` (POST) to **bypass** the agronomy fil
 ### CLI
 
 ```bash
-npm run migrate        # create tables, view, RLS policies, grants
+npm run migrate:all    # ingest current datasets through Supabase HTTPS
+# Apply schema.sql separately in the Supabase SQL Editor when DDL changes
 npm run sync hdx       # ingest HDX
 npm run sync ckan      # ingest SENACYT + INE
 npm run sync wfs       # ingest all agronomy WFS layers

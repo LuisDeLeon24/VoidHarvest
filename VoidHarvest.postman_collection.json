@@ -13,7 +13,8 @@
     { "key": "end", "value": "2024-03-01", "type": "string" },
     { "key": "dataset", "value": "srtm", "type": "string" },
     { "key": "granuleId", "value": "REEMPLAZAR_CON_GRANULE_ID", "type": "string" },
-    { "key": "filename", "value": "REEMPLAZAR_CON_NOMBRE_DE_ARCHIVO", "type": "string" }
+    { "key": "filename", "value": "REEMPLAZAR_CON_NOMBRE_DE_ARCHIVO", "type": "string" },
+    { "key": "syncApiToken", "value": "", "type": "string" }
   ],
   "item": [
     {
@@ -96,6 +97,28 @@
         "header": [],
         "url": "{{baseUrl}}/api/agronomy/gaez?lat={{lat}}&lon={{lon}}&crops=MAIZ,BEAN,COFF,SUGC&waterManagement=LRLM",
         "description": "Muestrea el baseline GAEZ v5 HP0120 (2001–2020): índice de aptitud, rendimiento alcanzable y déficit hídrico del ciclo. Elige uno de LRLM/HRLM/LILM/HILM. actualYieldKgHa es opcional y solo con un cultivo para obtener YBI; usa la misma base de producto que GAEZ."
+      }
+    },
+    {
+      "name": "Supabase — sync local dataset",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{syncApiToken}}", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": { "mode": "raw", "raw": "{}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/sync/hdx",
+        "description": "Sincronización HTTPS protegida. Configura syncApiToken igual a SYNC_API_TOKEN del servidor; el token service role no se agrega a Postman. Reemplaza hdx por ckan, wfs o prices para elegir otra fuente."
+      }
+    },
+    {
+      "name": "Field measurements - Jocotenango soil baseline",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/field-measurements?campaignId=nasa-space-apps-jocotenango-2026-11-14",
+        "description": "Reads the first-party campaign, normalized C1-C3 measurements, report findings, limitations, proposed rotations, qualitative pH notes, and NASA POWER context from Supabase. Read only. Sensor moisture values are relative to the project's calibration, not physical soil water content."
       }
     }
   ]
