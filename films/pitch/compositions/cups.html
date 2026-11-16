@@ -1,0 +1,110 @@
+<html data-composition-variables='[
+  {"id":"nasaLine","type":"string","label":"NASA line","default":"That pit, beside NASA."},
+  {"id":"farmLine","type":"string","label":"Farm line","default":"Milpa, avocado and lemon."}
+]'>
+<template>
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 300;
+      font-style: normal;
+      src: url("assets/fonts/IBMPlexSans-Light.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 400;
+      font-style: normal;
+      src: url("assets/fonts/IBMPlexSans-Regular.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 600;
+      font-style: normal;
+      src: url("assets/fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+    }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1f1d18; }
+    #cups-plate { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #f1ecdc; }
+    #cups-img {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 922px;
+      height: 1080px;
+      object-fit: contain;
+      object-position: center bottom;
+      background: #f1ecdc;
+    }
+    #cups-panel { position: absolute; inset: 0; z-index: 2; }
+    #cups-fill { position: absolute; inset: 0; background: #f1ecdc; }
+    #cups-kicker, #cups-a, #cups-b {
+      position: absolute;
+      z-index: 3;
+      left: 192px;
+      width: 760px;
+      color: #1f1d18;
+      font-family: "IBM Plex Sans", sans-serif;
+    }
+    #cups-kicker { top: 300px; color: #5f5a48; }
+    #cups-a { top: 380px; }
+    #cups-b { top: 500px; }
+    #cups-kicker-inner, #cups-a-inner, #cups-b-inner { display: block; }
+    #cups-kicker-inner {
+      font-weight: 600;
+      font-size: 30px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    #cups-a-inner {
+      font-weight: 300;
+      font-size: 64px;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+    #cups-b-inner {
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 1.2;
+      color: #4f4b3a;
+    }
+  </style>
+  <div id="root" data-composition-id="cups" data-width="1920" data-height="1080">
+    <div id="cups-plate" class="clip" data-start="0" data-duration="7.6" data-track-index="1" data-layout-allow-overflow="true">
+      <img id="cups-img" src="assets/cups.jpeg" alt="Labeled cups of milpa, avocado and lemon soil in front of the VoidHarvest page" />
+    </div>
+    <div id="cups-panel" class="clip" data-start="0" data-duration="7.6" data-track-index="2">
+      <div id="cups-fill"></div>
+    </div>
+    <p id="cups-kicker" class="clip" data-start="0.2" data-duration="7" data-track-index="3">
+      <span id="cups-kicker-inner">One farm</span>
+    </p>
+    <p id="cups-a" class="clip" data-start="0.4" data-duration="6.8" data-track-index="4">
+      <span id="cups-a-inner" data-var-text="nasaLine">That pit, beside NASA.</span>
+    </p>
+    <p id="cups-b" class="clip" data-start="0.85" data-duration="6.35" data-track-index="5">
+      <span id="cups-b-inner" data-var-text="farmLine">Milpa, avocado and lemon.</span>
+    </p>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#cups-fill", { scaleX: 0.52, transformOrigin: "left center" }, 0);
+      tl.fromTo(
+        "#cups-img",
+        { scale: 1.02, transformOrigin: "50% 70%" },
+        { scale: 1.05, transformOrigin: "50% 70%", duration: 7.6, ease: "none" },
+        0,
+      );
+      tl.set("#cups-kicker-inner", { clipPath: "inset(0 100% 0 0)" }, 0);
+      tl.set("#cups-a-inner", { clipPath: "inset(0 100% 0 0)" }, 0);
+      tl.set("#cups-b-inner", { clipPath: "inset(0 100% 0 0)" }, 0);
+      tl.to("#cups-kicker-inner", { clipPath: "inset(0 0% 0 0)", duration: 0.36, ease: "power4.out" }, 0.2);
+      tl.to("#cups-a-inner", { clipPath: "inset(0 0% 0 0)", duration: 0.43, ease: "power4.out" }, 0.4);
+      tl.to("#cups-b-inner", { clipPath: "inset(0 0% 0 0)", duration: 0.43, ease: "power4.out" }, 0.85);
+      tl.to("#cups-kicker-inner", { clipPath: "inset(0 0 0 100%)", duration: 0.2, ease: "power3.in" }, 7.15);
+      tl.to("#cups-a-inner", { clipPath: "inset(0 0 0 100%)", duration: 0.2, ease: "power3.in" }, 7.2);
+      tl.to("#cups-b-inner", { clipPath: "inset(0 0 0 100%)", duration: 0.2, ease: "power3.in" }, 7.25);
+      window.__timelines["cups"] = tl;
+    })();
+  </script>
+</template>
+</html>

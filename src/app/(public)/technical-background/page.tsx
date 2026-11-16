@@ -9,15 +9,128 @@ export const metadata: Metadata = {
     "How VoidHarvest joins a field station in Jocotenango, NASA and Copernicus services, Guatemalan open data, AquaCrop, and a soil-moisture model trained on SMAP.",
 };
 
-const formulas = [
-  { symbol: "D_clim", name: "Climate water balance", equation: "Σ(P − ET0)", note: "mm. More negative means more climate pressure. It is not water in the soil and not irrigation." },
-  { symbol: "AI", name: "Aridity index", equation: "ΣP / ΣET0", note: "Lower means a drier climate. It does not, by itself, pick a crop." },
-  { symbol: "CDD_max", name: "Longest dry spell", equation: "days with P < 1 mm", note: "A missing day breaks the spell. It is not treated as a dry day." },
-  { symbol: "R_heavy", name: "Heavy-rain days", equation: "count(P ≥ 25 mm)", note: "A storm signal. It is not observed erosion." },
-  { symbol: "GDD", name: "Growing degree days", equation: "Σ max(0, T* − 10°C)", note: "Temperatures clipped between 10°C and 30°C. Thresholds are generic until a variety is named." },
-  { symbol: "PAWC", name: "Available water", equation: "texture → mm/m", note: "SoilGrids estimate, about 250 m. A map prediction, not a sample from the pit." },
-  { symbol: "SOC", name: "Organic carbon, 0–30 cm", equation: "thickness × density × SOC", note: "t/ha from the 0–5, 5–15 and 15–30 cm layers. Needs a local check." },
-  { symbol: "ΔNDVI", name: "Greenness anomaly", equation: "last − mean of the window", note: "MODIS at 250 m, HLS at 30 m if MODIS fails and an Earthdata token is set. Greenness is not yield." },
+type FormulaSource = {
+  label: string;
+  href: string;
+};
+
+const formulaSources = {
+  fao56: {
+    label: "FAO, Crop evapotranspiration, Irrigation and Drainage Paper 56",
+    href: "https://www.fao.org/3/x0490e/x0490e00.htm",
+  },
+  aquastat: {
+    label: "FAO AQUASTAT, irrigation water requirements",
+    href: "https://www.fao.org/aquastat/en/data-analysis/irrig-water-use/irrig-water-requirement/",
+  },
+  soilgrids: {
+    label: "ISRIC SoilGrids documentation",
+    href: "https://docs.isric.org/globaldata/soilgrids/",
+  },
+  soilgridsFaq: {
+    label: "SoilGrids FAQ: layers, units and depths",
+    href: "https://docs.isric.org/globaldata/soilgrids/SoilGrids_faqs_01.html",
+  },
+  renard: {
+    label: "Renard et al. (1997), USDA Agriculture Handbook 703",
+    href: "https://agris.fao.org/search/en/records/647396d5e01106880098030a",
+  },
+  cfr: {
+    label: "7 CFR 610.12, equations for soil loss by water",
+    href: "https://www.law.cornell.edu/cfr/text/7/610.12",
+  },
+  modis: {
+    label: "ORNL DAAC, MODIS and VIIRS land-product subsets",
+    href: "https://modis.ornl.gov/data/modis_webservice.html",
+  },
+  hls: {
+    label: "NASA Harmonized Landsat Sentinel-2",
+    href: "https://www.earthdata.nasa.gov/data/projects/hls",
+  },
+  srtm: {
+    label: "NASA SRTM Global 1 arc second V003",
+    href: "https://data.nasa.gov/dataset/nasa-shuttle-radar-topography-mission-global-1-arc-second-v003-e47e1",
+  },
+  bouroncle: {
+    label: "Bouroncle et al. (2016), Climatic Change 141, adaptive capacity in Central America",
+    href: "https://doi.org/10.1007/s10584-016-1792-0",
+  },
+} satisfies Record<string, FormulaSource>;
+
+const formulas: {
+  symbol: string;
+  name: string;
+  equation: string;
+  note: string;
+  sources?: FormulaSource[];
+}[] = [
+  {
+    symbol: "D_clim",
+    name: "Climate water balance",
+    equation: "Σ(P − ET0)",
+    note: "mm. More negative means more climate pressure. It is not water in the soil and not irrigation. Crop evapotranspiration is ETc = Kc × ET0.",
+    sources: [formulaSources.fao56, formulaSources.aquastat],
+  },
+  {
+    symbol: "AI",
+    name: "Aridity index",
+    equation: "ΣP / ΣET0",
+    note: "Lower means a drier climate. It does not, by itself, pick a crop.",
+    sources: [formulaSources.fao56],
+  },
+  {
+    symbol: "CDD_max",
+    name: "Longest dry spell",
+    equation: "days with P < 1 mm",
+    note: "A missing day breaks the spell. It is not treated as a dry day. The 1 mm threshold is conventional.",
+  },
+  {
+    symbol: "R_heavy",
+    name: "Heavy-rain days",
+    equation: "count(P ≥ 25 mm)",
+    note: "A storm signal. It is not observed erosion and it is not the RUSLE rainfall factor R.",
+    sources: [formulaSources.renard, formulaSources.cfr],
+  },
+  {
+    symbol: "GDD",
+    name: "Growing degree days",
+    equation: "Σ max(0, T* − 10°C)",
+    note: "Temperatures clipped between 10°C and 30°C. Thresholds are generic until a variety is named.",
+  },
+  {
+    symbol: "PAWC",
+    name: "Available water",
+    equation: "texture → mm/m",
+    note: "SoilGrids estimate, about 250 m. A map prediction, not a sample from the pit.",
+    sources: [formulaSources.soilgrids, formulaSources.soilgridsFaq],
+  },
+  {
+    symbol: "SOC",
+    name: "Organic carbon, 0–30 cm",
+    equation: "thickness × density × SOC",
+    note: "t/ha from the 0–5, 5–15 and 15–30 cm layers. Needs a local check.",
+    sources: [formulaSources.soilgrids, formulaSources.soilgridsFaq],
+  },
+  {
+    symbol: "ΔNDVI",
+    name: "Greenness anomaly",
+    equation: "last − mean of the window",
+    note: "MODIS at 250 m, HLS at 30 m if MODIS fails and an Earthdata token is set. Greenness is not yield.",
+    sources: [formulaSources.modis, formulaSources.hls],
+  },
+];
+
+const formulaReferences: FormulaSource[] = [
+  formulaSources.fao56,
+  formulaSources.aquastat,
+  formulaSources.soilgrids,
+  formulaSources.soilgridsFaq,
+  formulaSources.renard,
+  formulaSources.cfr,
+  formulaSources.modis,
+  formulaSources.hls,
+  formulaSources.srtm,
+  formulaSources.bouroncle,
 ];
 
 const services = [
@@ -44,11 +157,21 @@ const localFeeds = [
   { name: "Supabase", detail: "Postgres and PostGIS store the ingest. Public read. Sync writes stay on the server." },
 ];
 
-const money = [
+const money: {
+  name: string;
+  equation: string;
+  note: string;
+  sources?: FormulaSource[];
+}[] = [
   { name: "Gross margin", equation: "Σ (yield × price × area − cost)", note: "Real 2024 quetzales. Quintales and manzanas are converted before multiplying." },
   { name: "NPV, BCR, IRR, EAA", equation: "discounted inflows and outflows", note: "Compares a short grain cycle with a longer perennial one. IRR can have more than one root, so NPV and the annual equivalent lead." },
   { name: "Risk-adjusted margin", equation: "expected margin − λ × volatility", note: "Exposure is the share of crop land overlapping drought, flood or landslide polygons. Loss rates are assumptions, not layers." },
-  { name: "Sustainability score", equation: "weighted, min-max indicators in [0, 1]", note: "Soil, forest, inputs, climate exposure, and food access. A high income term can hide soil damage. Water is omitted because those layers are not ingested." },
+  {
+    name: "Sustainability score",
+    equation: "weighted, min-max indicators in [0, 1]",
+    note: "Soil, forest, inputs, climate exposure, and food access. A high income term can hide soil damage. Water is omitted because those layers are not ingested. The same weighted form is used for municipal adaptive capacity in Central America.",
+    sources: [formulaSources.bouroncle],
+  },
 ];
 
 const modelFeatures = ["7-day rain", "30-day rain", "Temperature", "Reference ET0", "Day of year"];
@@ -236,8 +359,17 @@ export default function TechnicalBackgroundPage() {
             </h2>
             <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-ink-soft">
               <span className="text-ink">GET /api/formulas</span> builds these for a window of up to 366 days. ET0 is
-              Hargreaves–Samani from POWER temperature, latitude and extraterrestrial radiation. Status is calculated,
-              estimate, partial, or unavailable.
+              Hargreaves–Samani from POWER temperature, latitude and extraterrestrial radiation, as set out for
+              limited climate data in{" "}
+              <a
+                href={formulaSources.fao56.href}
+                target="_blank"
+                rel="noreferrer"
+                className="focus-ring rounded-sm text-ink underline underline-offset-2"
+              >
+                FAO Irrigation and Drainage Paper 56
+              </a>
+              . Status is calculated, estimate, partial, or unavailable.
             </p>
           </Reveal>
           <ul className="mt-10 grid gap-4 md:grid-cols-2">
@@ -249,6 +381,23 @@ export default function TechnicalBackgroundPage() {
                     <h3 className="mt-1 text-[18px] font-medium text-ink">{item.name}</h3>
                     <p className="mt-2 font-mono text-[13px] text-ink-soft">{item.equation}</p>
                     <p className="mt-3 text-[14px] leading-relaxed text-ink-soft">{item.note}</p>
+                    {item.sources ? (
+                      <p className="mt-3 text-[12.5px] leading-relaxed text-ink-muted">
+                        {item.sources.map((source, sourceIndex) => (
+                          <span key={source.href}>
+                            {sourceIndex > 0 ? " · " : null}
+                            <a
+                              href={source.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="focus-ring rounded-sm underline underline-offset-2 hover:text-ink"
+                            >
+                              {source.label}
+                            </a>
+                          </span>
+                        ))}
+                      </p>
+                    ) : null}
                   </article>
                 </Reveal>
               </li>
@@ -257,9 +406,68 @@ export default function TechnicalBackgroundPage() {
           <Reveal>
             <p className="mt-8 max-w-3xl text-[15px] leading-relaxed text-ink-soft">
               A rotation index can weight water, soil, greenness and erosion across scenarios the caller sends. It does
-              not invent the scenarios. RUSLE, A = R × K × LS × C × P, is written down and not computed: SRTM slope is
-              only the start of LS.
+              not invent the scenarios. The weighted min-max form follows{" "}
+              <a
+                href={formulaSources.bouroncle.href}
+                target="_blank"
+                rel="noreferrer"
+                className="focus-ring rounded-sm text-ink underline underline-offset-2"
+              >
+                Bouroncle et al. (2016)
+              </a>
+              . The weights are a VoidHarvest proposal. RUSLE, A = R × K × LS
+              × C × P, is written down and not computed. The equation is{" "}
+              <a
+                href={formulaSources.renard.href}
+                target="_blank"
+                rel="noreferrer"
+                className="focus-ring rounded-sm text-ink underline underline-offset-2"
+              >
+                Renard et al. (1997)
+              </a>{" "}
+              and{" "}
+              <a
+                href={formulaSources.cfr.href}
+                target="_blank"
+                rel="noreferrer"
+                className="focus-ring rounded-sm text-ink underline underline-offset-2"
+              >
+                7 CFR 610.12
+              </a>
+              .{" "}
+              <a
+                href={formulaSources.srtm.href}
+                target="_blank"
+                rel="noreferrer"
+                className="focus-ring rounded-sm text-ink underline underline-offset-2"
+              >
+                SRTM
+              </a>{" "}
+              slope is only the start of LS.
             </p>
+          </Reveal>
+          <Reveal>
+            <div className="mt-12 max-w-3xl">
+              <h3 className="text-[12px] font-semibold uppercase tracking-[0.22em] text-harvest">Sources</h3>
+              <ol className="mt-4 space-y-2 text-[14px] leading-relaxed text-ink-soft">
+                {formulaReferences.map((source) => (
+                  <li key={source.href}>
+                    <a
+                      href={source.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="focus-ring rounded-sm underline underline-offset-2 hover:text-ink"
+                    >
+                      {source.label}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-4 text-[13px] leading-relaxed text-ink-muted">
+                Longest dry spell and growing degree days use the thresholds written on the cards. Those cutoffs stay
+                conventional until a variety and a local guide name them.
+              </p>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -365,6 +573,21 @@ export default function TechnicalBackgroundPage() {
                     <h3 className="text-[18px] font-medium text-ink">{item.name}</h3>
                     <p className="mt-2 font-mono text-[13px] text-ink-soft">{item.equation}</p>
                     <p className="mt-3 text-[14px] leading-relaxed text-ink-soft">{item.note}</p>
+                    {item.sources ? (
+                      <p className="mt-3 text-[12.5px] leading-relaxed text-ink-muted">
+                        {item.sources.map((source) => (
+                          <a
+                            key={source.href}
+                            href={source.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="focus-ring rounded-sm underline underline-offset-2 hover:text-ink"
+                          >
+                            {source.label}
+                          </a>
+                        ))}
+                      </p>
+                    ) : null}
                   </article>
                 </Reveal>
               </li>

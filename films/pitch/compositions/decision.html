@@ -1,0 +1,170 @@
+<html data-composition-variables='[
+  {"id":"claim","type":"string","label":"Claim","default":"Which rotation holds."},
+  {"id":"failLine","type":"string","label":"Failure line","default":"If a satellite fails, we say so."}
+]'>
+<template>
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 300;
+      font-style: normal;
+      src: url("assets/fonts/IBMPlexSans-Light.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 400;
+      font-style: normal;
+      src: url("assets/fonts/IBMPlexSans-Regular.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 600;
+      font-style: normal;
+      src: url("assets/fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+    }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f1ecdc; }
+    #decision-ground { position: absolute; inset: 0; background: #f1ecdc; z-index: 0; }
+    #rank-kicker {
+      position: absolute;
+      z-index: 2;
+      left: 192px;
+      top: 150px;
+      width: 1500px;
+      color: #5f5a48;
+      font-family: "IBM Plex Sans", sans-serif;
+    }
+    #rank-kicker-inner {
+      display: block;
+      font-weight: 600;
+      font-size: 30px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .rank-row {
+      position: absolute;
+      z-index: 2;
+      left: 192px;
+      width: 1536px;
+      height: 118px;
+    }
+    #row-1 { top: 240px; }
+    #row-2 { top: 358px; }
+    #row-3 { top: 476px; }
+    .rank-inner {
+      height: 118px;
+      display: grid;
+      grid-template-columns: 100px 1fr 280px;
+      align-items: center;
+      column-gap: 24px;
+      border-top: 2px solid rgba(140, 128, 92, 0.35);
+    }
+    .rank-num {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-weight: 300;
+      font-size: 72px;
+      line-height: 1;
+      color: #b45309;
+      font-variant-numeric: tabular-nums;
+    }
+    .rank-name {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-weight: 300;
+      font-size: 40px;
+      line-height: 1.1;
+      color: #1f1d18;
+    }
+    .rank-score {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-weight: 400;
+      font-size: 32px;
+      line-height: 1;
+      color: #4f4b3a;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    #rank-claim, #rank-note {
+      position: absolute;
+      z-index: 2;
+      left: 192px;
+      width: 1500px;
+      font-family: "IBM Plex Sans", sans-serif;
+      color: #1f1d18;
+    }
+    #rank-claim { top: 680px; }
+    #rank-note { top: 790px; }
+    #rank-claim-inner, #rank-note-inner { display: block; }
+    #rank-claim-inner {
+      font-weight: 300;
+      font-size: 64px;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+    #rank-note-inner {
+      font-weight: 400;
+      font-size: 32px;
+      line-height: 1.2;
+      color: #4f4b3a;
+    }
+  </style>
+  <div id="root" data-composition-id="decision" data-width="1920" data-height="1080">
+    <div id="decision-ground"></div>
+    <p id="rank-kicker" class="clip" data-start="0.12" data-duration="6.03" data-track-index="1">
+      <span id="rank-kicker-inner">Example · Water first · Demo visualization</span>
+    </p>
+    <div id="row-1" class="rank-row clip" data-start="0.32" data-duration="5.83" data-track-index="2">
+      <div class="rank-inner" id="row-1-inner">
+        <span class="rank-num">1</span>
+        <span class="rank-name">Water Resilience rotation</span>
+        <span class="rank-score">79.8 / 100</span>
+      </div>
+    </div>
+    <div id="row-2" class="rank-row clip" data-start="0.69" data-duration="5.46" data-track-index="3">
+      <div class="rank-inner" id="row-2-inner">
+        <span class="rank-num">2</span>
+        <span class="rank-name">Soil Health rotation</span>
+        <span class="rank-score">68.9 / 100</span>
+      </div>
+    </div>
+    <div id="row-3" class="rank-row clip" data-start="1.06" data-duration="5.09" data-track-index="4">
+      <div class="rank-inner" id="row-3-inner">
+        <span class="rank-num">3</span>
+        <span class="rank-name">Current practice</span>
+        <span class="rank-score">44.8 / 100</span>
+      </div>
+    </div>
+    <p id="rank-claim" class="clip" data-start="1.7" data-duration="4.45" data-track-index="5">
+      <span id="rank-claim-inner" data-var-text="claim">Which rotation holds.</span>
+    </p>
+    <p id="rank-note" class="clip" data-start="2.15" data-duration="4" data-track-index="6">
+      <span id="rank-note-inner" data-var-text="failLine">If a satellite fails, we say so.</span>
+    </p>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const open = { clipPath: "inset(0 100% 0 0)" };
+      const shut = { clipPath: "inset(0 0% 0 0)" };
+      tl.set("#rank-kicker-inner", open, 0);
+      tl.set("#row-1-inner", open, 0);
+      tl.set("#row-2-inner", open, 0);
+      tl.set("#row-3-inner", open, 0);
+      tl.set("#rank-claim-inner", open, 0);
+      tl.set("#rank-note-inner", open, 0);
+      tl.to("#rank-kicker-inner", { ...shut, duration: 0.4, ease: "power4.out" }, 0.12);
+      tl.to("#row-1-inner", { ...shut, duration: 0.43, ease: "power4.out" }, 0.32);
+      tl.to("#row-2-inner", { ...shut, duration: 0.43, ease: "power4.out" }, 0.69);
+      tl.to("#row-3-inner", { ...shut, duration: 0.43, ease: "power4.out" }, 1.06);
+      tl.to("#rank-claim-inner", { ...shut, duration: 0.43, ease: "power4.out" }, 1.7);
+      tl.to("#rank-note-inner", { ...shut, duration: 0.43, ease: "power4.out" }, 2.15);
+      const exit = { clipPath: "inset(0 0 0 100%)", duration: 0.2, ease: "power3.in" };
+      tl.to("#rank-kicker-inner", exit, 5.7);
+      tl.to("#row-1-inner", exit, 5.75);
+      tl.to("#row-2-inner", exit, 5.8);
+      tl.to("#row-3-inner", exit, 5.85);
+      tl.to("#rank-claim-inner", exit, 5.9);
+      tl.to("#rank-note-inner", exit, 5.95);
+      window.__timelines["decision"] = tl;
+    })();
+  </script>
+</template>
+</html>

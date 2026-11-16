@@ -1,0 +1,107 @@
+<html data-composition-variables='[
+  {"id":"pitLead","type":"string","label":"Pit lead","default":"Open soil."},
+  {"id":"pitLine","type":"string","label":"Pit line","default":"No answer for next season."}
+]'>
+<template>
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 300;
+      font-style: normal;
+      src: url("assets/fonts/IBMPlexSans-Light.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 600;
+      font-style: normal;
+      src: url("assets/fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+    }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1f1d18; }
+    #pit-plate { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+    #pit-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 72%;
+    }
+    #pit-panel { position: absolute; inset: 0; z-index: 2; }
+    #pit-fill { position: absolute; inset: 0; background: #f1ecdc; }
+    #pit-kicker, #pit-a, #pit-b {
+      position: absolute;
+      z-index: 3;
+      left: 192px;
+      width: 760px;
+      color: #1f1d18;
+      font-family: "IBM Plex Sans", sans-serif;
+    }
+    #pit-kicker {
+      top: 300px;
+      font-weight: 600;
+      font-size: 30px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #5f5a48;
+    }
+    #pit-a { top: 380px; }
+    #pit-b { top: 470px; }
+    #pit-a-inner, #pit-b-inner, #pit-kicker-inner {
+      display: block;
+      font-weight: 300;
+      font-size: 64px;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+    #pit-kicker-inner {
+      font-weight: 600;
+      font-size: 30px;
+      letter-spacing: 0.16em;
+    }
+  </style>
+  <div id="root" data-composition-id="pit" data-width="1920" data-height="1080">
+    <div id="pit-plate" class="clip" data-start="0" data-duration="5" data-track-index="1" data-layout-allow-overflow="true">
+      <img id="pit-img" src="assets/pit.jpeg" alt="A soil pit in Jocotenango with moisture sensors and a measuring tape" />
+    </div>
+    <div id="pit-panel" class="clip" data-start="0" data-duration="5" data-track-index="2">
+      <div id="pit-fill"></div>
+    </div>
+    <p id="pit-kicker" class="clip" data-start="0.4" data-duration="4.4" data-track-index="3">
+      <span id="pit-kicker-inner">Jocotenango</span>
+    </p>
+    <p id="pit-a" class="clip" data-start="0.55" data-duration="4.25" data-track-index="4">
+      <span id="pit-a-inner" data-var-text="pitLead">Open soil.</span>
+    </p>
+    <p id="pit-b" class="clip" data-start="0.85" data-duration="3.95" data-track-index="5">
+      <span id="pit-b-inner" data-var-text="pitLine">No answer for next season.</span>
+    </p>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        "#pit-img",
+        { scale: 1.04, transformOrigin: "50% 72%" },
+        { scale: 1.08, transformOrigin: "50% 72%", duration: 5, ease: "none" },
+        0,
+      );
+      tl.fromTo(
+        "#pit-fill",
+        { scaleX: 0, transformOrigin: "left center" },
+        { scaleX: 0.52, transformOrigin: "left center", duration: 0.46, ease: "power4.out" },
+        0.08,
+      );
+      tl.set("#pit-kicker-inner", { clipPath: "inset(0 100% 0 0)" }, 0);
+      tl.set("#pit-a-inner", { clipPath: "inset(0 100% 0 0)" }, 0);
+      tl.set("#pit-b-inner", { clipPath: "inset(0 100% 0 0)" }, 0);
+      tl.to("#pit-kicker-inner", { clipPath: "inset(0 0% 0 0)", duration: 0.36, ease: "power4.out" }, 0.4);
+      tl.to("#pit-a-inner", { clipPath: "inset(0 0% 0 0)", duration: 0.43, ease: "power4.out" }, 0.55);
+      tl.to("#pit-b-inner", { clipPath: "inset(0 0% 0 0)", duration: 0.43, ease: "power4.out" }, 0.85);
+      tl.to("#pit-kicker-inner", { clipPath: "inset(0 0 0 100%)", duration: 0.2, ease: "power3.in" }, 4.55);
+      tl.to("#pit-a-inner", { clipPath: "inset(0 0 0 100%)", duration: 0.2, ease: "power3.in" }, 4.6);
+      tl.to("#pit-b-inner", { clipPath: "inset(0 0 0 100%)", duration: 0.2, ease: "power3.in" }, 4.65);
+      window.__timelines["pit"] = tl;
+    })();
+  </script>
+</template>
+</html>

@@ -1,0 +1,99 @@
+<html data-composition-variables='[
+  {"id":"lockup","type":"string","label":"Lockup","default":"Field truth. Space data. One decision."},
+  {"id":"cta","type":"string","label":"Call to action","default":"Explore Demo"}
+]'>
+<template>
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 300;
+      font-style: normal;
+      src: url("assets/fonts/IBMPlexSans-Light.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 500;
+      font-style: normal;
+      src: url("assets/fonts/IBMPlexSans-Medium.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 600;
+      font-style: normal;
+      src: url("assets/fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+    }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f1ecdc; }
+    #end-ground { position: absolute; inset: 0; background: #f1ecdc; z-index: 0; }
+    #end-kicker, #end-name, #end-lockup, #end-cta {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: "IBM Plex Sans", sans-serif;
+    }
+    #end-kicker { top: 250px; color: #e9e3d0; }
+    #end-name { top: 330px; color: #f6f2e6; }
+    #end-lockup { top: 470px; color: #f1ecdc; }
+    #end-cta { top: 580px; }
+    #end-kicker-inner, #end-name-inner, #end-lockup-inner { display: inline-block; }
+    #end-kicker-inner {
+      font-weight: 600;
+      font-size: 30px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    #end-name-inner {
+      font-weight: 300;
+      font-size: 104px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+    #end-lockup-inner {
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 1.2;
+    }
+    #end-cta-inner {
+      display: inline-block;
+      background: #d9780f;
+      color: #1f1d18;
+      font-weight: 500;
+      font-size: 32px;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      padding: 20px 40px;
+      border-radius: 12px;
+    }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+    <div id="end-ground" class="clip" data-start="0" data-duration="3.2" data-track-index="0"></div>
+    <p id="end-kicker" class="clip" data-start="0.45" data-duration="2.75" data-track-index="1">
+      <span id="end-kicker-inner">NASA Space Apps</span>
+    </p>
+    <h1 id="end-name" class="clip" data-start="0.55" data-duration="2.65" data-track-index="2">
+      <span id="end-name-inner">VoidHarvest</span>
+    </h1>
+    <p id="end-lockup" class="clip" data-start="0.72" data-duration="2.48" data-track-index="3">
+      <span id="end-lockup-inner" data-var-text="lockup">Field truth. Space data. One decision.</span>
+    </p>
+    <div id="end-cta" class="clip" data-start="0.78" data-duration="2.42" data-track-index="4">
+      <span id="end-cta-inner" data-var-text="cta">Explore Demo</span>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#end-ground", { backgroundColor: "#1d2418", duration: 0.4, ease: "power2.inOut" }, 0);
+      tl.set("#end-kicker-inner", { clipPath: "inset(0 50% 0 50%)" }, 0);
+      tl.set("#end-name-inner", { clipPath: "inset(0 100% 0 0)" }, 0);
+      tl.set("#end-lockup-inner", { clipPath: "inset(0 100% 0 0)" }, 0);
+      tl.set("#end-cta-inner", { clipPath: "inset(100% 0 0 0)" }, 0);
+      tl.to("#end-kicker-inner", { clipPath: "inset(0 0% 0 0%)", duration: 0.36, ease: "power4.out" }, 0.45);
+      tl.to("#end-name-inner", { clipPath: "inset(0 0% 0 0)", duration: 0.46, ease: "power4.out" }, 0.55);
+      tl.to("#end-lockup-inner", { clipPath: "inset(0 0% 0 0)", duration: 0.36, ease: "power4.out" }, 0.72);
+      tl.to("#end-cta-inner", { clipPath: "inset(0% 0 0 0)", duration: 0.28, ease: "power4.out" }, 0.78);
+      window.__timelines["endcard"] = tl;
+    })();
+  </script>
+</template>
+</html>
