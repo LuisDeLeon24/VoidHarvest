@@ -12,12 +12,14 @@ Este documento cubre únicamente los servicios conectados a VoidHarvest, los end
 | **NASA HLS Sentinel-2 (HLSS30)** | Reflectancia de superficie de bandas NIR/rojo y máscara de calidad | NDVI puntual a 30 m, respaldo para la fórmula 8 si MODIS falla | Integrado en `/api/nasa/hls` y `/api/nasa/field-profile`; fórmula 8 también lo intenta tras fallo de MODIS. Requiere `EARTHDATA_TOKEN`. Nubes/máscaras pueden dejar pocas observaciones válidas. |
 | **NASA SRTM** | Elevación; pendiente local aproximada derivada de píxeles vecinos | Contexto topográfico para el perfil de campo y posible trabajo futuro de erosión | Integrado en `/api/nasa/terrain` y `/api/nasa/field-profile`. Requiere `EARTHDATA_TOKEN`. La pendiente por sí sola no permite calcular RUSLE. |
 | **NASA CMR (Common Metadata Repository)** | Metadatos y disponibilidad de granules/archivos por lugar y fecha | Descubrir qué productos NASA existen sobre el campo y localizar sus archivos | Integrado en `/api/nasa/catalog` y `/api/nasa/assets`. La búsqueda de metadatos es pública. Encontrar un archivo no significa que sus variables ya estén procesadas. |
+| **GLDAS Noah V2.1 mensual** | Humedad del suelo por capas, precipitación, evapotranspiración y temperatura; rejilla de 0.25° (~25 km) | Contexto regional de humedad y balance hídrico alrededor de Jocotenango | Registrado en el catálogo NASA CMR como `gldas_noah_monthly`; se pueden buscar sus granulos desde `/api/nasa/catalog` y activos desde `/api/nasa/assets`. La API actual lista metadatos/archivos, todavía no decodifica valores NetCDF. Requiere Earthdata para descarga. |
+| **GEDI L4A V2.1** | Densidad de biomasa sobre el suelo (AGBD), incertidumbre y bandera de calidad en huellas lidar | Contexto de biomasa de vegetación leñosa cercana; datos dispersos y no un mapa de cultivo | Registrado en NASA CMR como `gedi_l4a`; `/api/nasa/catalog` usa búsqueda puntual para reducir granulos candidatos. Aún falta subsetting HDF5 a nivel de huella y filtro `l4_quality_flag`; encontrar un granulo no garantiza una observación exacta dentro de la parcela. Requiere Earthdata. |
 | **NASA Earthdata Cloud** | Archivos protegidos listados por CMR | Descargar archivos científicos originales; HLS obtiene sus activos para muestreo puntual | Proxy `/api/nasa/assets/download`; HLS y SRTM también requieren token. `EARTHDATA_TOKEN` debe estar solo en el servidor. El proxy descarga archivos, pero no decodifica de forma general NetCDF/HDF5. |
 | **NASA GIBS / Worldview** | Imagen PNG de una capa geográfica | Inspección visual, no valores por píxel ni estadísticas | Integrado en `/api/nasa/imagery`. Una respuesta HTTP 200 puede ser PNG transparente si no hay píxeles para esa capa/fecha. `ndvi8Day` es near-real-time; para fechas históricas se requiere una capa con cobertura histórica. |
-| **Copernicus Data Space STAC — Sentinel-2 L2A** | Metadatos de escenas, nubosidad y enlaces a activos | Buscar imágenes de alta resolución sobre un punto | Integrado en `/api/copernicus/sentinel-2`. Aún no descarga ni calcula índices con sus bandas. Ventana máxima de consulta: 90 días. |
-| **Copernicus Climate Data Store — ERA5** | Metadatos del proceso y solicitudes horarias de un día | Enviar una recuperación y consultar su estado | Integración inicial en `/api/copernicus/era5`. Requiere `CDS_API_KEY` para enviar/consultar jobs y aceptar términos del dataset. El NetCDF aún no se procesa ni alimenta fórmulas. |
+| **Copernicus Data Space STAC / Sentinel Hub — Sentinel-2 L2A** | Escenas y metadatos; NDVI calculado con B08 y B04, máscara de nubes/sombras y agregados por intervalos de 10 días | Buscar escenas y consultar NDVI en el píxel cercano al punto de Jocotenango | `/api/copernicus/sentinel-2` busca escenas públicamente; `index=NDVI` calcula estadísticas con bandas de entrada de 10 m. Esta operación requiere `SENTINELHUB_CLIENT_ID` y `SENTINELHUB_CLIENT_SECRET` del OAuth client. No es un mapa de parcela. Rango NDVI: hasta 366 días. |
+| **Copernicus Climate Data Store — ERA5 hourly time-series** | Temperatura, punto de rocío, precipitación y radiación solar cada hora, devueltos como serie CSV y normalizados a JSON | Contexto climático histórico para el punto; ofrece resúmenes diarios | `/api/copernicus/era5` envía un job asíncrono de hasta 366 días y, al completarse, consulta/descarga el CSV y devuelve valores horarios y diarios. Requiere `CDS_API_KEY` y aceptar términos del dataset de series temporales. Se usa el punto de grilla más cercano (0.25°), no datos a escala de parcela. |
 
-**Credenciales:** `EARTHDATA_TOKEN` sirve para endpoints NASA protegidos; `CDS_API_KEY` sirve para trabajos ERA5. `NASA_API_KEY` no se usa en las rutas actuales. No se deben enviar tokens en Postman ni usar variables `NEXT_PUBLIC_*`.
+**Credenciales:** `EARTHDATA_TOKEN` sirve para endpoints NASA protegidos; `CDS_API_KEY` sirve para trabajos ERA5; `SENTINELHUB_CLIENT_ID` y `SENTINELHUB_CLIENT_SECRET` habilitan el cálculo Sentinel-2 vía Statistical API. Búsqueda STAC Sentinel-2 no requiere credenciales. `NASA_API_KEY` no se usa en las rutas actuales. No se deben enviar secretos en Postman ni usar variables `NEXT_PUBLIC_*`.
 
 ## Endpoints relacionados con los servicios
 
@@ -34,12 +36,14 @@ Las respuestas JSON exitosas tienen normalmente `ok`, `meta`, `sources` y `data`
 | `GET /api/nasa/catalog?lat&lon&start&end&datasets&limit` | NASA CMR: metadatos de granules disponibles. No descarga datos científicos. |
 | `GET /api/nasa/assets?lat&lon&start&end&datasets&limit` | NASA CMR: búsqueda de archivos y rutas de descarga same-origin. |
 | `GET /api/nasa/assets/download?dataset&granuleId&filename` | NASA Earthdata: transmite un archivo previamente localizado. Requiere token y un `granuleId` real. |
+| `GET /api/nasa/catalog?...&datasets=gldas_noah_monthly` | GLDAS Noah mensual: lista granulos disponibles. La ruta aún no extrae variables del NetCDF. |
+| `GET /api/nasa/catalog?...&datasets=gedi_l4a` | GEDI L4A: busca granulos de biomasa cuya cobertura interseca el punto; aún no extrae huellas HDF5 individuales. |
 | `GET /api/nasa/imagery?lat&lon&layer&date&sizeKm&width&height` | NASA GIBS/Worldview: snapshot de imagen PNG. No es una respuesta analítica de píxeles. |
-| `GET /api/copernicus/sentinel-2?lat&lon&start&end&limit&maxCloud` | Copernicus STAC: escenas Sentinel-2 L2A y enlaces a activos; no calcula NDVI aún. |
-| `GET /api/copernicus/era5` | CDS ERA5: metadatos del proceso; con `jobId`, estado de una solicitud. |
-| `POST /api/copernicus/era5?lat&lon&date` | CDS ERA5: solicita variables horarias para un día y devuelve un job asíncrono. |
+| `GET /api/copernicus/sentinel-2?lat&lon&start&end&limit&maxCloud` | Copernicus STAC: escenas Sentinel-2 L2A cercanas al punto; consulta hasta 90 días. |
+| `GET /api/copernicus/sentinel-2?lat&lon&index=NDVI&start&end&maxCloud` | Sentinel Hub: NDVI con B08/B04 y filtro de nubes/sombras, agregado por 10 días; requiere OAuth client y acepta hasta 366 días. |
+| `GET /api/copernicus/era5` | CDS ERA5: metadatos del proceso; con `jobId`, estado del job y, cuando termina, resultados horarios/diarios. |
+| `POST /api/copernicus/era5?lat&lon&start&end` | CDS ERA5: solicita serie horaria CSV de un punto; responde con job asíncrono. También acepta `date` para una sola jornada. |
 | `GET /api/formulas?lat&lon&start&end` | Consulta POWER, SoilGrids y vegetación MODIS/HLS para las fórmulas 1–8. Ventana máxima 366 días. |
-| `POST /api/formulas?lat&lon` | Calcula RSI para 2–20 escenarios enviados explícitamente en el cuerpo JSON. |
 
 ## Fórmulas y datos utilizados
 
@@ -75,7 +79,7 @@ Estimación SoilGrids basada en textura, expresada en `mm/m`. La textura se apro
 
 `ΔNDVI = NDVI_último − media(NDVI de la ventana)`; la tendencia es la pendiente lineal por año. MODIS es la fuente preferida (250 m); si ORNL falla, el endpoint intenta NASA HLS Sentinel-2 (30 m) si hay token Earthdata. El fallback busca hasta 12 escenas y enmascara observaciones de mala calidad.
 
-Se necesitan al menos dos muestras para calcular anomalía y tres para tendencia. Con dos muestras, `status` es `partial` y la tendencia queda `null`; con una, el estado indica muestra insuficiente. La anomalía compara con la ventana consultada, no con una climatología estacional multianual. NDVI mide verdor, no rendimiento ni la causa del estrés.
+Se necesitan al menos dos muestras para calcular anomalía. Con dos muestras se calcula una pendiente entre los extremos, pero `status` es `partial` porque es muy sensible a esas observaciones; con tres o más se usa la pendiente de mínimos cuadrados. Con una muestra, el estado indica que faltan observaciones. La anomalía compara con la ventana consultada, no con una climatología estacional multianual. NDVI mide verdor, no rendimiento ni la causa del estrés.
 
 ### 9. Erosión hídrica (RUSLE)
 
