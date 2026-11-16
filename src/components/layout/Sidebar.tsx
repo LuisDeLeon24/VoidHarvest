@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AvatarSilhouette, Icon } from "@/components/ui/Icon";
+import { useFarmTwin } from "@/lib/farm/farmTwinStore";
 import { isActive, primaryNav, supportingNav, type NavItem } from "@/lib/navigation";
 import { useSession } from "@/lib/session/sessionStore";
 import { cn } from "@/lib/utils";
@@ -72,9 +73,10 @@ function SectionLabel({ children, collapsed }: { children: string; collapsed: bo
   );
 }
 
-export function Sidebar({ organizationName }: { organizationName: string }) {
+export function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
+  const farmName = useFarmTwin((s) => s.farm.name);
   const resetToGuest = useSession((s) => s.resetToGuest);
   const [open, setOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
@@ -165,7 +167,7 @@ export function Sidebar({ organizationName }: { organizationName: string }) {
           <div className={cn("neu-inset flex items-center gap-3 px-3 py-3", rail && "md:justify-center md:px-0")}>
             <AvatarSilhouette className="h-8 w-8 shrink-0 text-ink" />
             <div className={cn("min-w-0 leading-tight", rail && "md:hidden")}>
-              <p className="truncate text-[13px] tracking-wide text-ink">{organizationName}</p>
+              <p className="truncate text-[13px] tracking-wide text-ink">{farmName.trim() || "My farm"}</p>
               <div className="mt-0.5 flex items-center gap-3 text-[12.5px]">
                 <Link href="/" className="focus-ring rounded-sm text-ink-soft hover:underline">
                   Public site
