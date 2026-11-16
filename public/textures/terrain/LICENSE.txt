@@ -1,0 +1,13 @@
+Creative Commons CC0 1.0 Universal (Public Domain Dedication)
+
+The texture images in this folder (brown_mud_*, leafy_grass_*) were created by Poly Haven
+contributors and published at https://polyhaven.com under the CC0 1.0 license.
+
+To the extent possible under law, the creators have waived all copyright and related or
+neighboring rights to these works. You can copy, modify, distribute and use them, even for
+commercial purposes, without asking permission.
+
+Full legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+Poly Haven license page: https://polyhaven.com/license
+
+See ATTRIBUTION.md for per-asset sources.

@@ -1,26 +1,198 @@
 @import "tailwindcss";
 
+/* Design tokens ---------------------------------------------------------
+   Soft neumorphism on warm sand. One surface ladder, one fixed light
+   direction (top-left), so every raised shape throws its shadow to the
+   bottom-right and every inset shape is shaded from the top-left.
+   Depth never carries meaning alone: state is always also text. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f1ecdc;
+  --foreground: #1f1d18;
+
+  /* Surface ladder: base < raised (lighter, lifts) ; inset (darker, sinks) */
+  --surface-base: #f1ecdc;
+  --surface-raised: #f6f2e6;
+  --surface-inset: #e8e2cf;
+  --surface-sidebar: #ece6d3;
+
+  /* Fixed light direction: top-left. Positive offset = shadow side. */
+  --neu-dark: rgba(140, 128, 92, 0.3);
+  --neu-dark-soft: rgba(140, 128, 92, 0.2);
+  --neu-light: rgba(255, 255, 255, 0.92);
+  --neu-light-soft: rgba(255, 255, 255, 0.75);
+
+  --shadow-raised: 7px 7px 16px var(--neu-dark), -6px -6px 14px var(--neu-light);
+  --shadow-raised-sm: 3px 3px 8px var(--neu-dark-soft), -3px -3px 7px var(--neu-light-soft);
+  --shadow-raised-lg: 11px 11px 26px var(--neu-dark), -9px -9px 20px var(--neu-light);
+  --shadow-inset: inset 3px 3px 7px var(--neu-dark), inset -3px -3px 7px var(--neu-light);
+  --shadow-inset-sm: inset 2px 2px 4px var(--neu-dark-soft), inset -2px -2px 4px var(--neu-light-soft);
+
+  --radius-neu: 18px;
+  --radius-neu-sm: 12px;
+
+  /* Hairline: only for accessibility (table rows, separators that carry grouping). */
+  --hairline: rgba(140, 128, 92, 0.22);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-surface-base: var(--surface-base);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-inset: var(--surface-inset);
+  --color-surface-sidebar: var(--surface-sidebar);
+
+  --color-sand-50: #f8f5ec;
+  --color-sand-100: #f2eddd;
+  --color-sand-200: #e9e3d0;
+  --color-sand-300: #ddd5ba;
+  --color-sand-400: #c8bd99;
+  --color-sand-500: #a89c76;
+  --color-sand-600: #857a58;
+
+  --color-ink: #1f1d18;
+  --color-ink-soft: #4f4b3a;
+  --color-ink-muted: #5f5a48;
+
+  --color-harvest: #d9780f;
+  --color-harvest-soft: #fbe6c8;
+  --color-crimson: #b03a48;
+  --color-crimson-soft: #f6dcdf;
+  --color-leaf: #3e6b45;
+  --color-leaf-soft: #e1ecdc;
+  --color-river: #5b7fe0;
+  --color-river-soft: #dfe7fa;
+  --color-amber-soft: #f6e8b4;
+  --color-night: #1d2418;
+  --color-night-soft: #2a3323;
+
+  --font-sans: var(--font-plex-sans), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  background: var(--background);
+  background: var(--surface-base);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Shadow primitives (box-shadow only, no colour) ------------------------ */
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-raised);
+}
+
+@utility shadow-soft-sm {
+  box-shadow: var(--shadow-raised-sm);
+}
+
+@utility shadow-soft-lg {
+  box-shadow: var(--shadow-raised-lg);
+}
+
+@utility shadow-soft-inset {
+  box-shadow: var(--shadow-inset);
+}
+
+/* Neumorphic surfaces ---------------------------------------------------
+   neu-raised      cards and panels: lifted off the base, no border
+   neu-raised-sm   chips, small controls
+   neu-inset       wells: values, inputs, segmented tracks
+   neu-interactive raised control: lifts on hover, presses in on :active
+   neu-pressed     selected / current state: sunk into the surface        */
+@utility neu-raised {
+  background: var(--surface-raised);
+  border-radius: var(--radius-neu);
+  box-shadow: var(--shadow-raised);
+}
+
+@utility neu-raised-sm {
+  background: var(--surface-raised);
+  border-radius: var(--radius-neu-sm);
+  box-shadow: var(--shadow-raised-sm);
+}
+
+@utility neu-inset {
+  background: var(--surface-inset);
+  border-radius: var(--radius-neu-sm);
+  box-shadow: var(--shadow-inset);
+}
+
+@utility neu-pressed {
+  background: var(--surface-inset);
+  border-radius: var(--radius-neu-sm);
+  box-shadow: var(--shadow-inset-sm);
+}
+
+@utility neu-interactive {
+  background: var(--surface-raised);
+  border-radius: var(--radius-neu-sm);
+  box-shadow: var(--shadow-raised-sm);
+  transition:
+    box-shadow 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
+  &:hover:not(:disabled) {
+    box-shadow: var(--shadow-raised);
+  }
+  &:active:not(:disabled) {
+    background: var(--surface-inset);
+    box-shadow: var(--shadow-inset-sm);
+    transform: translateY(0.5px);
+  }
+}
+
+/* Hairline divider: use sparingly, only where grouping needs a non-colour cue. */
+@utility hairline-t {
+  border-top: 1px solid var(--hairline);
+}
+
+@utility hairline-b {
+  border-bottom: 1px solid var(--hairline);
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-harvest);
+    outline-offset: 2px;
+  }
+}
+
+/* Scrollable tables keep a quiet scrollbar. */
+.table-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-sand-300) transparent;
+}
+
+/* Landing helpers -------------------------------------------------------- */
+.scroll-section {
+  scroll-margin-top: 72px;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(60% 60% at 18% 8%, rgba(217, 120, 15, 0.1), transparent 70%),
+    radial-gradient(50% 50% at 92% 28%, rgba(62, 107, 69, 0.12), transparent 70%),
+    linear-gradient(180deg, #f6f2e6 0%, var(--surface-base) 100%);
 }

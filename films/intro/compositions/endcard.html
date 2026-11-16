@@ -1,0 +1,124 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 300;
+      font-style: normal;
+      src: url("assets/fonts/IBMPlexSans-Light.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 500;
+      font-style: normal;
+      src: url("assets/fonts/IBMPlexSans-Medium.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 600;
+      font-style: normal;
+      src: url("assets/fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+    }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1d2418; }
+    #end-kicker-inner, #end-name-inner { display: inline-block; }
+    #end-kicker {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 300px;
+      text-align: center;
+      color: #e9e3d0;
+      font-family: "IBM Plex Sans", sans-serif;
+      font-weight: 600;
+      font-size: 28px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    #end-name {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 360px;
+      text-align: center;
+      color: #ffffff;
+      font-family: "IBM Plex Sans", sans-serif;
+      font-weight: 300;
+      font-size: 104px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+    #end-cta {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 530px;
+      text-align: center;
+    }
+    #end-cta-inner {
+      display: inline-block;
+      background: #d9780f;
+      color: #1f1d18;
+      font-family: "IBM Plex Sans", sans-serif;
+      font-weight: 500;
+      font-size: 36px;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      padding: 20px 40px;
+      border-radius: 12px;
+    }
+    #end-note {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 660px;
+      text-align: center;
+      color: #ddd5ba;
+      font-family: "IBM Plex Sans", sans-serif;
+      font-weight: 400;
+      font-size: 28px;
+    }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+    <p id="end-kicker" class="clip" data-start="0.02" data-duration="6.08" data-track-index="1">
+      <span id="end-kicker-inner">NASA Space Apps Challenge</span>
+    </p>
+    <h1 id="end-name" class="clip" data-start="0.12" data-duration="5.98" data-track-index="2">
+      <span id="end-name-inner">VoidHarvest</span>
+    </h1>
+    <div id="end-cta" class="clip" data-start="1.15" data-duration="4.95" data-track-index="3">
+      <span id="end-cta-inner">Explore Demo</span>
+    </div>
+    <p id="end-note" class="clip" data-start="1.7" data-duration="4.4" data-track-index="4">
+      <span id="end-note-inner">Prototype with demonstration data. No real accounts.</span>
+    </p>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        "#end-kicker-inner",
+        { clipPath: "inset(0 50% 0 50%)" },
+        { clipPath: "inset(0 0% 0 0%)", duration: 0.4, ease: "power4.out" },
+        0.02,
+      );
+      tl.fromTo(
+        "#end-name-inner",
+        { clipPath: "inset(0 100% 0 0)" },
+        { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power4.out" },
+        0.12,
+      );
+      tl.fromTo(
+        "#end-cta-inner",
+        { clipPath: "inset(100% 0 0 0)" },
+        { clipPath: "inset(0% 0 0 0)", duration: 0.4, ease: "power4.out" },
+        1.15,
+      );
+      tl.fromTo(
+        "#end-note-inner",
+        { color: "#1d2418" },
+        { color: "#ddd5ba", duration: 0.3, ease: "power2.out" },
+        1.7,
+      );
+      window.__timelines["endcard"] = tl;
+    })();
+  </script>
+</template>

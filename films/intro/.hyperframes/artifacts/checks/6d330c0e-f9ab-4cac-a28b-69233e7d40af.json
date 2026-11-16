@@ -1,0 +1,256 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 5
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 26,
+    "samples": [
+      1.444,
+      4.333,
+      7.222,
+      10.111,
+      13,
+      15.889,
+      18.778,
+      21.667,
+      24.556
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.67:1; WCAG AA requires 3:1.",
+        "text": "soil.",
+        "fg": "rgb(217,120,15)",
+        "bg": "rgb(241,236,220)",
+        "ratio": 2.67,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(203,112,14)",
+        "large": true,
+        "selector": "#rw3",
+        "dataAttributes": {},
+        "sourceFile": "compositions/decision.html",
+        "bbox": {
+          "x": 765.75,
+          "y": 382,
+          "width": 210.25,
+          "height": 156
+        },
+        "time": 7.222,
+        "times": [
+          7.222
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 2.67:1; WCAG AA requires 3:1.",
+        "text": "1",
+        "fg": "rgb(217,120,15)",
+        "bg": "rgb(241,236,220)",
+        "ratio": 2.67,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(203,112,14)",
+        "large": true,
+        "selector": "div > div:nth-of-type(3) > div > div:nth-of-type(2) > div > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/decision.html",
+        "bbox": {
+          "x": 192,
+          "y": 292.5,
+          "width": 110,
+          "height": 80
+        },
+        "time": 13,
+        "times": [
+          13,
+          18.778
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.67:1; WCAG AA requires 3:1.",
+        "text": "2",
+        "fg": "rgb(217,120,15)",
+        "bg": "rgb(241,236,220)",
+        "ratio": 2.67,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(203,112,14)",
+        "large": true,
+        "selector": "div > div:nth-of-type(3) > div > div:nth-of-type(3) > div > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/decision.html",
+        "bbox": {
+          "x": 192,
+          "y": 420.5,
+          "width": 110,
+          "height": 80
+        },
+        "time": 13,
+        "times": [
+          13
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.67:1; WCAG AA requires 3:1.",
+        "text": "3",
+        "fg": "rgb(217,120,15)",
+        "bg": "rgb(241,236,220)",
+        "ratio": 2.67,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(203,112,14)",
+        "large": true,
+        "selector": "div > div:nth-of-type(3) > div > div:nth-of-type(4) > div > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/decision.html",
+        "bbox": {
+          "x": 192,
+          "y": 548.5,
+          "width": 110,
+          "height": 80
+        },
+        "time": 13,
+        "times": [
+          13
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.67:1; WCAG AA requires 3:1.",
+        "text": "confidence.",
+        "fg": "rgb(217,120,15)",
+        "bg": "rgb(241,236,220)",
+        "ratio": 2.67,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(203,112,14)",
+        "large": true,
+        "selector": "#c3",
+        "dataAttributes": {},
+        "sourceFile": "compositions/decision.html",
+        "bbox": {
+          "x": 341.625,
+          "y": 537.3125,
+          "width": 359.71875,
+          "height": 94
+        },
+        "time": 18.778,
+        "times": [
+          18.778
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      1.444,
+      7.222,
+      13,
+      18.778,
+      24.556
+    ],
+    "checked": 25,
+    "passed": 19
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 26 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 208
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
