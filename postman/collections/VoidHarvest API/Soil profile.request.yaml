@@ -1,0 +1,11 @@
+$kind: http-request
+name: Soil profile
+method: GET
+url: '{{baseUrl}}/api/nasa/soil?lat={{lat}}&lon={{lon}}'
+order: 12000
+description: 'Propiedades de suelo de ISRIC SoilGrids.'
+queryParams:
+  - key: lat
+    value: '{{lat}}'
+  - key: lon
+    value: '{{lon}}'

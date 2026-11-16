@@ -1,0 +1,34 @@
+$kind: http-request
+name: 'NASA CMR - assets'
+method: GET
+url: '{{baseUrl}}/api/nasa/assets?lat={{lat}}&lon={{lon}}&start={{start}}&end={{end}}&datasets=smap_l3,hls_sentinel,srtm&limit=2'
+order: 14000
+description: 'Busca archivos científicos y devuelve rutas de descarga. La búsqueda es pública. Al enviarla, guarda automáticamente el primer asset SRTM en las variables de esta colección para usarlo en NASA Earthdata — download asset.'
+queryParams:
+  - key: lat
+    value: '{{lat}}'
+  - key: lon
+    value: '{{lon}}'
+  - key: start
+    value: '{{start}}'
+  - key: end
+    value: '{{end}}'
+  - key: datasets
+    value: 'smap_l3,hls_sentinel,srtm'
+  - key: limit
+    value: '2'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      if (pm.response.code >= 200 && pm.response.code < 300) {
+        const body = pm.response.json();
+        const srtm = body?.data?.datasets?.find((item) => item.id === 'srtm' && item.assets?.length);
+        if (srtm) {
+          const asset = srtm.assets[0];
+          pm.collectionVariables.set('dataset', asset.datasetId || 'srtm');
+          pm.collectionVariables.set('granuleId', asset.granuleId);
+          pm.collectionVariables.set('filename', asset.filename);
+          console.info('Download variables set from the first SRTM asset.');
+        }
+      }

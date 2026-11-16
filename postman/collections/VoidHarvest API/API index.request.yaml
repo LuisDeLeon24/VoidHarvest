@@ -1,0 +1,6 @@
+$kind: http-request
+name: API index
+method: GET
+url: '{{baseUrl}}/api/nasa'
+order: 1000
+description: 'Índice de endpoints, parámetros, datasets y campo de demo.'

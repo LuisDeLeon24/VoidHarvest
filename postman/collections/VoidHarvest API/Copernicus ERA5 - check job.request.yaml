@@ -1,0 +1,9 @@
+$kind: http-request
+name: 'Copernicus ERA5 - check job'
+method: GET
+url: '{{baseUrl}}/api/copernicus/era5?jobId=PEGA_EL_ID_DEL_JOB'
+order: 7000
+description: 'Consulta el estado CDS de un job devuelto por el POST; requiere CDS_API_KEY configurada en el servidor.'
+queryParams:
+  - key: jobId
+    value: PEGA_EL_ID_DEL_JOB

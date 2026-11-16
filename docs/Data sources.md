@@ -25,10 +25,17 @@ y **no** debe mezclarse con las fuentes satelitales.
 | **HDX** (Humanitarian Data Exchange) | `https://data.humdata.org/api/3/action` | `hdx_datasets` (metadatos + URLs de recursos) | `GET /api/data/hdx` | Filtro agronómico; precios y producción de Guatemala. |
 | **SENACYT — Portal Nacional (MAGA)** | `https://catalogo.senacyt.gob.gt/api/3/action` | `ckan_packages` / `ckan_resources` | `GET /api/data/ckan?portal=senacyt` | Precios, costos y zonificación del MAGA. |
 | **INE — Instituto Nacional de Estadística** | `https://datos.ine.gob.gt/api/3/action` | `ckan_packages` / `ckan_resources` | `GET /api/data/ckan?portal=ine` | Precios de referencia, IPC, hojas de balance. |
-| **IDEG / SEGEPLAN — OGC WFS** | `https://ideg.segeplan.gob.gt/geoserver/ows` (WFS 1.1.0, `EPSG:4326`) | `spatial_features` (GeoJSON + `properties` JSONB) | `GET /api/data/wfs` | Capas de cultivos, suelos, uso de la tierra y ganadería. |
-| **Supabase (almacén propio)** | Postgres + PostGIS | `hdx_datasets`, `ckan_*`, `spatial_features`, `ingest_runs` | `GET /api/data/stored` | RLS con lectura pública (`anon`). |
+| **IDEG / SEGEPLAN — OGC WFS** | `https://ideg.segeplan.gob.gt/geoserver/ows` (WFS 1.1.0, `EPSG:4326`) | `spatial_features` (GeoJSON + `properties` JSONB) | `GET /api/data/wfs` | La ingesta del informe regional filtra por `codigo_mun` (Jocotenango 302, Chimaltenango 401, Escuintla 501) y prioriza cultivos, pastos y amenazas agrícolas; evita descargar capas nacionales completas. |
+| **SENACYT — Precios mayoristas** | Paquete CKAN `precios-al-mayorista-de-productos-agropecuarios-e-hidrobiologicos`, endpoint `datastore_search` | `agri_prices` (máximo 100 filas) | `GET /api/reports/regions` | Los recursos se resuelven directamente desde CKAN, no desde la lista local truncada de 100 recursos. Se aceptan las columnas de fecha `Fecha`/`Año` y precios con separador de miles. |
+| **Supabase (persistencia oficial)** | Postgres + PostGIS mediante Supabase Data API / PostgREST (HTTPS 443) | `hdx_datasets`, `ckan_packages`, `ckan_resources`, `spatial_features`, `ingest_runs`, `agri_prices` | Lecturas existentes en `/api/data/stored` y `/api/reports/*`; escritura por pipeline TS con `@supabase/supabase-js` | Persistencia relacional de datos locales/regionales; separación intacta de fuentes satelitales/globales; RLS con lectura pública (`anon`) y escritura de servicio solo servidor. |
+| **Mediciones propias — línea base NASA Space Apps** | `src/lib/field-measurements/baseline.ts`; medición ESP32/DS18B20 e infiltración de campo, Finca en Jocotenango, 2026-11-14 | `field_campaigns` (informe estructurado JSONB) y `field_quadrant_measurements` (lecturas normalizadas C1–C3) | `GET /api/field-measurements`; vista `/campo` | Fuente primaria del proyecto. Humedad relativa según calibración propia; pH cualitativo; limitaciones y contexto NASA POWER se conservan como datos, sin reinterpretarlos como mediciones directas. Seed TypeScript idempotente: `npm run seed:field-baseline`. |
 | **Reportes regionales** | Derivado de lo anterior | — | `GET /api/reports/regions` | Agregaciones por región/municipio. |
-| **Sincronización ETL** | Los cuatro portales anteriores | Escribe las tablas | `POST /api/sync/[source]` | `hdx`, `ckan`, `wfs`. |
+| **Sincronización ETL** | Los cuatro portales anteriores | Escribe por Supabase PostgREST | `POST /api/sync/[source]` (Bearer `SYNC_API_TOKEN`) | `hdx`, `ckan`, `wfs`, `prices`; clave admin solo servidor. |
+
+El esquema y el proceso de sincronización se documentan en
+[`Supabase Migration.md`](Supabase%20Migration.md). La migración es una
+operación de persistencia de los feeds locales/regionales, no una fuente
+satelital ni una modificación de sus endpoints de lectura.
 
 ---
 

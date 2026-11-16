@@ -1,0 +1,16 @@
+$kind: http-request
+name: 'NASA Earthdata - download asset'
+method: GET
+url: '{{baseUrl}}/api/nasa/assets/download?dataset={{dataset}}&granuleId={{granuleId}}&filename={{filename}}'
+order: 15000
+description: 'Descarga un archivo encontrado con NASA CMR. Primero envía NASA CMR — assets para llenar automáticamente las variables. Requiere EARTHDATA_TOKEN configurado en .env.local del servidor.'
+queryParams:
+  - key: dataset
+    value: '{{dataset}}'
+  - key: granuleId
+    value: '{{granuleId}}'
+  - key: filename
+    value: '{{filename}}'
+headers:
+  - key: Accept
+    value: application/octet-stream

@@ -1,0 +1,6 @@
+$kind: http-request
+name: 'Copernicus ERA5 - process metadata'
+method: GET
+url: '{{baseUrl}}/api/copernicus/era5'
+order: 5000
+description: 'Consulta los metadatos vivos del proceso ERA5 y muestra si CDS_API_KEY está configurada.'

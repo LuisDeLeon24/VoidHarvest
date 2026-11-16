@@ -1,5 +1,4 @@
 import { CkanConnector } from "@/lib/connectors";
-import { getPool } from "@/lib/db/pool";
 
 /**
  * Basic-grain wholesale prices from the SENACYT CKAN datastore
@@ -31,18 +30,15 @@ export interface AgriPriceRecord {
 
 /** Datastore-active price resources already registered by the CKAN sync. */
 export async function listPriceResources(): Promise<PriceResource[]> {
-  const pool = getPool();
-  const { rows } = await pool.query<{ resource_id: string; name: string | null }>(
-    `select r.resource_id, r.name
-       from ckan_resources r
-       join ckan_packages p
-         on p.package_id = r.package_id and p.portal = r.portal
-      where r.portal = 'senacyt'
-        and r.datastore_active
-        and p.title ilike '%precios al mayorista%'
-      order by r.resource_id`,
+  const connector = CkanConnector.forPortal("senacyt");
+  const dataset = await connector.getPackageDetails(
+    "precios-al-mayorista-de-productos-agropecuarios-e-hidrobiologicos",
   );
-  return rows.map((row) => ({ resourceId: row.resource_id, name: row.name }));
+  const resources = (dataset.resources ?? [])
+    .filter((resource) => resource.datastore_active || /202[3-5].*\.csv$/i.test(resource.name ?? ""))
+    .sort((a, b) => (b.name ?? "").localeCompare(a.name ?? ""))
+    .slice(0, 12);
+  return resources.map((resource) => ({ resourceId: resource.id, name: resource.name ?? null }));
 }
 
 function isBasicGrain(product: string): boolean {
@@ -51,7 +47,7 @@ function isBasicGrain(product: string): boolean {
 }
 
 function toNumber(value: unknown): number | null {
-  const parsed = typeof value === "number" ? value : Number(value);
+  const parsed = typeof value === "number" ? value : Number(String(value).replaceAll(",", "").trim());
   return Number.isFinite(parsed) ? parsed : null;
 }
 
@@ -77,7 +73,7 @@ export async function fetchAgriPrices(
         if (!product || !isBasicGrain(product)) continue;
         const price = toNumber(row.Precio);
         if (price === null) continue;
-        const fecha = toText(row.Fecha);
+        const fecha = toText(row.Fecha) ?? toText(row.Año) ?? toText(row.Anio);
         records.push({
           resourceId: resource.resourceId,
           market: toText(row.Mercado),

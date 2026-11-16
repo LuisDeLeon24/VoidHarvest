@@ -1,0 +1,13 @@
+$kind: http-request
+name: 'NASA POWER - climatology'
+method: GET
+url: '{{baseUrl}}/api/nasa/power?lat={{lat}}&lon={{lon}}&resolution=climatology'
+order: 9000
+description: 'Climatología más ET0, aridez y temporadas seca/de crecimiento.'
+queryParams:
+  - key: lat
+    value: '{{lat}}'
+  - key: lon
+    value: '{{lon}}'
+  - key: resolution
+    value: climatology

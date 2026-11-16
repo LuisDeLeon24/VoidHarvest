@@ -1,0 +1,20 @@
+$kind: collection
+name: VoidHarvest API
+description: 'Colección de los endpoints NASA y agrícolas actualmente implementados en VoidHarvest. Configura baseUrl si el servidor usa otro puerto. Las rutas protegidas usan EARTHDATA_TOKEN configurado en el servidor (.env.local); nunca pegues el token en esta colección.'
+variables:
+  - key: baseUrl
+    value: 'http://localhost:3000'
+  - key: lat
+    value: '14.5861'
+  - key: lon
+    value: '-90.8031'
+  - key: start
+    value: '2024-01-01'
+  - key: end
+    value: '2024-03-01'
+  - key: dataset
+    value: 'srtm'
+  - key: granuleId
+    value: 'REEMPLAZAR_CON_GRANULE_ID'
+  - key: filename
+    value: 'REEMPLAZAR_CON_NOMBRE_DE_ARCHIVO'

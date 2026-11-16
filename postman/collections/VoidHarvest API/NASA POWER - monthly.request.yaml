@@ -1,0 +1,17 @@
+$kind: http-request
+name: 'NASA POWER - monthly'
+method: GET
+url: '{{baseUrl}}/api/nasa/power?lat={{lat}}&lon={{lon}}&resolution=monthly&start=2005&end=2024'
+order: 10000
+description: 'Serie mensual histórica y anomalías. Para daily usa fechas YYYY-MM-DD y un rango máximo de 5 años.'
+queryParams:
+  - key: lat
+    value: '{{lat}}'
+  - key: lon
+    value: '{{lon}}'
+  - key: resolution
+    value: monthly
+  - key: start
+    value: '2005'
+  - key: end
+    value: '2024'

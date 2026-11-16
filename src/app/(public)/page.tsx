@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { CaseStudyTeaser } from "@/components/landing/CaseStudyTeaser";
 import { Challenge } from "@/components/landing/Challenge";
 import { FieldStory } from "@/components/landing/FieldStory";
@@ -9,10 +10,8 @@ import { NasaStory } from "@/components/landing/NasaStory";
 import { Solution } from "@/components/landing/Solution";
 import { getCaseStudy, getNasaSources, getRotationScenarios, getScenarioRanking } from "@/lib/data/client";
 
-export default async function LandingPage() {
-  const [sources, study, scenarios, ranking] = await Promise.all([
-    getNasaSources(),
-    getCaseStudy(),
+async function LiveSolution() {
+  const [scenarios, ranking] = await Promise.all([
     getRotationScenarios(),
     getScenarioRanking(["water", "soil", "income"]),
   ]);
@@ -23,11 +22,22 @@ export default async function LandingPage() {
     name: scenarios.find((s) => s.id === r.scenarioId)?.name ?? r.scenarioId,
   }));
 
+  return <Solution ranked={ranked} />;
+}
+
+export default async function LandingPage() {
+  const [sources, study] = await Promise.all([
+    getNasaSources(),
+    getCaseStudy(),
+  ]);
+
   return (
     <>
       <Hero />
       <Challenge />
-      <Solution ranked={ranked} />
+      <Suspense fallback={<Solution ranked={[]} />}>
+        <LiveSolution />
+      </Suspense>
       {/* How It Works + NASA layers share ONE sticky 3D farm that changes mode as the text scrolls. */}
       <FieldStory>
         <HowItWorks />

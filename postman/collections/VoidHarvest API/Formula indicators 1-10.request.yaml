@@ -1,0 +1,15 @@
+$kind: http-request
+name: Formula indicators 1-10
+method: GET
+url: '{{baseUrl}}/api/formulas?lat={{lat}}&lon={{lon}}&start={{start}}&end={{end}}'
+order: 2000
+description: 'Calcula los indicadores 1–8; RUSLE informa factores faltantes. Para RSI (10), usa Formula 10 — compare rotation scenarios.'
+queryParams:
+  - key: lat
+    value: '{{lat}}'
+  - key: lon
+    value: '{{lon}}'
+  - key: start
+    value: '{{start}}'
+  - key: end
+    value: '{{end}}'

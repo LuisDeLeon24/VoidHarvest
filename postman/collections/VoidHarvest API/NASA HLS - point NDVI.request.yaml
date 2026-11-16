@@ -1,0 +1,17 @@
+$kind: http-request
+name: 'NASA HLS - point NDVI'
+method: GET
+url: '{{baseUrl}}/api/nasa/hls?lat={{lat}}&lon={{lon}}&start={{start}}&end={{end}}&limit=3'
+order: 16000
+description: 'NDVI de HLS Sentinel-2, con máscara de nubes. Requiere EARTHDATA_TOKEN en el servidor.'
+queryParams:
+  - key: lat
+    value: '{{lat}}'
+  - key: lon
+    value: '{{lon}}'
+  - key: start
+    value: '{{start}}'
+  - key: end
+    value: '{{end}}'
+  - key: limit
+    value: '3'

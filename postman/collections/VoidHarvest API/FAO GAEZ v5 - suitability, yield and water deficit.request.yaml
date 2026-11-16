@@ -1,0 +1,15 @@
+$kind: http-request
+name: 'FAO GAEZ v5 - suitability, yield and water deficit'
+method: GET
+url: '{{baseUrl}}/api/agronomy/gaez?lat={{lat}}&lon={{lon}}&crops=MAIZ,BEAN,COFF,SUGC&waterManagement=LRLM'
+order: 19000
+description: 'Muestrea el baseline GAEZ v5 HP0120 (2001–2020): índice de aptitud, rendimiento alcanzable y déficit hídrico del ciclo. Elige uno de LRLM/HRLM/LILM/HILM. actualYieldKgHa es opcional y solo con un cultivo para obtener YBI; usa la misma base de producto que GAEZ.'
+queryParams:
+  - key: lat
+    value: '{{lat}}'
+  - key: lon
+    value: '{{lon}}'
+  - key: crops
+    value: 'MAIZ,BEAN,COFF,SUGC'
+  - key: waterManagement
+    value: LRLM

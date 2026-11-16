@@ -1,5 +1,84 @@
 # Endpoints de datos globales
 
+## Field measurements
+
+`GET /api/field-measurements` lee una campaña y sus observaciones normalizadas
+desde Supabase. Sin parámetros, devuelve la línea base personal del proyecto en
+Jocotenango (`nasa-space-apps-jocotenango-2026-11-14`).
+
+### Parámetros
+
+| Parámetro | Requerido | Descripción |
+|---|---:|---|
+| `campaignId` | No | ID de campaña. Valor predeterminado: `nasa-space-apps-jocotenango-2026-11-14`. Solo acepta letras, números y guiones (máximo 100 caracteres). |
+
+### Respuesta `200`
+
+```json
+{
+  "ok": true,
+  "data": {
+    "campaign": {
+      "id": "nasa-space-apps-jocotenango-2026-11-14",
+      "title": "Línea base de suelo — medición de campo",
+      "project": "NASA Space Apps",
+      "site": "Finca en Jocotenango",
+      "municipality": "Jocotenango",
+      "department": "Sacatepéquez",
+      "measured_on": "2026-11-14",
+      "report": {
+        "method": { "moisture_calibration": "Aire = 0 %, agua = 100 %; humedad relativa calibrada" },
+        "supported_claims": [],
+        "rotations": [],
+        "nasa_context": {},
+        "qualitative_ph": [],
+        "data_quality_notes": [],
+        "summary": "Línea base de tres cuadrantes; los porcentajes son relativos a la calibración propia."
+      },
+      "created_at": "2026-11-15T00:00:00+00:00",
+      "updated_at": "2026-11-15T00:00:00+00:00"
+    },
+    "quadrants": [
+      {
+        "quadrant_code": "C1",
+        "crop": "Milpa",
+        "neighboring_unmeasured_crop": null,
+        "soil_depth_cm": 20,
+        "moisture_sensor_1_pct": 50,
+        "moisture_sensor_2_pct": 47,
+        "relative_moisture_avg_pct": 48.5,
+        "soil_temperature_c": 20,
+        "infiltration_seconds": 16,
+        "tube_insertion_depth_cm": 18.5,
+        "measured_on": "2026-11-14"
+      }
+    ]
+  }
+}
+```
+
+`report` conserva el método, comparación de cuadrantes, afirmaciones y solidez,
+lo que no puede afirmarse, rotaciones hipotéticas, contexto NASA POWER, notas
+cualitativas de pH y limitaciones. `quadrants` contiene las mediciones numéricas
+normalizadas de C1–C3. Los promedios relativos se mantienen como fueron
+entregados; no representan humedad real del suelo.
+
+### Errores
+
+- `400`: `campaignId` con formato inválido.
+- `404`: campaña no encontrada.
+- `502`: error de lectura de Supabase.
+
+### Ejemplos
+
+```http
+GET /api/field-measurements
+GET /api/field-measurements?campaignId=nasa-space-apps-jocotenango-2026-11-14
+```
+
+La vista está en `/campo`. El seed local idempotente es
+`npm run seed:field-baseline`; no hay endpoint público de escritura.
+
 Las rutas de esta página son globales o satelitales y permanecen separadas de
 `/api/data/*` y `/api/reports/*`, que sirven los datos locales/regionales usados
 por el frontend operativo. Las respuestas exitosas siguen el envelope

@@ -1,0 +1,19 @@
+$kind: http-request
+name: 'NASA CMR - catalog'
+method: GET
+url: '{{baseUrl}}/api/nasa/catalog?lat={{lat}}&lon={{lon}}&start={{start}}&end={{end}}&datasets=smap_l3,imerg_daily,hls_sentinel&limit=3'
+order: 13000
+description: 'Busca metadatos de granules disponibles; el catálogo es público.'
+queryParams:
+  - key: lat
+    value: '{{lat}}'
+  - key: lon
+    value: '{{lon}}'
+  - key: start
+    value: '{{start}}'
+  - key: end
+    value: '{{end}}'
+  - key: datasets
+    value: 'smap_l3,imerg_daily,hls_sentinel'
+  - key: limit
+    value: '3'
