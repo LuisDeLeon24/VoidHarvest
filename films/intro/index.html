@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[
+  {"id":"soilLine","type":"string","label":"Soil line","default":"The soil hides what matters"},
+  {"id":"stormLine","type":"string","label":"Storm line","default":"Farmers decide with too little information"},
+  {"id":"claim","type":"string","label":"Claim","default":"Choose your next crop with confidence."},
+  {"id":"cta","type":"string","label":"Call to action","default":"Explore Demo"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "IBM Plex Sans";
+        font-weight: 300;
+        font-style: normal;
+        src: url("assets/fonts/IBMPlexSans-Light.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "IBM Plex Sans";
+        font-weight: 400;
+        font-style: normal;
+        src: url("assets/fonts/IBMPlexSans-Regular.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "IBM Plex Sans";
+        font-weight: 500;
+        font-style: normal;
+        src: url("assets/fonts/IBMPlexSans-Medium.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "IBM Plex Sans";
+        font-weight: 600;
+        font-style: normal;
+        src: url("assets/fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #f1ecdc;
+      }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="26"
+      data-fps="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="soil"
+        data-composition-id="soil"
+        data-composition-src="compositions/soil.html"
+        data-start="0"
+        data-duration="3.4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+      <div
+        id="storm"
+        data-composition-id="storm"
+        data-composition-src="compositions/storm.html"
+        data-start="3.15"
+        data-duration="3.55"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 2"
+      ></div>
+      <div
+        id="decision"
+        data-composition-id="decision"
+        data-composition-src="compositions/decision.html"
+        data-start="6.55"
+        data-duration="13.4"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 3"
+      ></div>
+      <div
+        id="endcard"
+        data-composition-id="endcard"
+        data-composition-src="compositions/endcard.html"
+        data-start="19.72"
+        data-duration="6.28"
+        data-track-index="4"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 4"
+      ></div>
+    </div>
+    <script>
+      (() => {
+        const mainTl = gsap.timeline({ paused: true });
+        window.__timelines["main"] = mainTl;
+      })();
+    </script>
+  </body>
+</html>

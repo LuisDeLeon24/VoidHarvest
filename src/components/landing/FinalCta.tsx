@@ -1,6 +1,5 @@
 import { Reveal } from "@/components/landing/Reveal";
-import { DemoEntryLink } from "@/components/session/DemoEntryLink";
-import { ButtonLink } from "@/components/ui/Button";
+import { DemoEntryLink, StartDemoLink } from "@/components/session/DemoEntryLink";
 
 export function FinalCta() {
   return (
@@ -11,7 +10,7 @@ export function FinalCta() {
             See what a field decision could look like
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-sand-200 md:text-[19px]">
-            Explore the demo farm, or create an account and build your own before you enter Farm Intelligence.
+            Explore the demo farm, or build your own before you enter Farm Intelligence.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <DemoEntryLink
@@ -20,9 +19,9 @@ export function FinalCta() {
             >
               Explore Demo
             </DemoEntryLink>
-            <ButtonLink href="/signup" variant="ghost" className="px-7 py-3 text-[15px] text-white hover:bg-night-soft">
-              Create account
-            </ButtonLink>
+            <StartDemoLink variant="ghost" className="px-7 py-3 text-[15px] text-white hover:bg-night-soft">
+              Demo
+            </StartDemoLink>
           </div>
           <p className="mt-7 text-[12.5px] text-sand-300">Prototype with demonstration data. No real accounts.</p>
         </div>

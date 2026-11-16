@@ -174,7 +174,7 @@ export function Sidebar({ organizationName }: { organizationName: string }) {
                   type="button"
                   onClick={() => {
                     resetToGuest();
-                    router.push("/login");
+                    router.push("/");
                   }}
                   className="focus-ring rounded-sm text-crimson hover:underline"
                 >

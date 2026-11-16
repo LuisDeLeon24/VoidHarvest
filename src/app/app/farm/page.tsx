@@ -57,7 +57,7 @@ export default function FarmSettingsPage() {
         {phase === "ready" && farm.source === "wizard"
           ? "Your onboarding farm for this browser session."
           : phase === "demo" || farm.source === "seed"
-            ? "Demonstration seed farm. New accounts use Create account → onboarding instead."
+            ? "Demonstration seed farm. Build your own from Demo on the public site."
             : "Session farm."}
       </p>
 

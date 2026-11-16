@@ -1,0 +1,139 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 300;
+      font-style: normal;
+      src: url("assets/fonts/IBMPlexSans-Light.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-weight: 600;
+      font-style: normal;
+      src: url("assets/fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+    }
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; }
+    #storm-kicker-inner, #storm-line-inner { display: block; }
+    #storm-plate { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+    #storm-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 80% 42%;
+    }
+    #storm-panel { position: absolute; inset: 0; z-index: 2; }
+    #storm-fill { position: absolute; inset: 0; background: #f1ecdc; }
+    #storm-kicker {
+      position: absolute;
+      z-index: 3;
+      left: 192px;
+      top: 348px;
+      width: 620px;
+      color: #b45309;
+      font-family: "IBM Plex Sans", sans-serif;
+      font-weight: 600;
+      font-size: 30px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    #storm-line {
+      position: absolute;
+      z-index: 3;
+      left: 192px;
+      top: 408px;
+      width: 640px;
+      color: #1f1d18;
+      font-family: "IBM Plex Sans", sans-serif;
+      font-weight: 300;
+      font-size: 56px;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+    #storm-credit {
+      position: absolute;
+      z-index: 4;
+      right: 48px;
+      bottom: 36px;
+      color: #f6f2e6;
+      background: rgba(31, 29, 24, 0.5);
+      font-family: "IBM Plex Sans", sans-serif;
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 1;
+      padding: 8px 12px;
+    }
+  </style>
+  <div id="root" data-composition-id="storm" data-width="1920" data-height="1080">
+    <div id="storm-plate" class="clip" data-start="0" data-duration="3.15" data-track-index="1" data-layout-allow-overflow="true">
+      <img id="storm-img" src="assets/storm-over-field.jpg" alt="Heavy clouds gathering over a green crop field" />
+    </div>
+    <div id="storm-panel" class="clip" data-start="0" data-duration="3.55" data-track-index="2">
+      <div id="storm-fill"></div>
+    </div>
+    <p id="storm-kicker" class="clip" data-start="0.04" data-duration="2.86" data-track-index="3">
+      <span id="storm-kicker-inner">The challenge</span>
+    </p>
+    <p id="storm-line" class="clip" data-start="0.1" data-duration="2.82" data-track-index="4">
+      <span id="storm-line-inner">Farmers decide<br />with too little<br />information</span>
+    </p>
+    <p id="storm-credit" class="clip" data-start="0.2" data-duration="2.9" data-track-index="5" data-layout-ignore="true">
+      Javier Garcia Chavez, Unsplash
+    </p>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        "#storm-img",
+        { scale: 1.14, filter: "blur(14px)", opacity: 0, transformOrigin: "80% 42%" },
+        { scale: 1.06, filter: "blur(0px)", opacity: 1, transformOrigin: "80% 42%", duration: 0.34, ease: "power3.out" },
+        0,
+      );
+      tl.fromTo(
+        "#storm-img",
+        { scale: 1.06, transformOrigin: "80% 42%" },
+        { scale: 1.1, transformOrigin: "80% 42%", duration: 2.7, ease: "none", immediateRender: false },
+        0.34,
+      );
+      tl.fromTo(
+        "#storm-fill",
+        { scaleX: 0.4479, transformOrigin: "left center" },
+        { scaleX: 0.4479, transformOrigin: "left center", duration: 0.01, ease: "none" },
+        0,
+      );
+      tl.fromTo(
+        "#storm-fill",
+        { scaleX: 0.4479, transformOrigin: "left center" },
+        { scaleX: 1, transformOrigin: "left center", duration: 0.48, ease: "power2.inOut", immediateRender: false },
+        2.95,
+      );
+      tl.fromTo(
+        "#storm-kicker-inner",
+        { clipPath: "inset(0 100% 0 0)" },
+        { clipPath: "inset(0 0% 0 0)", duration: 0.36, ease: "power4.out" },
+        0.04,
+      );
+      tl.fromTo(
+        "#storm-line-inner",
+        { clipPath: "inset(0 100% 0 0)" },
+        { clipPath: "inset(0 0% 0 0)", duration: 0.46, ease: "power4.out" },
+        0.12,
+      );
+      tl.fromTo(
+        "#storm-kicker-inner",
+        { filter: "blur(0px)", opacity: 1 },
+        { filter: "blur(8px)", opacity: 0, duration: 0.16, ease: "power3.in", immediateRender: false },
+        2.7,
+      );
+      tl.fromTo(
+        "#storm-line-inner",
+        { filter: "blur(0px)", opacity: 1 },
+        { filter: "blur(8px)", opacity: 0, duration: 0.16, ease: "power3.in", immediateRender: false },
+        2.72,
+      );
+      window.__timelines["storm"] = tl;
+    })();
+  </script>
+</template>

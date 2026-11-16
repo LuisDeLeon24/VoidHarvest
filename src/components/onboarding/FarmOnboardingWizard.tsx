@@ -42,6 +42,7 @@ export function FarmOnboardingWizard() {
   const completeOnboarding = useSession((s) => s.completeOnboarding);
   const phase = useSession((s) => s.phase);
   const resetToGuest = useSession((s) => s.resetToGuest);
+  const startRegistration = useSession((s) => s.startRegistration);
 
   const farm = useFarmTwin((s) => s.farm);
   const parcels = useFarmTwin((s) => s.parcels);
@@ -55,17 +56,17 @@ export function FarmOnboardingWizard() {
   const setPriorityOrder = useFarmTwin((s) => s.setPriorityOrder);
 
   useEffect(() => {
-    // Already finished this session → dashboard. Guest without signup → send to signup.
+    // Already finished this session → dashboard. Guests start a new demo farm here.
     if (phase === "ready" || phase === "demo") {
       router.replace("/app");
       return;
     }
     if (phase === "guest") {
-      router.replace("/signup");
+      startRegistration();
       return;
     }
     markOnboarding();
-  }, [phase, markOnboarding, router]);
+  }, [phase, markOnboarding, router, startRegistration]);
 
   const department = departments.find((d) => d.id === farm.departmentId);
   const catalogPlants = useMemo(
@@ -199,13 +200,17 @@ export function FarmOnboardingWizard() {
           type="button"
           onClick={() => {
             resetToGuest();
-            router.push("/login");
+            router.push("/");
           }}
           className="focus-ring text-[13px] text-ink-soft hover:text-ink"
         >
           Exit
         </button>
       </header>
+
+      <p className="border-y border-harvest/25 bg-harvest/10 px-5 py-2.5 text-center text-[13px] leading-snug text-ink sm:px-8">
+        If you are a judge and short on time, press Continue. Every step is already filled with test data.
+      </p>
 
       <div className="mx-5 h-0.5 bg-sand-200 sm:hidden" role="presentation">
         <div className="h-full bg-harvest transition-[width]" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />

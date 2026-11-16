@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { clampPoint, defaultPoints, findFreeRect, remapPoints, ringBounds, validateRing, type RingProblem } from "@/lib/farm/ringGeometry";
-import { createEmptyWizardTwin, createSeedTwin } from "@/lib/farm/seedTwin";
+import { createSampleWizardTwin, createSeedTwin } from "@/lib/farm/seedTwin";
 import type { PriorityOrder } from "@/types/decision";
 import {
   OVERLAY_LAYER_IDS,
@@ -229,7 +229,7 @@ export const useFarmTwin = create<FarmTwinState>()((set, get) => {
     },
 
     beginWizardFarm() {
-      set({ ...createEmptyWizardTwin() });
+      set({ ...createSampleWizardTwin() });
     },
 
     setFarmProfile(patch) {

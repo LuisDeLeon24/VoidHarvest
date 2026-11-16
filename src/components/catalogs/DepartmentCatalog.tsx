@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ProgressBar } from "@/components/charts/charts";
 import { Badge } from "@/components/ui/Badge";
-import { ButtonLink } from "@/components/ui/Button";
+import { StartDemoLink } from "@/components/session/DemoEntryLink";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { Field, SelectInput, TextInput } from "@/components/ui/Field";
 import { Table, TableWrap, Td, Th, THead, Tr } from "@/components/ui/Table";
@@ -93,9 +93,7 @@ export function DepartmentCatalog() {
             title={department.name}
             subtitle={`${department.region} · ${formatNumber(department.areaKm2)} km²`}
             action={
-              <ButtonLink href="/signup" variant="secondary">
-                Create account
-              </ButtonLink>
+              <StartDemoLink variant="secondary">Demo</StartDemoLink>
             }
           />
           <p className="mb-3 text-[13px] leading-relaxed text-ink-soft">{department.note}</p>

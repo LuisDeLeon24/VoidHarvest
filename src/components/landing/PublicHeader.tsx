@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ButtonLink } from "@/components/ui/Button";
+import { StartDemoLink } from "@/components/session/DemoEntryLink";
 import { Icon } from "@/components/ui/Icon";
 import { publicNav } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
@@ -40,9 +40,7 @@ export function PublicHeader() {
               </Link>
             );
           })}
-          <ButtonLink href="/signup" className="rounded-full! px-4 py-1.5 text-[13px]">
-            Create account
-          </ButtonLink>
+          <StartDemoLink className="rounded-full! px-4 py-1.5 text-[13px]">Demo</StartDemoLink>
         </nav>
 
         <button
@@ -72,9 +70,9 @@ export function PublicHeader() {
               </li>
             ))}
             <li>
-              <ButtonLink href="/signup" className="mt-2 w-full" onClick={() => setOpen(false)}>
-                Create account
-              </ButtonLink>
+              <StartDemoLink className="mt-2 w-full" onClick={() => setOpen(false)}>
+                Demo
+              </StartDemoLink>
             </li>
           </ul>
         </nav>

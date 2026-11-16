@@ -21,7 +21,7 @@ interface SessionState {
   markOnboarding: () => void;
   /** Wizard finished: twin already committed; mark ready for dashboard. */
   completeOnboarding: () => void;
-  /** Sign out to guest (login). Does not wipe the twin until next enterDemo/startRegistration. */
+  /** Sign out to the public site. Does not wipe the twin until next enterDemo/startRegistration. */
   resetToGuest: () => void;
 }
 

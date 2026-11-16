@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/landing/Reveal";
 import { FarmViewport } from "@/components/farm/FarmViewport";
-import { DemoEntryLink } from "@/components/session/DemoEntryLink";
+import { DemoEntryLink, StartDemoLink } from "@/components/session/DemoEntryLink";
 import { ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -36,9 +36,9 @@ export function Hero() {
             >
               Explore Demo
             </DemoEntryLink>
-            <ButtonLink href="/signup" variant="secondary" className="px-7 py-3 text-[15px]">
-              Create account
-            </ButtonLink>
+            <StartDemoLink variant="secondary" className="px-7 py-3 text-[15px]">
+              Demo
+            </StartDemoLink>
             <ButtonLink href="/case-study" variant="ghost" className="px-7 py-3 text-[15px]">
               View Case Study
             </ButtonLink>

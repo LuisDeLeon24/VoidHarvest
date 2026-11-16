@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { ComponentProps } from "react";
+import { ButtonLink } from "@/components/ui/Button";
 import { useSession } from "@/lib/session/sessionStore";
 import { cn } from "@/lib/utils";
 
@@ -22,5 +23,30 @@ export function DemoEntryLink({
     >
       {children}
     </Link>
+  );
+}
+
+/** Starts an empty session farm and opens the build-your-farm wizard. */
+export function StartDemoLink({
+  className,
+  children = "Demo",
+  variant = "primary",
+  onClick,
+  ...props
+}: Omit<ComponentProps<typeof ButtonLink>, "href">) {
+  const startRegistration = useSession((s) => s.startRegistration);
+  return (
+    <ButtonLink
+      href="/onboarding"
+      variant={variant}
+      className={className}
+      onClick={(event) => {
+        startRegistration();
+        onClick?.(event);
+      }}
+      {...props}
+    >
+      {children}
+    </ButtonLink>
   );
 }

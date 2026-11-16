@@ -132,3 +132,58 @@ export function createEmptyWizardTwin(): FarmTwinData {
     priorityOrder: defaultPriorityOrder,
   };
 }
+
+const SAMPLE_PARCELS: ReadonlyArray<{ name: string; crop: string }> = [
+  { name: "North slope", crop: "Coffee" },
+  { name: "Valley floor", crop: "Avocado" },
+  { name: "East edge", crop: "Maize" },
+];
+
+/**
+ * Wizard twin already filled so every step can be continued immediately.
+ * Values are invented test data for the Jocotenango demonstration, not a real farm.
+ */
+export function createSampleWizardTwin(): FarmTwinData {
+  const blank = createEmptyWizardTwin();
+  const parcels = seedParcels()
+    .slice(0, SAMPLE_PARCELS.length)
+    .map((parcel, index) => ({
+      ...parcel,
+      name: SAMPLE_PARCELS[index]?.name ?? parcel.name,
+      description: "Test parcel. Schematic only, not a surveyed field.",
+      origin: "user" as const,
+    }));
+
+  const cropAssignment = Object.fromEntries(
+    parcels.map((parcel, index) => [
+      parcel.id,
+      {
+        parcelId: parcel.id,
+        crop: SAMPLE_PARCELS[index]?.crop ?? "Maize",
+        sowMonthIndex: DEFAULT_MONTH_INDEX,
+      },
+    ]),
+  );
+
+  return {
+    ...blank,
+    farm: {
+      ...blank.farm,
+      id: "wizard-test-farm",
+      name: "Jocotenango test farm",
+      departmentId: "sacatepequez",
+      municipality: "Jocotenango",
+      areaHa: 2.4,
+      elevationM: 1520,
+      meanSlopePct: 14,
+      season: "Rainy season (May–October) then dry season",
+      soilNote: "Test data: loam over volcanic ash, erosion-prone on slopes.",
+      irrigationNote: "Rainfed (test data).",
+      currentCrop: "Coffee, Avocado, Maize",
+      catalogCropIds: ["coffee", "avocado", "corn"],
+    },
+    parcels,
+    cropAssignment,
+    selection: { parcelId: parcels[0]?.id ?? null, pointId: null },
+  };
+}
