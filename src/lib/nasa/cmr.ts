@@ -29,6 +29,23 @@ type CmrRaw = { feed?: { entry?: CmrEntry[] } };
 const METADATA_SUFFIX = /\.(iso\.xml|xml|qa|png|jpe?g|gif)$/i;
 const DATA_SUFFIX = /\.(h5|hdf5|nc|nc4|tif|tiff|zip)$/i;
 
+function setSpatialFilter(url: URL, dataset: DatasetDefinition, lat: number, lon: number): void {
+  // GEDI is a sparse lidar swath product. A CMR point filter is more useful
+  // than returning every orbit whose very large granule polygon overlaps a box.
+  if (dataset.mission === "GEDI") {
+    url.searchParams.set("point", `${lon},${lat}`);
+    return;
+  }
+
+  const padding = 0.05;
+  url.searchParams.set(
+    "bounding_box",
+    [lon - padding, lat - padding, lon + padding, lat + padding]
+      .map((value) => value.toFixed(4))
+      .join(","),
+  );
+}
+
 export type DataAsset = {
   filename: string;
   url: string;
@@ -97,15 +114,9 @@ export async function searchDatasetAssets(args: {
 }): Promise<GranuleAssets> {
   const dataset = findDataset(args.datasetId);
   const { lat, lon } = args;
-  const padding = 0.05;
   const url = new URL(BASE_URL);
   url.searchParams.set("short_name", dataset.shortName);
-  url.searchParams.set(
-    "bounding_box",
-    [lon - padding, lat - padding, lon + padding, lat + padding]
-      .map((value) => value.toFixed(4))
-      .join(","),
-  );
+  setSpatialFilter(url, dataset, lat, lon);
   if (dataset.shortName !== "SRTMGL1" && args.startIso && args.endIso) {
     url.searchParams.set("temporal", `${args.startIso},${args.endIso}`);
   }
@@ -200,17 +211,11 @@ export async function searchDataset(args: {
   cacheLife("hours");
 
   const dataset = findDataset(args.datasetId);
-  const padding = 0.05;
   const { lat, lon } = args;
 
   const url = new URL(BASE_URL);
   url.searchParams.set("short_name", dataset.shortName);
-  url.searchParams.set(
-    "bounding_box",
-    [lon - padding, lat - padding, lon + padding, lat + padding]
-      .map((value) => value.toFixed(4))
-      .join(","),
-  );
+  setSpatialFilter(url, dataset, lat, lon);
   url.searchParams.set("temporal", `${args.startIso},${args.endIso}`);
   url.searchParams.set("page_size", String(args.limit ?? 3));
   url.searchParams.set("sort_key", "-start_date");

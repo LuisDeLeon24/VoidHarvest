@@ -29,6 +29,7 @@ async function getFormulaVegetation(args: { lat: number; lon: number; start: Dat
     return {
       source: { id: "modis", name: "NASA MODIS via ORNL MODISTools", resolution: "250 m, 16 days" },
       stats: modis.stats,
+      series: modis.series.flatMap((sample) => sample.value === null ? [] : [{ date: sample.date, value: sample.value }]),
       fallback: null as { reason: string } | null,
     };
   } catch (modisError) {
@@ -79,6 +80,7 @@ async function getFormulaVegetation(args: { lat: number; lon: number; start: Dat
         trendPerYear: round(slope(valid.map((sample) => ({ x: decimalYear(sample.date), y: sample.value }))), 4),
         stressFlag,
       },
+      series: valid,
       fallback: { reason: modisError instanceof Error ? modisError.message : "MODIS upstream failed." },
     };
   }
@@ -121,7 +123,17 @@ export async function GET(request: Request) {
     const ndviAnomaly = ndviSamples >= 2 && vegetationStats?.latest && vegetationStats.mean !== null
       ? vegetationStats.latest.value - vegetationStats.mean
       : null;
-    const ndviTrend = ndviSamples >= 3 ? vegetationStats?.trendPerYear ?? null : null;
+    // A linear slope is mathematically defined by two observations. Keep the
+    // value, but label it partial because it is highly sensitive to endpoints.
+    const ndviTrend = ndviSamples >= 3
+      ? vegetationStats?.trendPerYear ?? null
+      : ndviSamples === 2 && vegetation.value
+        ? (() => {
+            const [first, last] = [vegetation.value.series[0], vegetation.value.series.at(-1)!];
+            const years = decimalYear(last.date) - decimalYear(first.date);
+            return years > 0 ? round((last.value - first.value) / years, 4) : null;
+          })()
+        : null;
     const ndviStatus = !vegetationStats ? "unavailable" : ndviSamples < 2 ? "insufficient_samples" : ndviSamples < 3 ? "partial" : "calculated";
 
     const formulas = [
@@ -133,8 +145,6 @@ export async function GET(request: Request) {
       { id: 6, name: "Capacidad de agua disponible estimada", symbol: "PAWC", value: soil.value?.derived.availableWaterCapacityMmPerM ?? null, unit: "mm/m", status: soil.value ? "calculated_estimate" : "unavailable", equation: "estimación por textura SoilGrids", interpretation: "Estimación de mapa global a 250 m, no medición de parcela." },
       { id: 7, name: "Stock de carbono orgánico 0–30 cm", symbol: "SOC_0_30", value: soil.value?.derived.organicCarbonStockTPerHa ?? null, unit: "t/ha", status: soil.value ? "calculated_estimate" : "unavailable", equation: "Σ[0.1 × espesor_cm × densidad_kg/dm³ × SOC_g/kg]", interpretation: "Derivado de predicciones SoilGrids; requiere validación con muestreo local." },
       { id: 8, name: "Anomalía y tendencia de NDVI", symbol: "ΔNDVI, b_NDVI", value: vegetationStats ? { anomalyFromWindowMean: round(ndviAnomaly, 4), trendPerYear: ndviTrend, samples: ndviSamples, source: vegetation.value?.source ?? null, fallback: vegetation.value?.fallback ?? null } : null, unit: "NDVI; NDVI/año", status: ndviStatus, equation: "NDVI_último − media_ventana (≥2 muestras); pendiente temporal (≥3 muestras)", interpretation: "Verdor remoto; NDVI no mide rendimiento ni identifica por sí solo la causa del estrés." },
-      { id: 9, name: "Erosión hídrica relativa (RUSLE)", symbol: "A_rel", value: null, unit: "t/ha/año (no calculado)", status: "needs_local_inputs", equation: "A = R × K × LS × C × P", interpretation: "No se estima hasta contar con longitud de ladera, factores R/K adecuados, cobertura y prácticas de conservación. Pendiente sola no es erosión." },
-      { id: 10, name: "Índice compuesto de resiliencia de rotación", symbol: "RSI", value: null, unit: "0–1 (no calculado)", status: "needs_rotation_scenarios", equation: "RSI_r = Σ(w_k × x̃_rk) / Σw_k", interpretation: "Requiere datos por rotación candidata, normalización comparable y pesos validados con agricultores; no se inventa un ranking con un solo punto." },
     ];
 
     const layerErrors = [daily, soil, vegetation].flatMap((layer, index) => layer.error ? [{ layer: ["power_daily", "soilgrids", "vegetation_ndvi"][index], message: layer.error }] : []);
@@ -149,78 +159,4 @@ export async function GET(request: Request) {
       ],
     });
   } catch (error) { return jsonFailure(error); }
-}
-
-type RotationScenario = {
-  id: string;
-  name?: string;
-  waterBalanceMm?: number;
-  drySpellDays?: number;
-  pawcMmPerM?: number;
-  socTPerHa?: number;
-  ndviTrendPerYear?: number;
-  erosionRisk?: number;
-};
-
-/** POST /api/formulas — compare supplied rotation scenarios with transparent min-max scaling. */
-export async function POST(request: Request) {
-  await connection();
-  const startedAt = performance.now();
-  try {
-    const field = readField(new URL(request.url).searchParams);
-    const body = await request.json() as { scenarios?: RotationScenario[] };
-    if (!Array.isArray(body.scenarios) || body.scenarios.length < 2 || body.scenarios.length > 20) {
-      throw new Error("Provide between 2 and 20 rotation scenarios to calculate RSI.");
-    }
-    const keys = ["waterBalanceMm", "drySpellDays", "pawcMmPerM", "socTPerHa", "ndviTrendPerYear", "erosionRisk"] as const;
-    const directions: Record<(typeof keys)[number], "higher" | "lower"> = {
-      waterBalanceMm: "higher", drySpellDays: "lower", pawcMmPerM: "higher", socTPerHa: "higher", ndviTrendPerYear: "higher", erosionRisk: "lower",
-    };
-    const weights = { water: 0.35, soil: 0.25, vegetation: 0.2, erosion: 0.2 };
-    const groups: Record<string, (typeof keys)[number][]> = {
-      water: ["waterBalanceMm", "drySpellDays"], soil: ["pawcMmPerM", "socTPerHa"], vegetation: ["ndviTrendPerYear"], erosion: ["erosionRisk"],
-    };
-    const ids = new Set<string>();
-    for (const scenario of body.scenarios) {
-      if (!scenario || typeof scenario.id !== "string" || !scenario.id.trim()) throw new Error("Every scenario needs a non-empty id.");
-      if (ids.has(scenario.id)) throw new Error("Scenario ids must be unique.");
-      ids.add(scenario.id);
-      for (const key of keys) {
-        const value = scenario[key];
-        if (value !== undefined && (typeof value !== "number" || !Number.isFinite(value))) throw new Error(`${key} must be a finite number when provided.`);
-      }
-    }
-    const normalized = new Map<string, Partial<Record<(typeof keys)[number], number>>>();
-    for (const key of keys) {
-      const values = body.scenarios.map((scenario) => scenario[key]).filter((value): value is number => typeof value === "number");
-      if (!values.length) continue;
-      const min = Math.min(...values);
-      const max = Math.max(...values);
-      for (const scenario of body.scenarios) {
-        const value = scenario[key];
-        if (typeof value !== "number") continue;
-        const ratio = max === min ? 0.5 : (value - min) / (max - min);
-        const score = directions[key] === "higher" ? ratio : 1 - ratio;
-        normalized.set(scenario.id, { ...normalized.get(scenario.id), [key]: score });
-      }
-    }
-    const results = body.scenarios.map((scenario) => {
-      const scores = normalized.get(scenario.id) ?? {};
-      const availableGroups = Object.entries(groups).flatMap(([group, groupKeys]) => {
-        const values = groupKeys.map((key) => scores[key]).filter((value): value is number => typeof value === "number");
-        return values.length ? [[group, values.reduce((sum, value) => sum + value, 0) / values.length] as const] : [];
-      });
-      const weightSum = availableGroups.reduce((sum, [group]) => sum + weights[group as keyof typeof weights], 0);
-      const score = weightSum ? availableGroups.reduce((sum, [group, value]) => sum + weights[group as keyof typeof weights] * value, 0) / weightSum : null;
-      return { id: scenario.id, name: scenario.name ?? scenario.id, rsi: round(score, 3), completeness: round(weightSum, 2), normalizedIndicators: scores };
-    }).sort((a, b) => (b.rsi ?? -1) - (a.rsi ?? -1));
-    return jsonSuccess({
-      data: { method: "min-max normalization across submitted scenarios", weights, results, warning: "Exploratory comparison only. Inputs and weights need agronomic review and local validation; the score is not a crop recommendation." },
-      field, startedAt,
-      sources: [],
-    });
-  } catch (error) {
-    if (error instanceof ApiError) return jsonFailure(error);
-    return jsonFailure(new ApiError(400, "INVALID_SCENARIOS", error instanceof Error ? error.message : "Invalid scenario payload."));
-  }
 }

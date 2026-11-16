@@ -1,0 +1,70 @@
+{
+  "info": {
+    "name": "VoidHarvest - AquaCrop 20 años",
+    "description": "Prueba del flujo AquaCrop para VoidHarvest. GET /presets y GET /presets/{slug} son las llamadas de lectura que usa la app. POST /presets/{slug}/simulate es una acción administrativa: lee la definición desde Supabase, ejecuta 20 temporadas y actualiza el resultado guardado. No incluyas el ADMIN_TOKEN en el frontend ni compartas esta colección con el token rellenado.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://aquac-api.onrender.com", "type": "string" },
+    { "key": "adminToken", "value": "", "type": "secret" }
+  ],
+  "item": [
+    {
+      "name": "1 - Estado API",
+      "item": [
+        {
+          "name": "Health",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/health" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('API responde 200 y status ok', function () {", "  pm.response.to.have.status(200);", "  pm.expect(pm.response.json().status).to.eql('ok');", "});"] } }]
+        }
+      ]
+    },
+    {
+      "name": "2 - Lecturas de VoidHarvest (no recalculan)",
+      "description": "La app consulta estos endpoints para mostrar datos guardados. No requieren ADMIN_TOKEN.",
+      "item": [
+        {
+          "name": "Listar presets y promedios",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/presets" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "pm.test('Devuelve los tres presets calculados de 20 años', function () {", "  pm.response.to.have.status(200);", "  const bySlug = Object.fromEntries(body.presets.map((p) => [p.slug, p]));", "  ['maiz-monocultivo', 'aguacate-huerto', 'limon-huerto'].forEach((slug) => {", "    pm.expect(bySlug[slug], slug).to.exist;", "    pm.expect(bySlug[slug].computed, slug).to.eql(true);", "    pm.expect(bySlug[slug].years, slug).to.eql(20);", "  });", "});"] } }]
+        },
+        {
+          "name": "Detalle y 20 temporadas - Maíz",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/presets/maiz-monocultivo" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "pm.test('Devuelve resultado guardado en Supabase con 20 temporadas', function () {", "  pm.response.to.have.status(200);", "  pm.expect(body.source).to.eql('supabase');", "  pm.expect(body.result.seasons).to.have.lengthOf(20);", "});"] } }]
+        },
+        {
+          "name": "Detalle y 20 temporadas - Aguacate",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/presets/aguacate-huerto" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "pm.test('Devuelve resultado guardado en Supabase con 20 temporadas', function () {", "  pm.response.to.have.status(200);", "  pm.expect(body.source).to.eql('supabase');", "  pm.expect(body.result.seasons).to.have.lengthOf(20);", "});"] } }]
+        },
+        {
+          "name": "Detalle y 20 temporadas - Limón",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/presets/limon-huerto" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "pm.test('Devuelve resultado guardado en Supabase con 20 temporadas', function () {", "  pm.response.to.have.status(200);", "  pm.expect(body.source).to.eql('supabase');", "  pm.expect(body.result.seasons).to.have.lengthOf(20);", "});"] } }]
+        }
+      ]
+    },
+    {
+      "name": "3 - Recalcular desde Supabase (admin, manual)",
+      "description": "Estas llamadas vuelven a ejecutar AquaCrop. Configura adminToken como variable secreta usando ADMIN_TOKEN de Render. No las invoques al abrir la app ni compartas el token.",
+      "item": [
+        {
+          "name": "Simular preset - Maíz",
+          "request": { "method": "POST", "header": [{ "key": "X-Admin-Token", "value": "{{adminToken}}", "type": "text" }, { "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/presets/maiz-monocultivo/simulate", "description": "Sin body. Lee la receta de Supabase, simula 20 años y guarda el resultado actualizado." },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "pm.test('Leyó definición de Supabase, simuló 20 temporadas y guardó resultado', function () {", "  pm.response.to.have.status(200);", "  pm.expect(body.definition_source).to.eql('supabase');", "  pm.expect(body.stored_in_supabase).to.eql(true);", "  pm.expect(body.result.seasons).to.have.lengthOf(20);", "});"] } }]
+        },
+        {
+          "name": "Simular preset - Aguacate",
+          "request": { "method": "POST", "header": [{ "key": "X-Admin-Token", "value": "{{adminToken}}", "type": "text" }, { "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/presets/aguacate-huerto/simulate", "description": "Sin body. Lee la receta de Supabase, simula 20 años y guarda el resultado actualizado." },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "pm.test('Leyó definición de Supabase, simuló 20 temporadas y guardó resultado', function () {", "  pm.response.to.have.status(200);", "  pm.expect(body.definition_source).to.eql('supabase');", "  pm.expect(body.stored_in_supabase).to.eql(true);", "  pm.expect(body.result.seasons).to.have.lengthOf(20);", "});"] } }]
+        },
+        {
+          "name": "Simular preset - Limón",
+          "request": { "method": "POST", "header": [{ "key": "X-Admin-Token", "value": "{{adminToken}}", "type": "text" }, { "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/presets/limon-huerto/simulate", "description": "Sin body. Lee la receta de Supabase, simula 20 años y guarda el resultado actualizado." },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "pm.test('Leyó definición de Supabase, simuló 20 temporadas y guardó resultado', function () {", "  pm.response.to.have.status(200);", "  pm.expect(body.definition_source).to.eql('supabase');", "  pm.expect(body.stored_in_supabase).to.eql(true);", "  pm.expect(body.result.seasons).to.have.lengthOf(20);", "});"] } }]
+        }
+      ]
+    }
+  ]
+}
