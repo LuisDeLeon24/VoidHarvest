@@ -36,6 +36,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Datos
           </Link>
           <Link
+            href="/simulacion"
+            className="text-zinc-600 transition-colors hover:text-foreground dark:text-zinc-400"
+          >
+            Simulación
+          </Link>
+          <Link
             href="/informes"
             className="text-zinc-600 transition-colors hover:text-foreground dark:text-zinc-400"
           >
@@ -59,3 +65,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     </html>
   );
 }
+
+
+

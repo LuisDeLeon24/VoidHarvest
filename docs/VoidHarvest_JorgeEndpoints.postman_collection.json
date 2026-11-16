@@ -1,0 +1,245 @@
+{
+  "info": {
+    "_postman_id": "b81398a2-c5b5-4b55-85ab-812b4124c916",
+    "name": "VoidHarvest — Frontend e integraciones",
+    "description": "Requests de consulta para el frontend y algunas operaciones manuales de ingesta/admin. baseUrl por defecto es local. Los secretos quedan vacíos y deben configurarse solo en entornos privados del servidor. No ejecutar POST de sincronización o AquaCrop al cargar pantallas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "aquaBaseUrl", "value": "https://aquac-api.onrender.com", "type": "string" },
+    { "key": "lat", "value": "14.5861", "type": "string" },
+    { "key": "lon", "value": "-90.8031", "type": "string" },
+    { "key": "start", "value": "2025-01-01", "type": "string" },
+    { "key": "end", "value": "2025-12-31", "type": "string" },
+    { "key": "smapStart", "value": "2025-01-01", "type": "string" },
+    { "key": "smapEnd", "value": "2025-03-31", "type": "string" },
+    { "key": "sceneSearchStart", "value": "2025-01-01", "type": "string" },
+    { "key": "sceneSearchEnd", "value": "2025-03-31", "type": "string" },
+    { "key": "gldasStart", "value": "2025-01-01", "type": "string" },
+    { "key": "gldasEnd", "value": "2025-12-31", "type": "string" },
+    { "key": "gediStart", "value": "2019-04-17", "type": "string" },
+    { "key": "gediEnd", "value": "2020-04-16", "type": "string" },
+    { "key": "jobId", "value": "PEGA_AQUI_EL_JOB_ID_ERA5", "type": "string" },
+    { "key": "dataset", "value": "srtm", "type": "string" },
+    { "key": "granuleId", "value": "G2821071341-LPCLOUD", "type": "string" },
+    { "key": "filename", "value": "N14W091.SRTMGL1.hgt.zip", "type": "string" },
+    { "key": "wfsLayer", "value": "fisico_natural:agri_granos_basicos", "type": "string" },
+    { "key": "ckanResourceId", "value": "PEGA_RESOURCE_ID_CKAN", "type": "string" },
+    { "key": "hdxDatasetId", "value": "PEGA_DATASET_ID_HDX", "type": "string" },
+    { "key": "hdxResourceId", "value": "PEGA_RESOURCE_ID_HDX", "type": "string" },
+    { "key": "presetSlug", "value": "maiz-monocultivo", "type": "string" },
+    { "key": "adminToken", "value": "", "type": "secret" }
+  ],
+  "item": [
+    {
+      "name": "01 — Campo y fórmulas",
+      "item": [
+        {
+          "name": "Fórmulas 1–8 — Jocotenango 2025",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/api/formulas?lat={{lat}}&lon={{lon}}&start={{start}}&end={{end}}", "description": "Indicadores 1–8. Consulta NASA POWER, SoilGrids y MODIS; HLS es fallback si EARTHDATA_TOKEN está configurado. Ventana máxima 366 días. Fórmulas 9–10 no se exponen." }
+        },
+        {
+          "name": "Perfil agregado del campo",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/api/nasa/field-profile?lat={{lat}}&lon={{lon}}", "description": "Agrega clima, suelo, NDVI, terreno y disponibilidad CMR. Puede incluir capas nulas y errores parciales. SMAP/GLDAS/GEDI son disponibilidad, no extracción de valores." }
+        },
+        {
+          "name": "Índice descriptivo NASA",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/api/nasa", "description": "Índice de rutas NASA, productos, parámetros y punto demo; útil para explorar, no hace falta llamarlo al cargar la UI." }
+        }
+      ]
+    },
+    {
+      "name": "02 — NASA: clima, suelo, vegetación y terreno",
+      "item": [
+        {
+          "name": "NASA POWER — climatología",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/power?lat={{lat}}&lon={{lon}}&resolution=climatology", "description": "Climatología agroclimatológica mensual/anual y derivados ET0/aridez/estación." }
+        },
+        {
+          "name": "NASA POWER — mensual 2005–2025",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/power?lat={{lat}}&lon={{lon}}&resolution=monthly&start=2005&end=2025", "description": "Serie mensual histórica, tendencias y anomalía." }
+        },
+        {
+          "name": "NASA POWER — diario 2025",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/power?lat={{lat}}&lon={{lon}}&resolution=daily&start={{start}}&end={{end}}", "description": "Lluvia/temperaturas diarias y resumen. La ventana diaria admite máximo 5 años." }
+        },
+        {
+          "name": "SoilGrids — perfil de suelo",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/soil?lat={{lat}}&lon={{lon}}", "description": "Propiedades por profundidad 0–30 cm y derivados estimados. Se comprobó respuesta con valores para Jocotenango." }
+        },
+        {
+          "name": "MODIS/ORNL — NDVI 2025",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/ndvi?lat={{lat}}&lon={{lon}}&index=NDVI&product=MOD13Q1&start={{start}}&end={{end}}", "description": "NDVI 250 m cada 16 días. ORNL ha presentado 503/timeouts; esta ruta no usa fallback HLS." }
+        },
+        {
+          "name": "NASA HLS — NDVI con calidad",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/hls?lat={{lat}}&lon={{lon}}&start={{start}}&end={{end}}&limit=5", "description": "NDVI puntual HLS a 30 m; requiere EARTHDATA_TOKEN en el servidor; hasta 366 días." }
+        },
+        {
+          "name": "SRTM — elevación y pendiente",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/terrain?lat={{lat}}&lon={{lon}}", "description": "Valores numéricos para frontend; requiere EARTHDATA_TOKEN. No es lo mismo que descargar el ZIP original." }
+        },
+        {
+          "name": "NASA GIBS — PNG color verdadero",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "image/png" }], "url": "{{baseUrl}}/api/nasa/imagery?lat={{lat}}&lon={{lon}}&layer=trueColor&date=2025-01-01&sizeKm=20&width=512&height=512", "description": "Respuesta binaria image/png, no JSON ni valores de píxel. Para frontend úsalo como src de una imagen. En Postman revisar Preview/guardar respuesta." }
+        }
+      ]
+    },
+    {
+      "name": "03 — SMAP y NASA CMR: catálogo y activos",
+      "item": [
+        {
+          "name": "SMAP — serie AppEEARS Jocotenango Q1 2025",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/api/nasa/smap?lat={{lat}}&lon={{lon}}&start={{smapStart}}&end={{smapEnd}}", "description": "Devuelve 720 observaciones SMAP L4 cada 3 h para el único punto de muestra. Humedad volumétrica m³/m³; grilla 9 km; no live, sin QA en el CSV ni integrada en fórmulas. No usar coords/fechas fuera de la muestra." }
+        },
+        {
+          "name": "CMR — catálogo NASA general",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/catalog?lat={{lat}}&lon={{lon}}&start={{start}}&end={{end}}&datasets=smap_l3,imerg_daily,hls_sentinel,ecostress_lst&limit=5", "description": "Metadatos/disponibilidad, no valores decodificados." }
+        },
+        {
+          "name": "GLDAS — granulas mensuales 2025",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/catalog?lat={{lat}}&lon={{lon}}&start={{gldasStart}}&end={{gldasEnd}}&datasets=gldas_noah_monthly&limit=5", "description": "La consulta compartida encontró 12 granulas. El catálogo no lee el NetCDF." }
+        },
+        {
+          "name": "GEDI — candidatos L4A 2019–2020",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/catalog?lat={{lat}}&lon={{lon}}&start={{gediStart}}&end={{gediEnd}}&datasets=gedi_l4a&limit=5", "description": "La consulta compartida encontró una granula candidata. Aún no extrae shots/AGBD del HDF5." }
+        },
+        {
+          "name": "CMR — activos SMAP/HLS/SRTM 2025",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/assets?lat={{lat}}&lon={{lon}}&start={{start}}&end={{end}}&datasets=smap_l3,hls_sentinel,srtm&limit=3", "description": "Lista assets y downloadPath. Para el activo SRTM concreto de prueba se dejaron valores conocidos en variables dataset/granuleId/filename. SMAP puede exceder 100 MB." }
+        },
+        {
+          "name": "GLDAS — listar assets NetCDF",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/nasa/assets?lat={{lat}}&lon={{lon}}&start={{gldasStart}}&end={{gldasEnd}}&datasets=gldas_noah_monthly&limit=3", "description": "Devuelve metadatos de archivos .nc4 descargables; no extrae variables." }
+        },
+        {
+          "name": "Earthdata — descarga SRTM de prueba",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/octet-stream" }], "url": "{{baseUrl}}/api/nasa/assets/download?dataset={{dataset}}&granuleId={{granuleId}}&filename={{filename}}", "description": "Se comprobó HTTP 200 y descarga de 14.3 MB con esos valores. Respuesta binaria .hgt.zip; requiere EARTHDATA_TOKEN en servidor. Guardar como archivo, no verlo como JSON." }
+        }
+      ]
+    },
+    {
+      "name": "04 — Copernicus: Sentinel-2 y ERA5",
+      "item": [
+        {
+          "name": "Sentinel-2 — buscar escenas L2A",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/copernicus/sentinel-2?lat={{lat}}&lon={{lon}}&start={{sceneSearchStart}}&end={{sceneSearchEnd}}&limit=5&maxCloud=30", "description": "STAC público. Búsqueda metadata máximo 90 días; items puede ser vacío según cobertura." }
+        },
+        {
+          "name": "Sentinel-2 — NDVI por punto",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/copernicus/sentinel-2?lat={{lat}}&lon={{lon}}&index=NDVI&start={{start}}&end={{end}}&maxCloud=30", "description": "NDVI Sentinel Hub en intervalos de 10 días; requiere SENTINELHUB_CLIENT_ID/SECRET del servidor. Rango máx. 366 días." }
+        },
+        {
+          "name": "ERA5 — revisar configuración/proceso",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/copernicus/era5?lat={{lat}}&lon={{lon}}", "description": "Devuelve metadata del proceso y retrievalConfigured; con jobId permite revisar resultados." }
+        },
+        {
+          "name": "ERA5 — solicitar job 2025",
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/api/copernicus/era5?lat={{lat}}&lon={{lon}}&start={{start}}&end={{end}}", "description": "Sin body. Responde job asíncrono accepted; requiere CDS_API_KEY y términos aceptados. Copia data.job.jobID a la variable jobId." }
+        },
+        {
+          "name": "ERA5 — consultar job/resultados",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/copernicus/era5?lat={{lat}}&lon={{lon}}&jobId={{jobId}}", "description": "Consulta estado. Al completarse devuelve series hourly y daily normalizadas." }
+        }
+      ]
+    },
+    {
+      "name": "05 — AquaCrop: lecturas para frontend",
+      "description": "Usa el proxy de VoidHarvest; GET consulta resultados guardados y no ejecuta la simulación.",
+      "item": [
+        {
+          "name": "Listar presets y promedios",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/api/aquacrop/presets", "description": "Lee catálogo de presets precalculados." }
+        },
+        {
+          "name": "Detalle — maíz monocultivo",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/aquacrop/presets/maiz-monocultivo", "description": "Detalle, definición, promedios y result.seasons del preset guardado." }
+        },
+        {
+          "name": "Detalle — aguacate huerto",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/aquacrop/presets/aguacate-huerto", "description": "Resultado proxy aproximado basado en la respuesta de maíz; no presentarlo como cultivo arbóreo validado." }
+        },
+        {
+          "name": "Detalle — limón huerto",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/aquacrop/presets/limon-huerto", "description": "Resultado proxy aproximado basado en la respuesta de maíz; no presentarlo como cultivo arbóreo validado." }
+        }
+      ]
+    },
+    {
+      "name": "06 — Datos de Guatemala, Supabase y reportes",
+      "item": [
+        {
+          "name": "HDX — datasets agrícolas filtrados",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/data/hdx?rows=5", "description": "Busca datasets HDX filtrados por agronomía en Guatemala." }
+        },
+        {
+          "name": "HDX — búsqueda Guatemala completa",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/data/hdx?rows=5&all=1", "description": "Lista datasets Guatemala sin filtro agronómico." }
+        },
+        {
+          "name": "HDX — vista previa de recurso CSV",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/data/hdx?datasetId={{hdxDatasetId}}&resourceId={{hdxResourceId}}&limit=5", "description": "Primero obtén datasetId/resourceId reales de la respuesta HDX. Solo preview CSV y máximo 512 KB." }
+        },
+        {
+          "name": "CKAN SENACYT — búsqueda agricultura",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/data/ckan?portal=senacyt&q=agricultura&rows=5", "description": "Busca paquetes en el CKAN de SENACYT." }
+        },
+        {
+          "name": "CKAN INE — búsqueda agricultura",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/data/ckan?portal=ine&q=agricultura&rows=5", "description": "Busca paquetes del INE." }
+        },
+        {
+          "name": "CKAN — preview de datastore resource",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/data/ckan?portal=senacyt&resource={{ckanResourceId}}&limit=5", "description": "Usa un resource ID presente en un recurso con datastore activo." }
+        },
+        {
+          "name": "IDEG WFS — listar capas agronómicas",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/data/wfs?list=1", "description": "Enumera capas pertinentes; filtra por agronomía." }
+        },
+        {
+          "name": "IDEG WFS — features de granos básicos",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/data/wfs?layer={{wfsLayer}}&maxFeatures=5", "description": "Ejemplo fijo `fisico_natural:agri_granos_basicos`; devuelve features GeoJSON." }
+        },
+        {
+          "name": "Supabase — resumen de datos almacenados",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/data/stored", "description": "Metadata HDX/CKAN, capas espaciales, ejecuciones de ingesta y conteos. Requiere Supabase/DB configurada." }
+        },
+        {
+          "name": "Reporte regional — agronomía, riesgos y precios",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/reports/regions", "description": "Reporte agregado de Supabase/PostGIS. La lista risk puede estar vacía si el cálculo espacial falla." }
+        }
+      ]
+    },
+    {
+      "name": "07 — Operaciones manuales (escriben datos / administración)",
+      "description": "No llamar desde el render del frontend ni usar Runner en bloque sin revisar el efecto. Estos POST pueden modificar Supabase.",
+      "item": [
+        {
+          "name": "Sync HDX",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"hdxRows\": 5,\n  \"all\": false\n}" }, "url": "{{baseUrl}}/api/sync/hdx", "description": "Ingiere/actualiza metadata HDX en DB." }
+        },
+        {
+          "name": "Sync CKAN SENACYT e INE",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"ckanRows\": 5,\n  \"ckanQuery\": \"agricultura\",\n  \"all\": false\n}" }, "url": "{{baseUrl}}/api/sync/ckan", "description": "Actualiza paquetes/recursos de ambos portales CKAN." }
+        },
+        {
+          "name": "Sync WFS — capa de granos básicos",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"wfsLayer\": \"fisico_natural:agri_granos_basicos\",\n  \"wfsMaxFeatures\": 5,\n  \"all\": false\n}" }, "url": "{{baseUrl}}/api/sync/wfs", "description": "Persiste features espaciales en PostGIS." }
+        },
+        {
+          "name": "Sync precios SENACYT",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/sync/prices", "description": "Carga precios usando recursos previamente identificados/sincronizados." }
+        },
+        {
+          "name": "AquaCrop — recalcular preset (admin, directo)",
+          "request": { "method": "POST", "header": [{ "key": "X-Admin-Token", "value": "{{adminToken}}", "type": "text" }, { "key": "Accept", "value": "application/json" }], "url": "{{aquaBaseUrl}}/presets/{{presetSlug}}/simulate", "description": "Manual. Lee preset de Supabase, ejecuta AquaCrop y actualiza rotation_results. Requiere adminToken secreto. No llamar desde navegador. Confirmar ruta en OpenAPI vigente antes de correr." }
+        },
+        {
+          "name": "AquaCrop — recompute preset (admin, directo)",
+          "request": { "method": "POST", "header": [{ "key": "X-Admin-Token", "value": "{{adminToken}}", "type": "text" }, { "key": "Accept", "value": "application/json" }], "url": "{{aquaBaseUrl}}/presets/{{presetSlug}}/recompute", "description": "Manual y mutante. Requiere adminToken. La ruta se incluyó según la especificación entregada; verificarla en el OpenAPI vigente antes de usar." }
+        }
+      ]
+    }
+  ]
+}
