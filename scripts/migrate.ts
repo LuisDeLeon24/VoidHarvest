@@ -36,10 +36,10 @@ async function main(): Promise<void> {
        where table_schema = 'public'
          and table_name = any($1::text[])
        order by table_name`,
-      [["hdx_datasets", "ckan_packages", "ckan_resources", "spatial_features", "ingest_runs", "agri_prices"]],
+      [["hdx_datasets", "ckan_packages", "ckan_resources", "spatial_features", "ingest_runs", "agri_prices", "field_campaigns", "field_quadrant_measurements"]],
     );
     const found = new Set(result.rows.map((row) => row.table_name));
-    const expected = ["hdx_datasets", "ckan_packages", "ckan_resources", "spatial_features", "ingest_runs", "agri_prices"];
+    const expected = ["hdx_datasets", "ckan_packages", "ckan_resources", "spatial_features", "ingest_runs", "agri_prices", "field_campaigns", "field_quadrant_measurements"];
     const missing = expected.filter((table) => !found.has(table));
     if (missing.length) throw new Error(`Schema applied but required tables are missing: ${missing.join(", ")}`);
 

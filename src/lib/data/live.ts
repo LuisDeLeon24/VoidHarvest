@@ -4,6 +4,8 @@
  * Server-only: these helpers call NASA, GAEZ and AquaCrop directly.
  */
 
+import { connection } from "next/server";
+
 import { GET as getSmap } from "@/app/api/nasa/smap/route";
 import { getGaezPoint } from "@/lib/agronomy/gaez";
 import { listAquacropPresets } from "@/lib/aquacrop/client";
@@ -139,6 +141,7 @@ async function readSmap(): Promise<SmapReading | null> {
 }
 
 async function fetchLive(): Promise<LiveBundle> {
+  await connection();
   const end = new Date();
   end.setUTCDate(end.getUTCDate() - 10);
   const start = new Date(end);
