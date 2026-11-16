@@ -47,6 +47,12 @@ function parseObservations(csv: string): SmapObservation[] {
   });
 }
 
+/** Bundled Jocotenango SMAP sample. No request time, so pages can cache it. */
+export async function loadSmapObservations(): Promise<SmapObservation[]> {
+  const csv = await readFile(CSV_PATH, "utf8");
+  return parseObservations(csv);
+}
+
 /** GET /api/nasa/smap?lat&lon&start&end — AppEEARS point sample, Jocotenango Q1 2025. */
 export async function GET(request: Request) {
   await connection();
@@ -78,8 +84,7 @@ export async function GET(request: Request) {
       throw new ApiError(400, "DATE_OUTSIDE_SAMPLE", `This static sample only covers ${SAMPLE_START} through ${SAMPLE_END}.`);
     }
 
-    const csv = await readFile(CSV_PATH, "utf8");
-    const observations = parseObservations(csv).filter((item) => {
+    const observations = (await loadSmapObservations()).filter((item) => {
       const date = item.time.slice(0, 10);
       return date >= start && date <= end;
     });

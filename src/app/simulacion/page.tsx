@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { listAquacropPresets } from "@/lib/aquacrop/client";
 import type { AquacropPresetSummary } from "@/types/aquacrop";
@@ -10,12 +11,7 @@ const notes: Record<string, string> = {
 };
 const tonnes = (value: number | null) => value == null ? "—" : `${value.toFixed(2)} t/ha`;
 
-export default async function SimulationPage() {
-  await connection();
-  let presets: AquacropPresetSummary[] = [];
-  let unavailable = false;
-  try { presets = (await listAquacropPresets()).presets; } catch { unavailable = true; }
-
+export default function SimulationPage() {
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-6 py-12">
       <header className="flex flex-col gap-3">
@@ -23,6 +19,22 @@ export default async function SimulationPage() {
         <h1 className="text-3xl font-semibold tracking-tight">Estimaciones de cultivos</h1>
         <p className="max-w-3xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">Resultados de 20 temporadas anuales (2004–2023), calculados con clima histórico y el perfil de suelo configurado para Jocotenango. El rendimiento fresco sirve para comparar fruta; el seco corresponde a la salida estándar de AquaCrop.</p>
       </header>
+      <Suspense fallback={<p className="text-sm text-zinc-600 dark:text-zinc-400">Cargando estimaciones…</p>}>
+        <SimulationResults />
+      </Suspense>
+      <aside className="rounded-xl border border-black/10 p-5 text-sm leading-6 text-zinc-600 dark:border-white/10 dark:text-zinc-400"><h2 className="font-semibold text-zinc-900 dark:text-zinc-100">Cómo interpretar estos valores</h2><p className="mt-2">Son estimaciones para probar el flujo de la API y comparar escenarios, no mediciones ni pronósticos validados de una parcela. AquaCrop modela cultivos herbáceos; aguacate y limón son aproximaciones anuales basadas en la respuesta del maíz y ajustadas a promedios nacionales, no una simulación perenne validada. Los resultados cambian por clima, suelo, manejo y calibración local.</p></aside>
+    </main>
+  );
+}
+
+async function SimulationResults() {
+  await connection();
+  let presets: AquacropPresetSummary[] = [];
+  let unavailable = false;
+  try { presets = (await listAquacropPresets()).presets; } catch { unavailable = true; }
+
+  return (
+    <>
       {unavailable ? (
         <section className="rounded-xl border border-amber-500/40 bg-amber-50 p-5 text-sm text-amber-950 dark:bg-amber-950/20 dark:text-amber-100">No pude consultar AquaCrop. Revisa que <code>AQUACROP_API_URL</code> apunte al servicio publicado y vuelve a cargar esta página.</section>
       ) : (
@@ -37,7 +49,6 @@ export default async function SimulationPage() {
           {presets.length === 0 && <p className="text-sm text-zinc-600 dark:text-zinc-400">La API no devolvió presets.</p>}
         </section>
       )}
-      <aside className="rounded-xl border border-black/10 p-5 text-sm leading-6 text-zinc-600 dark:border-white/10 dark:text-zinc-400"><h2 className="font-semibold text-zinc-900 dark:text-zinc-100">Cómo interpretar estos valores</h2><p className="mt-2">Son estimaciones para probar el flujo de la API y comparar escenarios, no mediciones ni pronósticos validados de una parcela. AquaCrop modela cultivos herbáceos; aguacate y limón son aproximaciones anuales basadas en la respuesta del maíz y ajustadas a promedios nacionales, no una simulación perenne validada. Los resultados cambian por clima, suelo, manejo y calibración local.</p></aside>
-    </main>
+    </>
   );
 }
