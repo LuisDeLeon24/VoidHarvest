@@ -5,8 +5,6 @@ import { connection } from "next/server";
 import { ApiError } from "@/lib/nasa/http";
 import { jsonFailure, jsonSuccess, parseDate, readField } from "@/lib/nasa/query";
 
-export const runtime = "nodejs";
-
 const CSV_PATH = join(process.cwd(), "data", "smap", "jocotenango-spl4smgp-008-2025-q1.csv");
 const SAMPLE_START = "2025-01-01";
 const SAMPLE_END = "2025-03-31";
