@@ -111,6 +111,15 @@
         "url": "{{baseUrl}}/api/sync/hdx",
         "description": "Sincronización HTTPS protegida. Configura syncApiToken igual a SYNC_API_TOKEN del servidor; el token service role no se agrega a Postman. Reemplaza hdx por ckan, wfs o prices para elegir otra fuente."
       }
+    },
+    {
+      "name": "Field measurements - Jocotenango soil baseline",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/field-measurements?campaignId=nasa-space-apps-jocotenango-2026-11-14",
+        "description": "Reads the first-party campaign, normalized C1-C3 measurements, report findings, limitations, proposed rotations, qualitative pH notes, and NASA POWER context from Supabase. Read only. Sensor moisture values are relative to the project's calibration, not physical soil water content."
+      }
     }
   ]
 }

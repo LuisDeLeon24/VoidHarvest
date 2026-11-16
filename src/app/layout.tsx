@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="es"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
@@ -40,6 +40,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             className="text-zinc-600 transition-colors hover:text-foreground dark:text-zinc-400"
           >
             Informe
+          </Link>
+          <Link
+            href="/campo"
+            className="text-zinc-600 transition-colors hover:text-foreground dark:text-zinc-400"
+          >
+            Mediciones de campo
           </Link>
           <Link
             href="/validacion-global"

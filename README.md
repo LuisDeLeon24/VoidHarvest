@@ -71,6 +71,20 @@ imagery/NetCDF products are not yet processed by the formula endpoint. See the
 [data source register](docs/Data%20sources.md), and
 [endpoint reference](docs/Endpoints.md).
 
+### First-party field measurements
+
+The project's soil baseline is stored as first-party records in Supabase:
+campaign metadata and structured findings in `field_campaigns`, with one
+normalized measurement row per quadrant in `field_quadrant_measurements`.
+The `/campo` view fetches the typed `GET /api/field-measurements` endpoint;
+the campaign preserves the supplied methods, comparisons, caveats, proposed
+rotations, pH field reactions, and NASA POWER context. The sensor percentages
+remain labeled as relative calibration values, not physical soil moisture.
+
+To reapply the idempotent local seed with `DATABASE_URL` from `.env.local`, run
+`npm run seed:field-baseline`. See [field measurement documentation](docs/Field%20measurements.md)
+and [endpoint details](docs/Endpoints.md#field-measurements).
+
 ## Working together
 
 - Keep `main` runnable. One branch per task (`feat/mapa`) and a short pull request.
