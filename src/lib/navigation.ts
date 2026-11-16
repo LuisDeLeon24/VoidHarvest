@@ -61,4 +61,5 @@ export const publicNav: Array<{ label: string; href: string }> = [
   { label: "Home", href: "/" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Case Study", href: "/case-study" },
+  { label: "Technical Background", href: "/technical-background" },
 ];

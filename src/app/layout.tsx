@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
-import Link from "next/link";
 import "./globals.css";
 
 const plexSans = IBM_Plex_Sans({
@@ -46,38 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${plexSans.variable} ${plexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <nav className="flex items-center gap-6 border-b border-black/10 px-6 py-3 text-sm dark:border-white/10">
-          <Link href="/" className="font-semibold">
-            VoidHarvest
-          </Link>
-          <Link
-            href="/datos"
-            className="text-zinc-600 transition-colors hover:text-foreground dark:text-zinc-400"
-          >
-            Datos
-          </Link>
-          <Link
-            href="/simulacion"
-            className="text-zinc-600 transition-colors hover:text-foreground dark:text-zinc-400"
-          >
-            Simulación
-          </Link>
-          <Link
-            href="/informes"
-            className="text-zinc-600 transition-colors hover:text-foreground dark:text-zinc-400"
-          >
-            Informe
-          </Link>
-          <Link
-            href="/validacion-global"
-            className="text-zinc-600 transition-colors hover:text-foreground dark:text-zinc-400"
-          >
-            Validación global
-          </Link>
-        </nav>
-        {children}
-      </body>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }

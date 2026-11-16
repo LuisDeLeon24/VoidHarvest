@@ -43,7 +43,7 @@ export function MeasurementsTable({
               <Tr key={m.id}>
                 <Td>{m.zoneId}</Td>
                 <Td>{m.pointId}</Td>
-                <Td>{m.depth === "30cm" ? "30 cm" : "Surface"}</Td>
+                <Td>{m.depthLabel ?? (m.depth === "30cm" ? "30 cm" : "Surface")}</Td>
                 <Td>{m.variable}</Td>
                 <Td numeric>{m.value === null ? "—" : `${m.value} ${m.unit}`}</Td>
                 <Td>{m.recordedAt ?? "—"}</Td>

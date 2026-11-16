@@ -114,6 +114,23 @@ archivos públicos de los mapsets RES05 y RES02 en el bucket oficial FAO:
 La fuente de archivos es `https://storage.googleapis.com/fao-gismgr-gaez-v5-data/`;
 el portal y la documentación de metadatos están en `https://data.apps.fao.org/gaez/`.
 
+### 3.2 Modelo propio de humedad del suelo
+
+Servicio aparte del adaptador NASA y de AquaCrop. La página de simulación
+(`/simulacion`) arma las entradas con NASA POWER diario y llama `POST /predict`.
+
+| Pieza | Detalle |
+|---|---|
+| **Servicio** | `https://voidharvest-model.onrender.com` (`MOISTURE_MODEL_URL` lo sustituye). Código en `src/lib/model/moisture.ts`. |
+| **Salida** | Humedad volumétrica en m³/m³, la misma unidad que SMAP, más un estrés hídrico `bajo` / `medio` / `alto`. |
+| **Entrenamiento** | Un píxel de ~9 km centrado en Jocotenango (14.58, −90.74). Días de 2023 a noviembre de 2026. La etiqueta es la humedad SMAP. |
+| **Entradas que aprende** | Lluvia acumulada de 7 días, lluvia de 30 días, temperatura, ET0 (Hargreaves–Samani) y día del año. Salen del clima diario POWER. |
+| **Contrato extra** | `POST /predict` también exige `ndvi` y `slope`. El modelo entrenado no los usa; el cliente envía `0`. |
+| **Evaluación** | Últimos 102 días, fuera del entrenamiento: error medio 0.070 m³/m³, R² 0.29. Primera versión, no precisa. |
+| **Punto consultado** | `DEMO_FIELD` 14.5861, −90.8031, la misma celda POWER que el píxel de entrenamiento. |
+
+No proyecta rendimiento ni sustituye la muestra SMAP de Q1 2025 ni la lectura del pozo.
+
 
 ## 4. Pendientes / no implementados
 

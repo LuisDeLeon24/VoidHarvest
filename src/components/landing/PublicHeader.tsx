@@ -8,8 +8,13 @@ import { Icon } from "@/components/ui/Icon";
 import { publicNav } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
+function linkIsCurrent(href: string, pathname: string) {
+  if (href === "/" || href.startsWith("/#")) return href === "/" && pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 /**
- * Quiet, translucent bar: wordmark, three text links, one action. No raised chrome,
+ * Quiet, translucent bar: wordmark, text links, one action. No raised chrome,
  * so the page and the 3D scene below carry the visual weight.
  */
 export function PublicHeader() {
@@ -23,9 +28,9 @@ export function PublicHeader() {
           <span className="block text-[17px] font-light leading-none tracking-[0.18em] text-ink">VOIDHARVEST</span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 md:flex">
           {publicNav.map((item) => {
-            const active = item.href === "/case-study" ? pathname.startsWith("/case-study") : item.href === "/" && pathname === "/";
+            const active = linkIsCurrent(item.href, pathname);
             return (
               <Link
                 key={item.href}

@@ -1,10 +1,8 @@
-import { Badge } from "@/components/ui/Badge";
 import type { CaseStudyLocation } from "@/types/case-study";
 
 /**
- * Municipality-level OpenStreetMap embed. It frames the Jocotenango area only:
- * there is deliberately NO marker and NO parcel geometry, because the plot
- * location has not been recorded.
+ * Municipality-level OpenStreetMap embed. It frames the Jocotenango area only.
+ * The holes were not surveyed, so the map has no marker and no parcel outline.
  */
 export function LocationMap({ location }: { location: CaseStudyLocation }) {
   const [w, s, e, n] = location.mapBbox;
@@ -57,21 +55,7 @@ export function LocationMap({ location }: { location: CaseStudyLocation }) {
           </div>
         </dl>
 
-        <div className="rounded-xl border border-dashed border-sand-400 bg-surface-inset/50 p-4">
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-[14px] font-medium text-ink">Parcel boundary</p>
-            <Badge tone="muted" className="border-dashed">
-              Pending
-            </Badge>
-          </div>
-          <p className="mt-1.5 text-[13px] leading-relaxed text-ink-soft">{location.note}</p>
-          <svg viewBox="0 0 200 90" className="mt-3 h-20 w-full" role="img" aria-label="Placeholder for the parcel boundary">
-            <rect x="8" y="8" width="184" height="74" rx="8" fill="none" stroke="#a89c76" strokeWidth="2" strokeDasharray="6 5" />
-            <text x="100" y="50" textAnchor="middle" fontSize="12" fill="#6b6653">
-              Boundary to be recorded
-            </text>
-          </svg>
-        </div>
+        <p className="text-[13.5px] leading-relaxed text-ink-soft">{location.note}</p>
       </div>
     </div>
   );

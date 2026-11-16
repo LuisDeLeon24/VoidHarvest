@@ -85,3 +85,4 @@ export async function rankWithPriorities(priorities: FarmerPriorities): Promise<
 export async function getCaseStudy(): Promise<CaseStudy> {
   return caseStudy;
 }
+

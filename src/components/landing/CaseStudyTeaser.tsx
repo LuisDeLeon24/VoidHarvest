@@ -14,18 +14,11 @@ export function CaseStudyTeaser({ study }: { study: CaseStudy }) {
           <h2 id="case-title" className="mt-3 text-[32px] font-light leading-[1.1] text-ink md:text-[46px]">
             Testing the idea on real ground
           </h2>
-          <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink-soft">
-            The first test is planned for Bad Voids in Jocotenango, Sacatepéquez. We will share what we measure,
-            including anything that disagrees with the satellites.
-          </p>
+          <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink-soft">{study.overview}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <CaseStatusBadge status={study.status} />
-            <span className="text-[13px] text-ink-soft">Visit planned {formatDate(study.visit.plannedDate)}</span>
+            <span className="text-[13px] text-ink-soft">Field day {formatDate(study.visit.plannedDate)}</span>
           </div>
-          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink-soft">
-            Five zones, five points per zone, soil moisture at the surface and at 30 cm. Ground readings will be
-            compared with satellite context for the same dates.
-          </p>
           <div className="mt-8">
             <ButtonLink href="/case-study" className="px-6 py-2.5 text-[14.5px]">
               Read the case study

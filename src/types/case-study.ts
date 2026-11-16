@@ -14,6 +14,8 @@ export interface CaseStudySectionStatus {
   measurements: CaseStudyStatus;
   satelliteVsGround: CaseStudyStatus;
   gallery: CaseStudyStatus;
+  research: CaseStudyStatus;
+  interview: CaseStudyStatus;
   findings: CaseStudyStatus;
 }
 
@@ -37,6 +39,8 @@ export interface SamplingDesign {
   pointsPerZone: number;
   totalPoints: number;
   depths: SoilDepth[];
+  /** Plain description when the visit did not use the two planned depths. */
+  depthNote?: string;
   plannedReadings: number;
   status: CaseStudyStatus;
   steps: string[];
@@ -47,6 +51,8 @@ export interface CaseMeasurement {
   zoneId: string;
   pointId: string;
   depth: SoilDepth;
+  /** Shown instead of the surface / 30 cm label when the hole was different. */
+  depthLabel?: string;
   variable: string;
   value: number | null;
   unit: string;
@@ -69,6 +75,21 @@ export interface GalleryItem {
   alt: string;
   caption: string;
   takenAt: string;
+}
+
+/** A note from building and applying the project. Not a hole reading. */
+export interface ResearchNote {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  takenAt: string;
+}
+
+export interface CaseInterview {
+  youtubeId: string;
+  title: string;
+  url: string;
 }
 
 export interface Finding {
@@ -97,6 +118,8 @@ export interface CaseStudy {
   measurements: CaseMeasurement[];
   satelliteVsGround: SatelliteGroundRow[];
   gallery: GalleryItem[];
+  research: ResearchNote[];
+  interview: CaseInterview;
   /** Empty until analysis exists. */
   findings: Finding[];
   provenance: Provenance;

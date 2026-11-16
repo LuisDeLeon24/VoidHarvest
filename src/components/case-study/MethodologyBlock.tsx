@@ -6,7 +6,7 @@ export function MethodologyBlock({ design }: { design: SamplingDesign }) {
     { label: "Zones", value: design.zones },
     { label: "Points per zone", value: design.pointsPerZone },
     { label: "Sampling points", value: design.totalPoints },
-    { label: "Depths", value: "Surface + 30 cm" },
+    { label: "Depths", value: design.depthNote ?? "Surface + 30 cm" },
     { label: "Planned readings", value: design.plannedReadings },
   ];
 
@@ -22,8 +22,9 @@ export function MethodologyBlock({ design }: { design: SamplingDesign }) {
           ))}
         </dl>
         <p className="mt-3 text-[13px] text-ink-soft">
-          Design: {design.zones} zones × {design.pointsPerZone} points = {design.totalPoints} points, each read at two
-          depths. This is the plan, not a result.
+          {design.zones} quadrants × {design.pointsPerZone} point
+          {design.pointsPerZone === 1 ? "" : "s"} = {design.totalPoints} points.
+          {design.status === "planned" ? " This is the plan, not a result." : " This is what the visit did."}
         </p>
         <ol className="mt-5 space-y-3">
           {design.steps.map((step, i) => (
@@ -40,7 +41,11 @@ export function MethodologyBlock({ design }: { design: SamplingDesign }) {
         variant="soil"
         className="h-[340px]"
         label="3D schematic of soil with a surface probe and a 30 centimetre probe. Drag to rotate."
-        caption="Conceptual schematic of the two sampling depths. Not a real soil profile."
+        caption={
+          design.status === "planned"
+            ? "Conceptual schematic of the two sampling depths. Not a real soil profile."
+            : "Schematic only. The visit placed probes between 20 and 50 cm, not this two-depth drawing."
+        }
       />
     </div>
   );

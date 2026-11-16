@@ -1,0 +1,57 @@
+# VoidHarvest
+
+> NASA Space Apps project for farm decisions. Validated on a real farm in Jocotenango, Sacatepéquez, Guatemala: a field visit, soil measurements, experiments, and a farmer interview. Not a mock landing.
+
+VoidHarvest turns NASA Earth observations into field decisions and checks them against measurements taken on the ground. The case study, the soil-moisture model and the crop projections are built on that visit.
+
+## Field validation
+
+- On the morning of 15 November 2026, Pablo Polanco (Kiwi), Benjamín Cardona and Luis De León measured three crop quadrants on a farm in Jocotenango: milpa, avocado and lemon. One hole per crop, opened next to the roots.
+- Experiments that day: an ESP32 logged two resistive moisture sensors and a DS18B20 temperature probe; a 4.9 cm PVC tube timed infiltration from the moment the water was poured; pH was screened with vinegar and sodium bicarbonate.
+- Relative moisture, air at 0% and water at 100%: milpa 48.5%, avocado 36%, lemon 30%. Soil temperature: 20, 20 and 20.25 °C. Infiltration: 16, 19 and 18 seconds. Soil depth: 20, 40 and 18 cm.
+- Photographs were taken on the visit, 15 November 2026.
+- Farmer interview, on video: https://youtu.be/iGRDlPREOek
+- The farm name and the owner are not published.
+
+## The project
+
+- A custom model predicts soil moisture in the same units as SMAP, from five NASA POWER inputs: 7-day rain, 30-day rain, temperature, reference ET0 and day of year. It was trained on daily data for the Jocotenango pixel from 2023 through November 2026. On the last 102 days, held out of training, the mean error was 0.070 and R² was 0.29.
+- AquaCrop projects crop seasons for the same place.
+- NASA POWER for 1–12 November 2026 sits beside the field readings: mean air temperature 20.6 °C and 36.1 mm of rain.
+
+## Pages
+
+- [Home](https://voidharvest.ldeleon.com/): the public landing.
+  - Hero: “Know your soil. Choose your next crop with confidence.” Buttons open the demo and the case study.
+  - The challenge: farmers decide on rain, soil and prices with too little information.
+  - The solution: NASA context plus field checks, turned into a rotation decision. A ranked list of demonstration strategies sits beside the text.
+  - How it works (`/#how-it-works`): five steps, from describing the farm to choosing a rotation, beside a 3D farm that changes as the page scrolls.
+  - NASA layers (`/#nasa-layers`): six Earth-observation datasets and the farmer question each one answers.
+  - Under the surface: a 3D soil view of the reading satellites cannot take.
+  - Case-study teaser: the 15 November 2026 visit in Jocotenango, with the team, the three quadrants and the instruments.
+  - Closing call to open the demo. Footer link to this file.
+- [Case study](https://voidharvest.ldeleon.com/case-study): the Jocotenango field day, section by section.
+  - Overview of the morning of 15 November 2026: Pablo Polanco (Kiwi), Benjamín Cardona and Luis De León; milpa, avocado and lemon; one hole next to the roots of each crop.
+  - Location: an OpenStreetMap frame of the municipality. Hole coordinates were not recorded.
+  - Methodology: ESP32, two resistive moisture sensors, DS18B20, 4.9 cm PVC infiltration timed from the pour, and the vinegar and bicarbonate pH screen.
+  - Measurements table: relative moisture, soil temperature, infiltration time and soil depth for each quadrant.
+  - Satellite vs ground: NASA POWER for 1–12 November 2026 set next to the field readings.
+  - Gallery: photographs from the visit.
+  - Research in Jocotenango: the system sketch and a NASA GIBS NDVI view from building and applying the project.
+  - Interview: the farmer video, https://youtu.be/iGRDlPREOek
+  - Findings from that single field day.
+- [Technical background](https://voidharvest.ldeleon.com/technical-background): how the visit, the model and the data feeds fit together. A sticky photo story walks the point in Jocotenango, the pit, the team, the station, the log, the pH screen, the system sketch and a satellite picture. Below that:
+  - pH results for the milpa, avocado and lemon cups.
+  - The request path: one client, then a fallback when a source fails.
+  - Eight recomputable indicators at `GET /api/formulas`, including Hargreaves–Samani reference ET0.
+  - The custom soil-moisture model: SMAP units, the five NASA POWER inputs, the Jocotenango training pixel, and the hold-out mean error of 0.070 with R² 0.29.
+  - What each satellite and model service returns.
+  - Guatemala open records (HDX, SENACYT, INE, IDEG) and the money math in 2024 quetzales.
+- [Platform](https://voidharvest.ldeleon.com/app): the decision demo for one farm.
+  - Overview: farm summary and the top rotation suggestion.
+  - Rotations (`/app/rotations`) and Compare (`/app/rotations/compare`): strategies side by side after the farmer sets priorities.
+  - Environment (`/app/environment`): rain, soil moisture, heat, greenness, stress and slope.
+  - Field zones (`/app/zones`): parcels in 3D and 2D.
+  - Planting calendar (`/app/calendar`): windows by crop and month.
+  - Farm settings (`/app/farm`) and the crop catalog (`/app/plants`).
+  - Further screens: profitability, irrigation, erosion, traceability, quality, metrics and compliance.
