@@ -1,5 +1,9 @@
 -- VoidHarvest ingestion schema (Supabase Postgres + PostGIS).
--- Run with: npm run migrate
+-- Apply through the Supabase SQL Editor. Table DDL is not exposed through PostgREST.
+
+create schema if not exists public;
+grant usage, create on schema public to postgres, service_role;
+grant usage on schema public to anon, authenticated;
 
 create extension if not exists postgis;
 
@@ -51,6 +55,53 @@ create table if not exists spatial_features (
 create index if not exists spatial_features_geom_idx
   on spatial_features using gist (geom);
 
+-- Called over Supabase PostgREST RPC so application code needs no TCP driver.
+create or replace function compute_risk_exposure(
+  p_hazard_layers text[],
+  p_crop_layer text
+)
+returns table (
+  codigo_mun text,
+  municipio text,
+  hazard text,
+  exposure float8
+)
+language sql
+stable
+set search_path = public
+as $$
+  with crop as (
+    select properties->>'codigo_mun' as codigo_mun,
+           properties->>'municipio' as municipio,
+           geom
+    from public.spatial_features
+    where layer = p_crop_layer
+  ),
+  base as (
+    select codigo_mun,
+           max(municipio) as municipio,
+           sum(ST_Area(geom::geography)) as total_m2
+    from crop
+    group by codigo_mun
+  )
+  select b.codigo_mun,
+         b.municipio,
+         h.layer as hazard,
+         coalesce(
+           least(
+             1.0,
+             coalesce(sum(ST_Area(ST_Intersection(c.geom, h.geom)::geography)), 0)
+               / nullif(b.total_m2, 0)
+           ),
+           0
+         )::float8 as exposure
+  from base b
+  join crop c on c.codigo_mun = b.codigo_mun
+  join public.spatial_features h on h.layer = any(p_hazard_layers)
+  group by b.codigo_mun, b.municipio, b.total_m2, h.layer
+  order by b.codigo_mun, h.layer;
+$$;
+
 -- Observability for every pipeline execution.
 create table if not exists ingest_runs (
   id bigserial primary key,
@@ -73,17 +124,26 @@ create table if not exists agri_prices (
   id bigserial primary key,
   portal text not null,
   resource_id text not null,
-  market text,
-  actor text,
+  market text not null default '',
+  actor text not null default '',
   product text not null,
   measure text not null default '',
   price numeric not null,
   currency text,
   periodicity text,
   observed_at date not null default '1900-01-01',
-  ingested_at timestamptz not null default now(),
-  unique (portal, resource_id, product, measure, observed_at)
+  ingested_at timestamptz not null default now()
 );
+
+-- Upgrade databases created before market/actor were part of a price row key.
+update public.agri_prices set market = coalesce(market, ''), actor = coalesce(actor, '');
+alter table public.agri_prices alter column market set default '';
+alter table public.agri_prices alter column market set not null;
+alter table public.agri_prices alter column actor set default '';
+alter table public.agri_prices alter column actor set not null;
+alter table public.agri_prices drop constraint if exists agri_prices_portal_resource_id_product_measure_observed_at_key;
+create unique index if not exists agri_prices_natural_key
+  on public.agri_prices (portal, resource_id, market, actor, product, measure, observed_at);
 
 -- Regional agronomy aggregates per municipality (basic grains, pasture, etc.).
 create or replace view region_agri_summary as
@@ -149,4 +209,11 @@ grant select on hdx_datasets, ckan_packages, ckan_resources, spatial_features, i
   to anon, authenticated;
 grant select on spatial_layer_counts to anon, authenticated;
 grant select on region_agri_summary, region_hazard_summary to anon, authenticated;
+grant execute on function compute_risk_exposure(text[], text) to anon, authenticated, service_role;
+
+-- The ingestion pipeline writes through PostgREST with the server-only
+-- service_role key. RLS bypass alone does not grant SQL table/sequence rights.
+grant select, insert, update on hdx_datasets, ckan_packages, ckan_resources,
+  spatial_features, ingest_runs, agri_prices to service_role;
+grant usage, select on all sequences in schema public to service_role;
 

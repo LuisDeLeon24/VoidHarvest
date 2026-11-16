@@ -1,0 +1,11 @@
+$kind: http-request
+name: 'NASA SRTM - terrain'
+method: GET
+url: '{{baseUrl}}/api/nasa/terrain?lat={{lat}}&lon={{lon}}'
+order: 17000
+description: 'Elevación y estimación de pendiente local. Requiere EARTHDATA_TOKEN en el servidor.'
+queryParams:
+  - key: lat
+    value: '{{lat}}'
+  - key: lon
+    value: '{{lon}}'

@@ -1,0 +1,23 @@
+$kind: http-request
+name: 'Formula 10 - compare rotation scenarios'
+method: POST
+url: '{{baseUrl}}/api/formulas?lat={{lat}}&lon={{lon}}'
+order: 3000
+description: 'Ejemplo sintético de RSI para comparar el mecanismo. Reemplaza los valores con métricas reales por rotación; no representa resultados de Jocotenango.'
+queryParams:
+  - key: lat
+    value: '{{lat}}'
+  - key: lon
+    value: '{{lon}}'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "scenarios": [
+        { "id": "rotation-a", "name": "Rotación A", "waterBalanceMm": -80, "drySpellDays": 14, "pawcMmPerM": 120, "socTPerHa": 45, "ndviTrendPerYear": 0.01, "erosionRisk": 0.6 },
+        { "id": "rotation-b", "name": "Rotación B", "waterBalanceMm": -35, "drySpellDays": 8, "pawcMmPerM": 150, "socTPerHa": 53, "ndviTrendPerYear": 0.025, "erosionRisk": 0.35 }
+      ]
+    }
