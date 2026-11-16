@@ -13,7 +13,7 @@ export default async function ComparePage() {
     <>
       <PageHeader
         title="Compare"
-        subtitle="Set your priorities, see which demonstration strategy fits, then judge the trade-offs"
+        subtitle="Set your priorities, see which strategy fits, then judge the trade-offs"
       />
       {scenarios.length < 2 ? (
         <StateNotice variant="insufficient" title="At least two strategies are needed to compare">

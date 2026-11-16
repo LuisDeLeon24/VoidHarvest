@@ -13,7 +13,6 @@ export function OverviewFarmHeader() {
       <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">Farm intelligence</p>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <h1 className="text-[30px] font-light leading-tight tracking-[0.05em] text-ink">{farm.name || "My farm"}</h1>
-        {farm.isIllustrative && <Badge tone="muted">Illustrative farm</Badge>}
         {farm.source === "wizard" && farm.setupComplete && <Badge tone="muted">Session setup</Badge>}
       </div>
       <p className="mt-1 text-[14.5px] tracking-wide text-ink-soft">

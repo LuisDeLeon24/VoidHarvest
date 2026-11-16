@@ -50,7 +50,7 @@ function seedParcels(): TwinParcel[] {
     return {
       id,
       name: `Zone ${i + 1}`,
-      description: `Demonstration parcel (${stressWord(stress)} water stress).`,
+      description: `Parcel with ${stressWord(stress)} water stress.`,
       ring,
       points: defaultPoints(id, ring),
       demo: { stressIndex: stress, surfaceMoisturePct: Math.round(36 - stress * 28), rootZoneMoisturePct: Math.round(50 - stress * 30) },
@@ -80,7 +80,7 @@ export function seedFarmMeta(): FarmTwinMeta {
     soilNote: farmContext.soilNote,
     season: farmContext.season,
     currentCrop: farmContext.currentCrop,
-    irrigationNote: "Rainfed (demonstration).",
+    irrigationNote: "Rainfed.",
     catalogCropIds: [],
   };
 }

@@ -93,7 +93,7 @@ export function DepartmentCatalog() {
             title={department.name}
             subtitle={`${department.region} · ${formatNumber(department.areaKm2)} km²`}
             action={
-              <StartDemoLink variant="secondary">Demo</StartDemoLink>
+              <StartDemoLink variant="secondary">Set up farm</StartDemoLink>
             }
           />
           <p className="mb-3 text-[13px] leading-relaxed text-ink-soft">{department.note}</p>

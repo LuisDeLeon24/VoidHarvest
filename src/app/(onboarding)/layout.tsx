@@ -1,5 +1,5 @@
 /**
- * Full-viewport onboarding shell: no sidebar, no DemoBanner, no platform chrome.
+ * Full-viewport onboarding shell: no sidebar, no platform chrome.
  */
 export default function OnboardingLayout({ children }: { children: React.ReactNode }) {
   return (

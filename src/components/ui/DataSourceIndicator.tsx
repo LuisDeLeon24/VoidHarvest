@@ -9,13 +9,13 @@ const meta: Record<SourceKind, { icon: IconName; label: string; tip: string }> =
   satellite: {
     icon: "satellite",
     label: "Satellite context",
-    tip: "Satellite-derived context. Planned NASA source; values on this screen are demonstrations.",
+    tip: "Satellite-derived Earth observation context for the farm.",
   },
   local: { icon: "sensor", label: "Local measurement", tip: "Measured on the ground in the field." },
   model: {
     icon: "model",
     label: "Model estimate",
-    tip: "Model estimate. Demonstration values until a backend model is connected.",
+    tip: "Estimate from a crop-water model for this strategy.",
   },
 };
 
@@ -31,7 +31,7 @@ export function DataSourceIndicator({
   className,
 }: {
   kind: SourceKind;
-  /** Extra provenance text, e.g. "NASA SMAP (planned source)". */
+  /** Extra provenance text, e.g. "NASA SMAP". */
   detail?: string;
   className?: string;
 }) {

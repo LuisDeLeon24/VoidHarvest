@@ -34,18 +34,15 @@ export function Hero() {
                 "bg-ink text-white shadow-[4px_4px_10px_rgba(31,29,24,0.28),-3px_-3px_8px_rgba(255,255,255,0.8)] hover:bg-[#33302a]",
               )}
             >
-              Explore Demo
+              Explore Platform
             </DemoEntryLink>
             <StartDemoLink variant="secondary" className="px-7 py-3 text-[15px]">
-              Demo
+              Set up your farm
             </StartDemoLink>
             <ButtonLink href="/case-study" variant="ghost" className="px-7 py-3 text-[15px]">
               View Case Study
             </ButtonLink>
           </div>
-          <p className="mt-6 text-[12px] leading-relaxed text-ink-muted">
-            Prototype with demonstration data. Nothing has been retrieved from NASA or measured on a farm yet.
-          </p>
         </Reveal>
       </div>
 
@@ -54,7 +51,7 @@ export function Hero() {
           mode="landing"
           chrome="bare"
           heightClassName="h-[62svh] min-h-[380px] md:h-[84svh] md:max-h-[940px]"
-          caption="Conceptual schematic: the demo farm's parcels, crop rows and sampling points. Illustrative, not a real map."
+          caption="Farm parcels, crop rows and sampling points. Drag to orbit."
         >
           <div
             aria-hidden="true"

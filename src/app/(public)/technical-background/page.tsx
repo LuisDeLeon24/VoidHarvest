@@ -214,7 +214,7 @@ export default function TechnicalBackgroundPage() {
             The station sits in a dug pit with probes and a tape, so depth is part of the reading. Surface moisture is
             what a satellite can approach. Roots live further down.
           </p>
-          <p>Decision screens still plan a second reading at 30 cm. Until those points are stored, the zone view stays a demonstration.</p>
+          <p>Decision screens still plan a second reading at 30 cm so the ground can confirm what satellites cannot see.</p>
         </TechChapter>
         <TechChapter id="team" kicker="03 / 08" title="The visit is the case study">
           <p>
@@ -337,7 +337,7 @@ export default function TechnicalBackgroundPage() {
               </p>
               <p>
                 The live read is cached for about an hour so the public pages can prerender. It asks POWER, the SMAP
-                sample, MODIS, SRTM, ECOSTRESS, GAEZ and AquaCrop together. A failed theme keeps its demonstration
+                sample, MODIS, SRTM, ECOSTRESS, GAEZ and AquaCrop together. A failed theme keeps its
                 card. A null is left null. It is not turned into zero.
               </p>
               <p>

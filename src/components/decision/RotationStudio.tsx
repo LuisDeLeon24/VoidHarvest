@@ -129,7 +129,7 @@ export function RotationStudio({ scenarios }: { scenarios: RotationScenario[] })
               options={scenarios.map((s) => ({ value: s.id, label: shortName[s.id] ?? s.name, hint: s.tagline }))}
             />
           </div>
-          <DataKindBadge kind="model" detail="Crop-water model (planned)" />
+          <DataKindBadge kind="model" detail="Crop-water model" />
         </div>
         <div>
           <p className="text-[22px] font-light tracking-wide text-ink">{scenario.name}</p>
@@ -143,7 +143,7 @@ export function RotationStudio({ scenarios }: { scenarios: RotationScenario[] })
         <FarmViewport
           mode="rotations"
           scenarios={scenarios}
-          caption={`${PLAYBACK_LABEL} Parcels with more demonstration water stress establish a thinner canopy.`}
+          caption={`${PLAYBACK_LABEL} Parcels with more water stress establish a thinner canopy.`}
         >
           <div className="pointer-events-none absolute left-3 top-3 z-20 max-w-[70%] rounded-xl bg-surface-base/85 px-3.5 py-2 backdrop-blur-sm">
             <p className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-ink-muted">{monthLabel(monthIndex)}</p>
@@ -300,9 +300,7 @@ export function RotationStudio({ scenarios }: { scenarios: RotationScenario[] })
             <UncertaintyNote uncertainty={scenario.uncertainty} />
             <UncertaintyNote uncertainty={results.uncertainty} unit="t/ha" />
           </div>
-          <p className="mt-3 text-[12px] text-ink-muted">
-            Provenance: {scenario.provenance.label}. {results.provenance.note}
-          </p>
+          <p className="mt-3 text-[12px] text-ink-muted">{results.provenance.note}</p>
         </Disclosure>
       </section>
     </div>

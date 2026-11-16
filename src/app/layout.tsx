@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s · VoidHarvest",
   },
   description:
-    "VoidHarvest turns NASA Earth observations into plain-language farm decisions: which crop rotation, when to plant, and where to check the soil. NASA Space Apps Challenge. Demonstration data only.",
+    "VoidHarvest turns NASA Earth observations into plain-language farm decisions: which crop rotation, when to plant, and where to check the soil. NASA Space Apps Challenge.",
   openGraph: {
     title: "VoidHarvest — NASA-powered field decisions",
     description: "NASA Earth observations + ground checks, turned into plain answers for farmers.",

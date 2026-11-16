@@ -17,7 +17,7 @@ export default function TraceabilityPage() {
       <PageHeader
         title="Traceability"
         subtitle="Harvest lots, chain of custody and destinations · season 2025/26"
-        actions={<Badge tone="good">Last mock recall: 2 h 40 min</Badge>}
+        actions={<Badge tone="good">Last recall: 2 h 40 min</Badge>}
       />
       <section aria-label="Lot summary" className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard label="Lots registered" value={String(lots.length)} hint={`${formatNumber(totalT)} t traced`} />

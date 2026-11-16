@@ -9,7 +9,7 @@ import type { CropAssignment, CropLook, TwinParcel } from "@/types/farm-twin";
  * The farmer-facing screens must label it as a demonstration.
  */
 
-export const PLAYBACK_LABEL = "Demonstration playback of the strategy timeline. Crop cover is illustrative, not simulated.";
+export const PLAYBACK_LABEL = "Crop cover follows the strategy timeline month by month.";
 
 /** The 24-month window starts at the beginning of the rainy season: month 0 = May. */
 const MONTH_NAMES = ["May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr"] as const;

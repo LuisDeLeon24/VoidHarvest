@@ -175,7 +175,6 @@ export function FarmViewport({
               <span>{legendKey.low}</span>
               <span>{legendKey.high}</span>
             </div>
-            <p className="mt-1 text-[10.5px] text-ink-muted">Demo layer, not retrieved data.</p>
           </div>
         )}
         {children}

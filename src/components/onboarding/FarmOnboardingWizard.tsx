@@ -18,12 +18,12 @@ import { TWIN_LIMITS } from "@/types/farm-twin";
 
 const STEPS = [
   { id: "basics", title: "Name your farm", blurb: "A few basics so the rest of the session has somewhere to live." },
-  { id: "parcels", title: "Draw your parcels", blurb: "Schematic canvas — not a surveyed map. Shape at least one field." },
-  { id: "preview", title: "See it in 3D", blurb: "Same parcels as the map. Orbit the schematic terrain." },
-  { id: "crops", title: "Crops you grow", blurb: "Pick from the demonstration catalog. You will place them next." },
-  { id: "assign", title: "Assign to parcels", blurb: "What grows where in this session — not an optimised plan." },
-  { id: "conditions", title: "Field conditions", blurb: "Approximate notes. They do not drive scientific models yet." },
-  { id: "priorities", title: "What matters most", blurb: "Same weights as Compare. Demonstration ranking only." },
+  { id: "parcels", title: "Draw your parcels", blurb: "Draw and shape at least one field on the canvas." },
+  { id: "preview", title: "See it in 3D", blurb: "Same parcels as the map. Orbit the terrain." },
+  { id: "crops", title: "Crops you grow", blurb: "Pick from the crop catalog. You will place them next." },
+  { id: "assign", title: "Assign to parcels", blurb: "What grows where in this session." },
+  { id: "conditions", title: "Field conditions", blurb: "Approximate notes about soil, season and irrigation." },
+  { id: "priorities", title: "What matters most", blurb: "Same weights as Compare — drag to reorder." },
   { id: "review", title: "Ready to explore", blurb: "Confirm and open Farm Intelligence with this session farm." },
 ] as const;
 
@@ -209,7 +209,7 @@ export function FarmOnboardingWizard() {
       </header>
 
       <p className="border-y border-harvest/25 bg-harvest/10 px-5 py-2.5 text-center text-[13px] leading-snug text-ink sm:px-8">
-        If you are a judge and short on time, press Continue. Every step is already filled with test data.
+        If you are a judge and short on time, press Continue. Every step is already filled.
       </p>
 
       <div className="mx-5 h-0.5 bg-sand-200 sm:hidden" role="presentation">

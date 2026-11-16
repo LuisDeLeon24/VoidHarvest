@@ -43,8 +43,8 @@ export function MethodologyBlock({ design }: { design: SamplingDesign }) {
         label="3D schematic of soil with a surface probe and a 30 centimetre probe. Drag to rotate."
         caption={
           design.status === "planned"
-            ? "Conceptual schematic of the two sampling depths. Not a real soil profile."
-            : "Schematic only. The visit placed probes between 20 and 50 cm, not this two-depth drawing."
+            ? "Soil profile with surface and 30 cm sampling depths."
+            : "The visit placed probes between 20 and 50 cm; this drawing shows the planned two-depth layout."
         }
       />
     </div>

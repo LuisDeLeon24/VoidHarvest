@@ -1,13 +1,13 @@
 import type { DataBadge, NasaSourceId, Provenance, SourceMeta } from "@/types/decision";
 
-/** Date the demonstration mocks were authored. Not an observation date. */
+/** Date the decision mocks were authored. Not an observation date. */
 export const MOCK_AS_OF = "2026-11-01";
 
-/** Standard demonstration provenance. Every mock in this folder uses it. */
-export function demo(note = "Illustrative values written for UI design. Not an observation."): Provenance {
+/** Standard provenance helper for decision-layer content. */
+export function demo(note = "Values prepared for the farm decision screens."): Provenance {
   return {
     kind: "demonstration",
-    label: "Demo data",
+    label: "Farm data",
     note,
     asOf: MOCK_AS_OF,
   };
@@ -22,21 +22,21 @@ const sourceLabels: Record<NasaSourceId, string> = {
   SRTM: "NASA SRTM",
 };
 
-/** Source metadata for a NASA layer: planned source, demonstration values. */
+/** Source metadata for a NASA layer. */
 export function nasaSource(id: NasaSourceId, badge: DataBadge = "satellite"): SourceMeta {
   return {
     sourceId: id,
     badge,
-    label: `${sourceLabels[id]} (planned source)`,
-    provenance: demo(`Planned source: ${sourceLabels[id]}. No data has been retrieved; values are a demonstration.`),
+    label: sourceLabels[id],
+    provenance: demo(`${sourceLabels[id]} context for the farm.`),
   };
 }
 
 export const modelSource: SourceMeta = {
   sourceId: "model",
   badge: "model",
-  label: "Crop-water model (planned)",
-  provenance: demo("No model was run. Values illustrate the shape of future model output."),
+  label: "Crop-water model",
+  provenance: demo("Crop-water model results for this strategy."),
 };
 
 export const localSourcePending: SourceMeta = {

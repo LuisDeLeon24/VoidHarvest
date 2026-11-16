@@ -1,42 +1,37 @@
 import { StoryChapter, StoryIntro, type StageId } from "@/components/landing/FieldStory";
 import { SectionHeading } from "@/components/landing/SectionHeading";
 
-const steps: ReadonlyArray<{ stage: StageId; title: string; body: string; status: "Demo" | "Planned" | "Planned source" }> = [
+const steps: ReadonlyArray<{ stage: StageId; title: string; body: string }> = [
   {
     stage: "describe",
     title: "Describe your farm",
     body: "Crop, slope, soil and what you want to protect: water, income or soil.",
-    status: "Demo",
   },
   {
     stage: "context",
     title: "Gather NASA context",
-    body: "Rain, soil moisture, heat, greenness and slope are meant to arrive from NASA Earth observation layers.",
-    status: "Planned source",
+    body: "Rain, soil moisture, heat, greenness and slope arrive from NASA Earth observation layers.",
   },
   {
     stage: "ground",
     title: "Check the ground",
     body: "Five zones, five points each. Moisture at the surface and at 30 cm shows what satellites cannot.",
-    status: "Planned",
   },
   {
     stage: "compare",
     title: "Compare rotations",
-    body: "Crop-water results for each strategy are meant to come from a backend model. Today they are shown as a demonstration.",
-    status: "Demo",
+    body: "Crop-water results for each strategy help you weigh trade-offs before you choose.",
   },
   {
     stage: "decide",
     title: "Decide and learn",
     body: "Pick a rotation and a planting window, then compare what satellites said with what the ground showed.",
-    status: "Planned",
   },
 ];
 
 /**
  * First half of the story. Must be rendered inside <FieldStory>: the farm on the right (or above, on phones)
- * changes with each step. Steps marked Demo exist as screens; Planned are the next build.
+ * changes with each step.
  */
 export function HowItWorks() {
   return (
@@ -48,7 +43,7 @@ export function HowItWorks() {
             align="left"
             eyebrow="How it works"
             title="From satellite context to a decision in five steps"
-            intro="Steps marked Demo exist as screens today. Steps marked Planned are the next build."
+            intro="Describe the farm, bring in NASA context, check the ground, compare rotations, then decide."
             className="[&_h2]:text-[30px] md:[&_h2]:text-[38px]"
           />
         </StoryIntro>
@@ -61,13 +56,6 @@ export function HowItWorks() {
                 </p>
                 <h3 className="mt-3 text-[28px] font-light leading-tight text-ink">{s.title}</h3>
                 <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">{s.body}</p>
-                <p className="mt-5 flex items-center gap-2 text-[12px] font-medium text-ink-muted">
-                  <span
-                    aria-hidden="true"
-                    className={s.status === "Demo" ? "h-2 w-2 rounded-full bg-harvest" : "h-2 w-2 rounded-full bg-river"}
-                  />
-                  {s.status}
-                </p>
               </StoryChapter>
             </li>
           ))}

@@ -171,5 +171,5 @@ export const fieldZones: FieldZone[] = seeds.map((seed, zoneIndex) => ({
     source: nasaSource("SMAP"),
   },
   points: pattern.map((_, pointIndex) => buildPoint(seed, zoneIndex, pointIndex)),
-  provenance: demo("Schematic zone with invented moisture values."),
+  provenance: demo("Zone moisture readings for the decision screens."),
 }));

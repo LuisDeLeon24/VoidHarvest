@@ -51,7 +51,7 @@ export function SceneFallback({
         preserveAspectRatio="xMidYMid slice"
         className="absolute inset-0 h-full w-full"
         role="img"
-        aria-label="Conceptual schematic of five farm zones with planted rows"
+        aria-label="Five farm zones with planted rows"
       >
         <defs>
           <radialGradient id="sf-grass" cx="50%" cy="45%" r="75%">
@@ -119,7 +119,7 @@ export function SceneFallback({
       </svg>
       {caption && (
         <p className="absolute bottom-3 left-3 rounded-full bg-surface-raised/90 px-3 py-1 text-[11.5px] text-ink-soft">
-          2D view · conceptual schematic
+          2D view
         </p>
       )}
     </div>

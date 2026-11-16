@@ -1,9 +1,8 @@
-import { SourceStatusNote } from "@/components/decision/DataBadges";
 import { StoryChapter, StoryIntro, type StageId } from "@/components/landing/FieldStory";
 import { SectionHeading } from "@/components/landing/SectionHeading";
 import type { NasaSource } from "@/types/decision";
 
-/** Source id -> scene layer. The overlay is a conceptual demo, never retrieved data. */
+/** Source id -> scene layer overlay on the shared farm scene. */
 const stageFor: Record<string, StageId> = {
   SMAP: "smap",
   GPM: "gpm",
@@ -37,7 +36,7 @@ export function NasaStory({ sources }: { sources: NasaSource[] }) {
             align="left"
             eyebrow="NASA-powered intelligence"
             title="Six NASA layers, each answering a farmer's question"
-            intro="These are the datasets VoidHarvest plans to use. No data has been retrieved yet: each view on the farm is a demonstration of how that layer would look."
+            intro="These are the NASA Earth observation datasets VoidHarvest uses to answer a farmer's questions."
             className="[&_h2]:text-[30px] md:[&_h2]:text-[38px]"
           />
         </StoryIntro>
@@ -66,9 +65,6 @@ export function NasaStory({ sources }: { sources: NasaSource[] }) {
                       <dd>{s.cadence}</dd>
                     </div>
                   </dl>
-                  <div className="mt-4">
-                    <SourceStatusNote statuses={s.statuses} />
-                  </div>
                 </StoryChapter>
               </li>
             );

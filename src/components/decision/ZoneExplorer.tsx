@@ -127,7 +127,7 @@ export function ZoneExplorer({ zones }: { zones: FieldZone[] }) {
   if (parcels.length === 0) {
     return (
       <StateNotice variant="empty" title="No zones defined">
-        <p className="mb-4">Add a parcel on the schematic canvas, or restore the demonstration farm.</p>
+        <p className="mb-4">Add a parcel on the canvas, or restore the starter parcels.</p>
         <div className="flex flex-wrap justify-center gap-2">
           <Button
             variant="secondary"
@@ -142,10 +142,10 @@ export function ZoneExplorer({ zones }: { zones: FieldZone[] }) {
             variant="ghost"
             onClick={() => {
               resetGeometry();
-              setNote("Back to the demonstration parcels.");
+              setNote("Starter parcels restored.");
             }}
           >
-            <Icon name="reset" className="h-4 w-4" /> Reset to demo
+            <Icon name="reset" className="h-4 w-4" /> Reset parcels
           </Button>
         </div>
       </StateNotice>
@@ -172,7 +172,7 @@ export function ZoneExplorer({ zones }: { zones: FieldZone[] }) {
       {view === "explore" ? (
         <FarmViewport
           mode="zones"
-          caption="Conceptual schematic, not a map. Drier soil and straw-coloured crops show more demonstration water stress; orange pins are the planned sampling points."
+          caption="Drier soil and straw-coloured crops show more water stress; orange pins are the sampling points."
         />
       ) : (
         <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
@@ -207,10 +207,10 @@ export function ZoneExplorer({ zones }: { zones: FieldZone[] }) {
                   variant="ghost"
                   onClick={() => {
                     resetGeometry();
-                    setNote("Back to the demonstration parcels.");
+                    setNote("Starter parcels restored.");
                   }}
                 >
-                  <Icon name="reset" className="h-4 w-4" /> Reset to demo
+                  <Icon name="reset" className="h-4 w-4" /> Reset parcels
                 </Button>
               </div>
               <p role="status" aria-live="polite" className="mt-2 min-h-[1.25rem] text-[12.5px] text-ink-soft">
@@ -233,7 +233,7 @@ export function ZoneExplorer({ zones }: { zones: FieldZone[] }) {
                   className="focus-ring neu-inset mt-1.5 w-full rounded-xl! px-3 py-2 text-[14px] text-ink"
                 />
                 <p className="mt-2 text-[12.5px] text-ink-soft">
-                  {parcel.ring.length} corners · {parcel.points.length} planned pins · {parcel.origin === "seed" ? "demo parcel" : "drawn by you"}
+                  {parcel.ring.length} corners · {parcel.points.length} sampling pins · {parcel.origin === "seed" ? "starter parcel" : "drawn by you"}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <Button variant="secondary" onClick={() => setView("explore")}>

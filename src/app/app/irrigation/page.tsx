@@ -134,7 +134,7 @@ export default function IrrigationPage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
-          <CardHeader title="Compliance limits" subtitle="Reference limits tracked in this mock workspace" />
+          <CardHeader title="Compliance limits" subtitle="Reference limits tracked for this farm" />
           <TableWrap>
             <Table>
               <THead>

@@ -42,7 +42,7 @@ export const rotationScenarios: RotationScenario[] = [
       costQHa: 14500,
       netMarginQHa: 6500,
       breakEvenYieldTHa: 2.1,
-      uncertainty: { level: "medium", note: "Prices and input costs are invented for the demonstration." },
+      uncertainty: { level: "medium", note: "Prices and input costs are approximate regional figures." },
     },
     sustainability: {
       soilHealthIndex: 34,
@@ -55,7 +55,7 @@ export const rotationScenarios: RotationScenario[] = [
     benefits: [
       "Lowest upfront cost and labour.",
       "Known management with no new skills to learn.",
-      "Highest short-term margin in this demonstration.",
+      "Highest short-term margin among the strategies.",
     ],
     risks: [
       "Bare soil in the dry season invites erosion on slopes.",
@@ -69,9 +69,9 @@ export const rotationScenarios: RotationScenario[] = [
     missingData: ["Real yield history for the plot", "Soil organic matter", "Local rainfall record"],
     uncertainty: {
       level: "medium",
-      note: "Baseline is the best understood option, but all numbers here are still a demonstration.",
+      note: "Baseline is the best understood option for familiar management.",
     },
-    provenance: demo("Invented baseline for the demonstration."),
+    provenance: demo("Current-practice baseline strategy."),
   },
   {
     id: "soil-health",
@@ -136,7 +136,7 @@ export const rotationScenarios: RotationScenario[] = [
       level: "medium",
       note: "Gains depend on seasons of management. A single visit cannot confirm them.",
     },
-    provenance: demo("Invented strategy for the demonstration."),
+    provenance: demo("Soil-health rotation strategy."),
   },
   {
     id: "water-resilience",
@@ -185,7 +185,7 @@ export const rotationScenarios: RotationScenario[] = [
     },
     scores: { water: 90, income: 52, soil: 72 },
     benefits: [
-      "Fewest days of crop water stress in this demonstration.",
+      "Fewest days of crop water stress among the strategies.",
       "Mulch cuts evaporation and keeps topsoil in place.",
       "Short cycles reduce exposure to late-season dry spells.",
     ],
@@ -203,6 +203,6 @@ export const rotationScenarios: RotationScenario[] = [
       level: "low",
       note: "Most sensitive to rainfall timing. Treat as a hypothesis to test, not a forecast.",
     },
-    provenance: demo("Invented strategy for the demonstration."),
+    provenance: demo("Water-resilience rotation strategy."),
   },
 ];

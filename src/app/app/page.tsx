@@ -80,7 +80,7 @@ export default async function FarmIntelligencePage() {
 
             <p className="mt-4 text-[13.5px] leading-relaxed text-ink-soft">
               With <span className="font-medium text-ink">{firstPriority}</span> as your first priority, this strategy scores
-              highest in the demonstration ranking.
+              highest in the ranking.
             </p>
             <UncertaintyNote uncertainty={topScenario.uncertainty} className="mt-3" />
           </div>

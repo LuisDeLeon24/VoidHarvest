@@ -51,7 +51,7 @@ export function InteractiveExperience() {
             className="h-[360px] md:h-[460px]"
             label="3D schematic cutaway of soil with surface and 30 centimetre probes. Drag to rotate."
             showProbes={showProbes}
-            caption="Conceptual schematic soil with demonstration values. Not real soil data."
+            caption="Soil cutaway with surface and 30 cm probes. Drag to rotate."
           />
         </Reveal>
       </div>

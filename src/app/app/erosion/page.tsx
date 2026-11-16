@@ -11,7 +11,7 @@ export default function ErosionPage({ searchParams }: { searchParams: Promise<{ 
     <>
       <PageHeader
         title="Erosion"
-        subtitle="Soil-loss risk by lot · RUSLE-style demo using planned NASA layers (SMAP, SRTM, GPM)"
+        subtitle="Soil-loss risk by lot · RUSLE-style model using NASA layers (SMAP, SRTM, GPM)"
       />
       <Suspense fallback={<p className="py-10 text-center text-ink-muted">Loading erosion model…</p>}>
         <ErosionContent searchParams={searchParams} />

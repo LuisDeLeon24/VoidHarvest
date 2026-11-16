@@ -31,7 +31,7 @@ export const viewportModes: Record<FarmViewportMode, ViewportModeSpec> = {
     overlays: false,
     selectable: true,
     fitPadding: 0,
-    label: "Conceptual panoramic 3D schematic of the demo farm's parcels on rolling terrain, tinted by demonstration water stress.",
+    label: "Panoramic 3D farm with parcels on rolling terrain, tinted by water stress.",
   },
   rotations: {
     framing: "panorama",
@@ -42,7 +42,7 @@ export const viewportModes: Record<FarmViewportMode, ViewportModeSpec> = {
     overlays: false,
     selectable: true,
     fitPadding: 0,
-    label: "Conceptual 3D schematic of the demo farm showing the crop on each parcel for the chosen rotation strategy and month.",
+    label: "3D farm showing the crop on each parcel for the chosen rotation strategy and month.",
   },
   zones: {
     framing: "panorama",
@@ -53,7 +53,7 @@ export const viewportModes: Record<FarmViewportMode, ViewportModeSpec> = {
     overlays: false,
     selectable: true,
     fitPadding: 0,
-    label: "Conceptual 3D schematic of the field parcels with their planned sampling points.",
+    label: "3D field parcels with their sampling points.",
   },
   calendar: {
     framing: "plan",
@@ -64,7 +64,7 @@ export const viewportModes: Record<FarmViewportMode, ViewportModeSpec> = {
     overlays: false,
     selectable: true,
     fitPadding: 0,
-    label: "Conceptual 3D schematic of the demo farm seen from above, showing which parcels are planted with which crop in the chosen month.",
+    label: "Top-down 3D farm showing which parcels are planted with which crop in the chosen month.",
   },
   environment: {
     framing: "panorama",
@@ -75,7 +75,7 @@ export const viewportModes: Record<FarmViewportMode, ViewportModeSpec> = {
     overlays: true,
     selectable: true,
     fitPadding: 1.2,
-    label: "Conceptual 3D schematic of the demo farm with a demonstration environment layer draped over it.",
+    label: "3D farm with an environment layer draped over the parcels.",
   },
   landing: {
     framing: "panorama",
@@ -86,7 +86,7 @@ export const viewportModes: Record<FarmViewportMode, ViewportModeSpec> = {
     overlays: false,
     selectable: false,
     fitPadding: 0,
-    label: "Interactive 3D conceptual schematic of a farm on rolling terrain with furrowed parcels and sampling points. Drag to orbit.",
+    label: "Interactive 3D farm on rolling terrain with furrowed parcels and sampling points. Drag to orbit.",
   },
 };
 

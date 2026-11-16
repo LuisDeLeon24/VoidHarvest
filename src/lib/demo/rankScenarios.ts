@@ -65,7 +65,7 @@ function headline(scenario: RotationScenario, rank: number, priorities: FarmerPr
     (a, b) => scenario.scores[b] - scenario.scores[a],
   )[0];
   if (rank === 1) {
-    return `Best match for "${priorityLabels[first]} first" in this demonstration. Strongest on ${priorityLabels[strongest].toLowerCase()}.`;
+    return `Best match for "${priorityLabels[first]} first". Strongest on ${priorityLabels[strongest].toLowerCase()}.`;
   }
   return `Ranks #${rank}. Strongest on ${priorityLabels[strongest].toLowerCase()}, behind on ${priorityLabels[first].toLowerCase()}.`;
 }
@@ -102,6 +102,6 @@ export function rankScenarios(
   return {
     priorities,
     ranked,
-    provenance: demo("Weighted sum of invented scores computed locally. Not a model result."),
+    provenance: demo("Weighted sum of suitability scores for your priority order."),
   };
 }

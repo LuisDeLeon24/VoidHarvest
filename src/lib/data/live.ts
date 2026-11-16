@@ -309,7 +309,7 @@ export async function liveFarmContext(): Promise<FarmContext | null> {
     ...farmContext,
     elevationM: live.elevationM ?? farmContext.elevationM,
     meanSlopePct: live.slopePct ?? farmContext.meanSlopePct,
-    provenance: retrieved("satellite_retrieval", "Satellite data", "Elevation and slope come from NASA SRTM at the Jocotenango point. The farm name is still a demonstration.", live.asOf),
+    provenance: retrieved("satellite_retrieval", "Satellite data", "Elevation and slope come from NASA SRTM at the Jocotenango point.", live.asOf),
   };
 }
 

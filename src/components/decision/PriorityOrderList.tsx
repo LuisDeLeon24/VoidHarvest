@@ -129,7 +129,7 @@ export function PriorityOrderList({
     <div className={className}>
       <p className="mb-3 text-[13px] leading-relaxed text-ink-soft">
         Drag to reorder. First place counts most ({Math.round(rankWeights[0] * 100)}% / {Math.round(rankWeights[1] * 100)}% /{" "}
-        {Math.round(rankWeights[2] * 100)}%). Demonstration weights only.
+        {Math.round(rankWeights[2] * 100)}%).
       </p>
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
         <SortableContext items={order} strategy={verticalListSortingStrategy}>

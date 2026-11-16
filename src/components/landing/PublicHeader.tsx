@@ -45,7 +45,7 @@ export function PublicHeader() {
               </Link>
             );
           })}
-          <StartDemoLink className="rounded-full! px-4 py-1.5 text-[13px]">Demo</StartDemoLink>
+          <StartDemoLink className="rounded-full! px-4 py-1.5 text-[13px]">Set up farm</StartDemoLink>
         </nav>
 
         <button
@@ -76,7 +76,7 @@ export function PublicHeader() {
             ))}
             <li>
               <StartDemoLink className="mt-2 w-full" onClick={() => setOpen(false)}>
-                Demo
+                Set up farm
               </StartDemoLink>
             </li>
           </ul>

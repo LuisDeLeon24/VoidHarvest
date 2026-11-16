@@ -29,7 +29,7 @@ export function DemoEntryLink({
 /** Starts an empty session farm and opens the build-your-farm wizard. */
 export function StartDemoLink({
   className,
-  children = "Demo",
+  children = "Set up farm",
   variant = "primary",
   onClick,
   ...props

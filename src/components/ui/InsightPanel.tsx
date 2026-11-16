@@ -24,7 +24,7 @@ export function InsightPanel({
           <h2 className="text-[15px] font-medium tracking-wide text-ink">{title}</h2>
         </div>
         <span className="rounded-full bg-surface-inset px-2.5 py-0.5 text-[11px] tracking-wide text-ink-muted">
-          Generated analysis · static preview
+          Generated analysis
         </span>
       </header>
       <ul className="space-y-3">

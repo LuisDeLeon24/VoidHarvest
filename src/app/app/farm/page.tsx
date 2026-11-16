@@ -41,12 +41,12 @@ export default function FarmSettingsPage() {
           type="button"
           variant="ghost"
           onClick={() => {
-            if (window.confirm("Load the demonstration seed farm for this session?")) {
+            if (window.confirm("Load the starter farm for this session?")) {
               enterDemo();
             }
           }}
         >
-          Load demo farm
+          Load starter farm
         </Button>
         <Link href="/app" className="focus-ring inline-flex items-center px-3 text-[13.5px] text-ink-soft hover:text-ink">
           Overview
@@ -57,7 +57,7 @@ export default function FarmSettingsPage() {
         {phase === "ready" && farm.source === "wizard"
           ? "Your onboarding farm for this browser session."
           : phase === "demo" || farm.source === "seed"
-            ? "Demonstration seed farm. Build your own from Demo on the public site."
+            ? "Starter farm for this session. Set up your own from the public site."
             : "Session farm."}
       </p>
 
@@ -67,7 +67,7 @@ export default function FarmSettingsPage() {
           chrome="bare"
           heightClassName="aspect-[16/10] min-h-[260px]"
           showLabels
-          caption={parcels.length ? "Shared twin used across the platform." : "No parcels — open Field Zones or load the demo."}
+          caption={parcels.length ? "Shared twin used across the platform." : "No parcels — open Field Zones or load the starter farm."}
         />
 
         <div>
@@ -79,7 +79,7 @@ export default function FarmSettingsPage() {
                 {farm.municipality || department?.name
                   ? `${farm.municipality || "—"}${department ? `, ${department.name}` : ""}`
                   : farm.source === "seed"
-                    ? "Guatemalan highlands (demo)"
+                    ? "Guatemalan highlands"
                     : "Not set"}
               </dd>
             </div>
@@ -113,7 +113,7 @@ export default function FarmSettingsPage() {
               className="focus-ring mt-4 text-[12.5px] text-ink-muted hover:text-ink"
               onClick={() => restoreDemoFarm()}
             >
-              Reset demo geometry
+              Reset parcel geometry
             </button>
           )}
         </div>

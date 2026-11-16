@@ -39,7 +39,7 @@ export const isoItems: ChecklistItem[] = [
     ["iso-224", "7.1.3", "Support", "Infrastructure and maintenance", "Mill and warehouse infrastructure maintained to prevent contamination.", "Rodrigo Aguilar", "Compliant", "2026-06-11", "2026-12-11", "Maintenance plan MP-2026"],
     ["iso-225", "7.2", "Support", "Competence of food safety team", "Team competence demonstrated with training records.", "Sofía Barrios", "Minor gap", "2026-09-05", "2026-12-05", "3 of 41 training records overdue"],
     ["iso-226", "8.2", "Operation", "Prerequisite programmes (PRPs)", "PRPs established for cleaning, pest control, water and waste.", "Luis Monterroso", "Compliant", "2026-08-30", "2027-02-28", "PRP binder 2026"],
-    ["iso-227", "8.3", "Operation", "Traceability system", "Lots can be traced from field to dispatch within 4 hours.", "Pablo Girón", "Compliant", "2026-10-02", "2027-04-02", "Mock recall 2026-09 (2h 40m)"],
+    ["iso-227", "8.3", "Operation", "Traceability system", "Lots can be traced from field to dispatch within 4 hours.", "Pablo Girón", "Compliant", "2026-10-02", "2027-04-02", "Recall exercise 2026-09 (2h 40m)"],
     ["iso-228", "8.4", "Operation", "Emergency preparedness and response", "Procedures for contamination, fire and chemical release are tested.", "Carolina Ajú", "In progress", "2026-07-22", "2026-12-20", "Drill scheduled 2026-12-03"],
     ["iso-229", "8.5", "Operation", "Hazard analysis (HACCP plan)", "Hazards, CCPs and critical limits validated per product line.", "Sofía Barrios", "Compliant", "2026-08-08", "2027-02-08", "HACCP plan raw sugar v9"],
     ["iso-230", "8.7", "Operation", "Control of monitoring and measuring", "Instruments calibrated against traceable standards.", "Rodrigo Aguilar", "Minor gap", "2026-09-12", "2026-11-30", "2 polarimeters pending calibration"],
@@ -91,7 +91,7 @@ export const gapItems: ChecklistItem[] = build("GAP", [
   ["gap-24", "8.2", "Environment & biodiversity", "Waste management plan", "Segregation and disposal of farm waste.", "Carolina Ajú", "Compliant", "2026-09-22", "2027-03-22", "Waste manifests", 9],
   ["gap-25", "8.3", "Environment & biodiversity", "Energy and emissions monitoring", "Fuel and electricity use recorded per farm.", "Pablo Girón", "Not started", "2026-01-10", "2027-01-10", "Metering project in budget", 3],
   ["gap-26", "9.1", "Records & traceability", "Lot identification", "Every harvest lot has a unique ID linked to field and date.", "Pablo Girón", "Compliant", "2026-10-02", "2027-04-02", "Traceability module", 10],
-  ["gap-27", "9.2", "Records & traceability", "Mock recall exercise", "Annual mock recall completed within target time.", "Sofía Barrios", "Compliant", "2026-09-17", "2027-09-17", "Recall report 2026-09", 10],
+  ["gap-27", "9.2", "Records & traceability", "Recall exercise", "Annual recall exercise completed within target time.", "Sofía Barrios", "Compliant", "2026-09-17", "2027-09-17", "Recall report 2026-09", 10],
   ["gap-28", "9.3", "Records & traceability", "Record retention (2 years minimum)", "Records are stored and retrievable.", "Sofía Barrios", "Compliant", "2026-08-09", "2027-02-09", "Document control audit", 10],
 ]);
 

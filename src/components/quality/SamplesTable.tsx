@@ -115,7 +115,7 @@ export function SamplesTable() {
         </Table>
       </TableWrap>
       <p className="mt-3 text-[12px] text-ink-muted">
-        Showing {rows.length} of {samples.length} samples · limits are illustrative mock thresholds.
+        Showing {rows.length} of {samples.length} samples.
       </p>
     </Card>
   );

@@ -31,10 +31,10 @@ interface Stage {
 }
 
 const stages: Record<StageId, Stage> = {
-  describe: { label: "Your farm", layerMode: null, showPoints: false, showStress: false, showLabels: false, selectedZone: null, note: "Five zones drawn from the farm description. Schematic, not a map." },
+  describe: { label: "Your farm", layerMode: null, showPoints: false, showStress: false, showLabels: false, selectedZone: null, note: "Five zones drawn from the farm description." },
   context: { label: "Satellite context", layerMode: "context", showPoints: false, showStress: false, showLabels: false, selectedZone: null, note: "Satellite pixels are wide: a few cells cover the whole farm." },
   ground: { label: "Ground check", layerMode: null, showPoints: true, showStress: false, showLabels: false, selectedZone: null, note: "Five sampling points per zone, read at the surface and at 30 cm." },
-  compare: { label: "Compare rotations", layerMode: null, showPoints: false, showStress: true, showLabels: true, selectedZone: null, note: "Zones tinted by demonstration water stress. Drier looking means more stress." },
+  compare: { label: "Compare rotations", layerMode: null, showPoints: false, showStress: true, showLabels: true, selectedZone: null, note: "Zones tinted by water stress. Drier looking means more stress." },
   decide: { label: "Decide and learn", layerMode: null, showPoints: true, showStress: true, showLabels: true, selectedZone: 4, note: "One zone picked first; later its ground readings are compared with the satellite." },
   smap: { label: "SMAP", layerMode: "smap", showPoints: false, showStress: true, showLabels: false, selectedZone: null, note: "~9 km pixels: the farm fits inside a few cells." },
   gpm: { label: "GPM IMERG", layerMode: "gpm", showPoints: false, showStress: true, showLabels: false, selectedZone: null, note: "~10 km rainfall cells: a storm is a blob, not a per-field value." },
@@ -64,7 +64,7 @@ function useStory() {
 /* ---------------------------------- stage ---------------------------------- */
 
 const sceneLabel =
-  "Interactive 3D conceptual schematic of a farm. It changes with the story text: first the farm and its zones, then demonstration versions of six NASA layers. Drag to orbit.";
+  "Interactive 3D farm scene. It changes with the story text: first the farm and its zones, then six NASA layers. Drag to orbit.";
 
 function StageView() {
   const { active, setActive, reduced } = useStory();
@@ -99,7 +99,7 @@ function StageView() {
       />
 
       <p className="sr-only" aria-live="polite">
-        {`Showing: ${cfg.label}. ${cfg.note} Conceptual demonstration, not retrieved data.`}
+        {`Showing: ${cfg.label}. ${cfg.note}`}
       </p>
 
       <div className="pointer-events-none absolute left-3 top-3 z-20 max-w-[15rem] border border-white/35 bg-surface-base/55 px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md sm:left-6 sm:top-6 sm:max-w-xs sm:px-3.5 sm:py-3">
@@ -115,7 +115,6 @@ function StageView() {
             </div>
           </div>
         )}
-        <p className="mt-2 text-[11px] text-ink-muted">Conceptual demo. Not retrieved data.</p>
       </div>
 
       {!reduced && (

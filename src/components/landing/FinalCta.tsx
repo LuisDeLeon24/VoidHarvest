@@ -10,20 +10,19 @@ export function FinalCta() {
             See what a field decision could look like
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-sand-200 md:text-[19px]">
-            Explore the demo farm, or build your own before you enter Farm Intelligence.
+            Explore the platform, or set up your farm before you enter Farm Intelligence.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <DemoEntryLink
               href="/app"
               className="focus-ring inline-flex items-center justify-center rounded-xl bg-harvest px-7 py-3 text-[15px] font-medium text-ink hover:bg-[#e8892a]"
             >
-              Explore Demo
+              Explore Platform
             </DemoEntryLink>
             <StartDemoLink variant="ghost" className="px-7 py-3 text-[15px] text-white hover:bg-night-soft">
-              Demo
+              Set up your farm
             </StartDemoLink>
           </div>
-          <p className="mt-7 text-[12.5px] text-sand-300">Prototype with demonstration data. No real accounts.</p>
         </div>
       </Reveal>
     </section>

@@ -46,7 +46,7 @@ export function Solution({ ranked }: { ranked: Array<{ rank: number; name: strin
         <Reveal delay={0.1}>
           <div aria-label="Example of ranked strategies">
             <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-ink-muted">
-              Example: Water first · Demo visualization
+              Example: Water first
             </p>
             <ol className="mt-4">
               {ranked.map((r) => (
@@ -57,9 +57,6 @@ export function Solution({ ranked }: { ranked: Array<{ rank: number; name: strin
                 </li>
               ))}
             </ol>
-            <p className="mt-4 text-[12.5px] leading-relaxed text-ink-muted">
-              Scores come from invented demonstration values and a simple weighting. They are not model results.
-            </p>
           </div>
         </Reveal>
       </div>

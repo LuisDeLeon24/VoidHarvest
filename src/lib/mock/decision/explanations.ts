@@ -7,7 +7,7 @@ export const explanations: Explanation[] = [
     title: "Why the ranking changes with your priorities",
     body: "Each strategy gets a 0–100 score for water, income and soil. Your priority order sets how much each score counts. Put soil first and the cover-crop rotation rises. Put income first and current practice leads.",
     relatesTo: ["current", "soil-health", "water-resilience"],
-    provenance: demo("Scores are invented. The weighting logic is real and runs in your browser."),
+    provenance: demo("Priority weighting runs in your browser for this session."),
   },
   {
     id: "exp-satellite",
@@ -20,13 +20,6 @@ export const explanations: Explanation[] = [
     id: "exp-uncertainty",
     title: "How to read the uncertainty labels",
     body: "Low, medium and high describe how much to trust a number. A wide range or low confidence means: use this as a hint, then check in the field.",
-    relatesTo: [],
-    provenance: demo(),
-  },
-  {
-    id: "exp-demo",
-    title: "What 'Demo data' means here",
-    body: "Everything on these screens is written by hand to show how the platform will look. Nothing was retrieved from NASA and nothing was measured on a farm.",
     relatesTo: [],
     provenance: demo(),
   },

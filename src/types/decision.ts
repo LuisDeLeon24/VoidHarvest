@@ -29,7 +29,7 @@ export type ProvenanceKind =
 
 export interface Provenance {
   kind: ProvenanceKind;
-  /** Short label shown to the farmer, e.g. "Demo data". */
+  /** Short label shown to the farmer, e.g. "Farm data". */
   label: string;
   /** Plain-language caveat. */
   note: string;
@@ -55,14 +55,14 @@ export interface NasaSource {
   cadence: string;
   /** What this layer answers for a farmer. */
   farmerQuestion: string;
-  /** Statuses shown as badges. Always both: planned source + demo visualization. */
+  /** Statuses for NASA source metadata (not shown as farmer-facing badges). */
   statuses: SourceStatus[];
 }
 
 export interface SourceMeta {
   sourceId: NasaSourceId | "local" | "model";
   badge: DataBadge;
-  /** Human label, e.g. "NASA SMAP (planned source)". */
+  /** Human label, e.g. "NASA SMAP". */
   label: string;
   provenance: Provenance;
 }

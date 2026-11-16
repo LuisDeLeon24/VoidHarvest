@@ -137,7 +137,7 @@ export function PlantingStudio({ windows, scenarios }: { windows: PlantingWindow
         <FarmViewport
           mode="calendar"
           scenarios={scenarios}
-          caption={`${PLAYBACK_LABEL} Mock plantings are your choice, not an optimal plan.`}
+          caption={`${PLAYBACK_LABEL} Plantings are your choice for this session.`}
         >
           <div className="pointer-events-none absolute left-3 top-3 z-20 rounded-xl bg-surface-base/85 px-3.5 py-2 backdrop-blur-sm">
             <p className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-ink-muted">{monthLabel(monthIndex)}</p>
@@ -146,7 +146,7 @@ export function PlantingStudio({ windows, scenarios }: { windows: PlantingWindow
         </FarmViewport>
 
         <SectionHeader
-          title="Mock planting by parcel"
+          title="Planting by parcel"
           description="Pick a crop for a parcel. It is sown in the month selected above, then grows as you move through the months."
           action={
             <Button variant="ghost" onClick={clearCrops} disabled={planted === 0}>
@@ -233,7 +233,7 @@ export function PlantingStudio({ windows, scenarios }: { windows: PlantingWindow
         />
         <TableWrap>
           <Table className="min-w-[860px]">
-            <caption className="sr-only">Planting suitability for each crop of the chosen strategy in each month of the year. Demonstration values.</caption>
+            <caption className="sr-only">Planting suitability for each crop of the chosen strategy in each month of the year.</caption>
             <THead>
               <tr>
                 <Th rowSpan={2} className="align-bottom">

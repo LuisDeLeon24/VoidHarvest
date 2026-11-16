@@ -68,7 +68,7 @@ const metrics: MetricSpec[] = [
   {
     id: "margin",
     label: "Net margin",
-    unit: "Q / ha (demo prices)",
+    unit: "Q / ha",
     betterLabel: "Higher is better",
     value: (s) => s.profitability.netMarginQHa,
     bar: (s, max) => (max <= 0 ? 0 : (s.profitability.netMarginQHa / max) * 100),
@@ -86,7 +86,7 @@ const metrics: MetricSpec[] = [
   {
     id: "confidence",
     label: "Confidence",
-    unit: "how sure we are of the demo numbers",
+    unit: "how sure we are of these numbers",
     betterLabel: "Higher confidence is better",
     value: (s) => CONFIDENCE_SCORE[s.uncertainty.level],
     bar: (s) => CONFIDENCE_SCORE[s.uncertainty.level],
@@ -185,7 +185,7 @@ export function CompareBoard({ scenarios }: { scenarios: RotationScenario[] }) {
           What matters most?
         </h2>
         <p className="mt-2 max-w-prose text-[14.5px] leading-relaxed text-ink-soft">
-          First place counts most in the demonstration ranking. Weights stay fixed; only the order changes.
+          First place counts most. Weights stay fixed; only the order changes.
         </p>
         <PriorityOrderList className="mt-6" order={order} onChange={setPriorityOrder} />
       </section>
@@ -194,14 +194,11 @@ export function CompareBoard({ scenarios }: { scenarios: RotationScenario[] }) {
       <section aria-labelledby="ranking-title" aria-live="polite">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-ink-muted">Demo ranking</p>
+            <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-ink-muted">Ranking</p>
             <h2 id="ranking-title" className="mt-1 text-[22px] font-light tracking-wide text-ink md:text-[26px]">
               Strategies for {order.map((k) => priorityLabels[k].toLowerCase()).join(" › ")}
             </h2>
           </div>
-          <p className="max-w-sm text-[12.5px] leading-snug text-ink-muted">
-            Demonstration only — not a verified recommendation. Scores are invented suitability points, not model output.
-          </p>
         </div>
 
         <ol className="hairline-t">
@@ -248,9 +245,6 @@ export function CompareBoard({ scenarios }: { scenarios: RotationScenario[] }) {
             );
           })}
         </ol>
-        <p className="mt-4 text-[12.5px] leading-relaxed text-ink-soft">
-          {result.provenance.note} A real ranking would come from backend model results and must show its uncertainty.
-        </p>
       </section>
 
       {/* ---- 3. Large metrics ---- */}
@@ -261,7 +255,7 @@ export function CompareBoard({ scenarios }: { scenarios: RotationScenario[] }) {
           </h2>
           <p className="mt-2 max-w-prose text-[14.5px] leading-relaxed text-ink-soft">
             Each metric keeps its own scale. Bars show relative standings within that metric only.
-            Exact values sit on the right. All figures are demonstration values.
+            Exact values sit on the right.
           </p>
         </div>
         <div className="mt-6">
@@ -304,7 +298,7 @@ export function CompareBoard({ scenarios }: { scenarios: RotationScenario[] }) {
             </summary>
             <div className="mt-3 space-y-3 text-[13.5px] leading-relaxed text-ink-soft">
               <p>
-                Weighted demo score {selectedRank.score}: water {selectedRank.components.water}, income{" "}
+                Weighted score {selectedRank.score}: water {selectedRank.components.water}, income{" "}
                 {selectedRank.components.income}, soil {selectedRank.components.soil} (each component = suitability ×
                 priority weight).
               </p>

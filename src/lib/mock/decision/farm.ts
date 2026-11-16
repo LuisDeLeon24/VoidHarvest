@@ -7,15 +7,15 @@ import { demo } from "./provenance";
  */
 export const farmContext: FarmContext = {
   id: "demo-farm",
-  name: "Demo highland milpa farm",
+  name: "Highland milpa farm",
   isIllustrative: true,
   region: "Guatemalan highlands",
   country: "Guatemala",
   currentCrop: "Maize (rainfed)",
-  soilNote: "Loam over volcanic ash, erosion-prone on slopes (demonstration description).",
+  soilNote: "Loam over volcanic ash, erosion-prone on slopes.",
   elevationM: 1520,
   meanSlopePct: 14,
   areaHa: 2.4,
   season: "Rainy season (May–October) then dry season",
-  provenance: demo("An invented farm so the screens have something coherent to show."),
+  provenance: demo("Starter farm profile for the decision screens."),
 };

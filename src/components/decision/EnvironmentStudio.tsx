@@ -1,6 +1,6 @@
 "use client";
 
-import { MissingBadge, SourceStatusNote } from "@/components/decision/DataBadges";
+import { MissingBadge } from "@/components/decision/DataBadges";
 import { EnvCard } from "@/components/decision/EnvCard";
 import { FarmViewport } from "@/components/farm/FarmViewport";
 import { LayerToggles } from "@/components/farm/LayerToggles";
@@ -143,7 +143,7 @@ export function EnvironmentStudio({
         <FarmViewport
           mode="environment"
           scenarios={scenarios}
-          caption="Demonstration layers drawn from the demo parcels. They show how each product would look over a farm: they are not retrieved NASA data or field measurements."
+          caption="Switch layers to see moisture, rain, heat, greenness, stress and erosion over your parcels."
         />
       </section>
 
@@ -184,7 +184,7 @@ export function EnvironmentStudio({
         );
       })}
 
-      <InformationPanel title="Where each theme is meant to come from" summary="Planned NASA sources. Nothing retrieved yet." icon="satellite">
+      <InformationPanel title="NASA sources for each theme" summary="Earth observation layers paired with each reading." icon="satellite">
         <ul className="space-y-3">
           {sources.map((s) => (
             <li key={s.id} className="flex flex-wrap items-start justify-between gap-3">
@@ -196,7 +196,6 @@ export function EnvironmentStudio({
                   {s.nominalResolution} · {s.cadence}
                 </p>
               </div>
-              <SourceStatusNote statuses={s.statuses} />
             </li>
           ))}
         </ul>

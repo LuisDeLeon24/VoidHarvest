@@ -198,7 +198,7 @@ export function ErosionExplorer({ initialFarmId }: { initialFarmId: string }) {
           </Card>
 
           <Card>
-            <CardHeader title="NASA data sources" subtitle="Mock feeds used by this module" />
+            <CardHeader title="NASA data sources" subtitle="Earth observation inputs used by this module" />
             <ul className="space-y-2 text-[13px]">
               <li className="flex items-center justify-between gap-3">
                 <span className="text-ink-soft">SMAP L4 root-zone soil moisture · 9 km</span>

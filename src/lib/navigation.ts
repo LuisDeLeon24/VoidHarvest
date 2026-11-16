@@ -26,7 +26,7 @@ export interface NavGroup {
 export const primaryNav: NavItem[] = [
   { label: "Overview", href: "/app", icon: "overview", exact: true, description: "Farm intelligence summary and top rotation suggestion." },
   { label: "Rotations", href: "/app/rotations", icon: "rotation", excludes: ["/app/rotations/compare"], description: "Three crop rotation strategies with benefits, risks and uncertainty." },
-  { label: "Compare", href: "/app/rotations/compare", icon: "compare", description: "Drag your priorities, then compare demonstration strategies side by side." },
+  { label: "Compare", href: "/app/rotations/compare", icon: "compare", description: "Drag your priorities, then compare strategies side by side." },
   { label: "Environment", href: "/app/environment", icon: "environment", description: "Rain, soil moisture, heat, greenness, stress and slope in plain language." },
   { label: "Field Zones", href: "/app/zones", icon: "zones", description: "Explore parcels in 3D, reshape them in 2D, and see surface and 30 cm readings." },
   { label: "Planting Calendar", href: "/app/calendar", icon: "calendar", description: "Best planting windows by crop and month." },

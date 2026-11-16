@@ -28,8 +28,8 @@ export function FarmScenePanel({ className }: { className?: string }) {
     <div className={cn("flex flex-col gap-4", className)}>
       <FarmViewport
         mode="overview"
-        label="Conceptual panoramic 3D schematic of the demo farm's parcels on rolling terrain, tinted by demonstration water stress. Drag to orbit. Use the zone buttons below to select a zone."
-        caption="Conceptual schematic, not a map. Drier-looking soil and straw-coloured crops mean more demonstration water stress."
+        label="Panoramic 3D farm with parcels on rolling terrain, tinted by water stress. Drag to orbit. Use the zone buttons below to select a zone."
+        caption="Drier-looking soil and straw-coloured crops mean more water stress."
       />
 
       <div>
